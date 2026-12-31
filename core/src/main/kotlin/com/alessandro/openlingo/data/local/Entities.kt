@@ -428,14 +428,20 @@ data class ProfiloStato(
  * - [ultimi]: esercizi della sessione precedente (mai riproposti subito);
  * - [sessione]: ids della sessione in corso, così chiudendo l'app si riprende
  *   esattamente la stessa sessione invece di ricominciare da capo;
- * - [seme]: seme con cui è stata costruita, per ricostruire le stesse opzioni.
+ * - [seme]: seme con cui è stata costruita, per ricostruire le stesse opzioni;
+ * - [livelloCalibrato] e [esitiRecenti]: stato della calibrazione 85%
+ *   (default compatibili con i profili salvati prima di questo campo).
  */
 @Serializable
 data class RotazioneUnita(
     val visti: List<String> = emptyList(),
     val ultimi: List<String> = emptyList(),
     val sessione: List<String> = emptyList(),
-    val seme: Int = 0
+    val seme: Int = 0,
+    /** Livello di difficoltà bersaglio (1-6) aggiornato dopo ogni sessione. */
+    val livelloCalibrato: Int = 3,
+    /** Ultimi esiti della sessione (al massimo 10), per la calibrazione. */
+    val esitiRecenti: List<Boolean> = emptyList()
 )
 
 /** Progresso persistente di una lezione del percorso. */

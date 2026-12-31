@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.CalcoloPercorsoGiornaliero
+import com.alessandro.openlingo.data.CertificazioniUfficiali
 import com.alessandro.openlingo.data.ParolaTedesca
 import com.alessandro.openlingo.data.VerificaLessico
 import com.alessandro.openlingo.ui.theme.AltezzaBottonePrincipale
@@ -64,6 +65,8 @@ fun VerificaScreen(vm: OpenLingoViewModel, onIndietro: () -> Unit) {
     val esito by vm.esitoVerifica.collectAsStateWithLifecycle(null)
     val indice by vm.indiceVerifica.collectAsStateWithLifecycle(0)
     val scelta by vm.sceltaVerifica.collectAsStateWithLifecycle<String?>(null)
+    val profilo by vm.profiloAttivo.collectAsStateWithLifecycle(null)
+    val livello = profilo?.stato?.progresso?.livelloCorrente
 
     val context = LocalContext.current
     val tts = rememberTtsHelper(context)
@@ -134,6 +137,39 @@ fun VerificaScreen(vm: OpenLingoViewModel, onIndietro: () -> Unit) {
                         }
                     }
                     Spacer(Modifier.height(12.dp))
+                    if (livello != null) {
+                        val mini = CertificazioniUfficiali.miniPer(livello)
+                        if (mini != null) {
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = MaterialTheme.shapes.medium,
+                                colors = CardDefaults.cardColors(
+                                    containerColor = MaterialTheme.colorScheme.surfaceContainer)
+                            ) {
+                                Column(Modifier.fillMaxWidth().padding(12.dp)) {
+                                    Text(t("Traguardo") + " " + livello.codiceBreve(),
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.SemiBold)
+                                    Spacer(Modifier.height(6.dp))
+                                    Text(
+                                        if (mini.superata(e.punteggio)) t("Superato") else t("Da consolidare"),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = if (mini.superata(e.punteggio)) MaterialTheme.colorScheme.primary
+                                                else MaterialTheme.colorScheme.error
+                                    )
+                                    Spacer(Modifier.height(6.dp))
+                                    Text(t("Cosa sai fare"),
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.SemiBold)
+                                    mini.descrittori.forEach { descrittore ->
+                                        Text("• " + t(descrittore),
+                                            style = MaterialTheme.typography.bodyMedium)
+                                    }
+                                }
+                            }
+                            Spacer(Modifier.height(12.dp))
+                        }
+                    }
                     Button(
                         onClick = onIndietro,
                         modifier = Modifier.fillMaxWidth().height(AltezzaBottonePrincipale())

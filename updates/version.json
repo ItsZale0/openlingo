@@ -1,8 +1,8 @@
 {
-  "versionCode": 355,
-  "versionName": "1.51.32",
-  "changelog": "Piano del giorno più chiaro con un solo prossimo passo (\"Fai questo adesso\", \"Passo X di Y\" e il motivo per ogni passo); passaggio al piano successivo segnato in automatico quando finisci il test di livello; azione rapida \"Grammatica\" duplicata rimossa; \"Prossima unità\" al posto di \"Disponibile\".",
+  "versionCode": 356,
+  "versionName": "1.51.33",
+  "changelog": "Calibrazione 85%: la difficoltà degli esercizi di grammatica si adatta all'accuratezza recente (più sfida se vai sopra il 95%, più aiuto se scendi sotto il 70%). Nuovi traguardi A1/A2/B1 nella verifica: cosa sai fare e se l'hai superato. Le immersioni scelgono l'episodio in base alle parole che conosci già (copertura ≥95%). Aggiunta la roadmap didattica basata sulla ricerca.",
   "minVersionCode": 0,
-  "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.32/OpenLingo-v1.51.32.apk",
-  "apkSha256": "1a7d4dc824997e2188ffc17df1cf288718d933bc21948ad92767997b2ffc771b"
+  "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.33/OpenLingo-v1.51.33.apk",
+  "apkSha256": "d72abb2c63ec68e7c562c2d779510b78cffdff92f50b3ece4d609b23463ebfd2"
 }

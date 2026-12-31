@@ -9997,6 +9997,7 @@ object Traduttore {
         r.putAll(esattoChunk21())
         r.putAll(esattoChunk22())
         r.putAll(esattoChunk23())
+        r.putAll(esattoChunk24())
         r
     }
 
@@ -10730,6 +10731,26 @@ object Traduttore {
         "Importazione non riuscita" to "Import failed",
         "Impossibile leggere il file" to "Unable to read the file",
         "File di esportazione non leggibile" to "Export file is not readable",
+    )
+
+    private fun esattoChunk24(): Map<String, String> = mapOf(
+        // Mini-certificazioni (Sprint 3)
+        "Traguardo" to "Milestone",
+        "Superato" to "Passed",
+        "Da consolidare" to "To consolidate",
+        "Cosa sai fare" to "What you can do",
+        "Presentarsi e rispondere a domande semplici su di sé." to "Introduce yourself and answer simple questions about yourself.",
+        "Capire frasi brevi e parole familiari in testi semplici." to "Understand short phrases and familiar words in simple texts.",
+        "Scrivere messaggi brevi e compilare un modulo." to "Write short messages and fill in a form.",
+        "Ordinare al ristorante e fare acquisti con frasi semplici." to "Order at a restaurant and shop using simple phrases.",
+        "Descrivere la propria vita quotidiana, il lavoro e l'ambiente." to "Describe your daily life, work and surroundings.",
+        "Capire l'essenziale di annunci, dialoghi e brevi testi." to "Understand the essentials of announcements, dialogues and short texts.",
+        "Scrivere brevi messaggi e appunti su argomenti familiari." to "Write short messages and notes on familiar topics.",
+        "Affrontare situazioni quotidiane e scambiare informazioni semplici." to "Handle everyday situations and exchange simple information.",
+        "Raccontare esperienze, progetti e opinioni con frasi collegate." to "Tell about experiences, plans and opinions with connected sentences.",
+        "Capire i punti principali di testi e discorsi su temi noti." to "Understand the main points of texts and speech on familiar topics.",
+        "Scrivere testi semplici su argomenti familiari o di interesse." to "Write simple texts on familiar or interesting topics.",
+        "Gestire conversazioni su temi quotidiani e raccontare un'esperienza." to "Handle conversations on everyday topics and recount an experience.",
     )
 
 }

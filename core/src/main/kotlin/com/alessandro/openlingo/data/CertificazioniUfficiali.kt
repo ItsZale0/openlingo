@@ -77,4 +77,68 @@ object CertificazioniUfficiali {
         LivelloCEFR.C1 -> 700..800
         LivelloCEFR.C2 -> 1000..1200
     }
+
+    /**
+     * Traguardo didattico interno per livello, con descrittori "so fare"
+     * semplificati ispirati al *Quadro Comune Europeo di Riferimento*:
+     * Companion Volume (Consiglio d'Europa, 2020).
+     *
+     * NON è una certificazione ufficiale né un esame riconosciuto: serve a
+     * rendere concreto cosa significa aver consolidato A1, A2 o B1 dentro
+     * l'app. La soglia di superamento resta quella ufficiale del 60%.
+     */
+    data class MiniCertificazione(
+        val id: String,
+        val livello: LivelloCEFR,
+        val titolo: String,
+        val descrizione: String,
+        val descrittori: List<String>,
+        val soglia: Float = SOGLIA_SUPERAMENTO
+    ) {
+        fun superata(punteggio: Float): Boolean = punteggio >= soglia
+    }
+
+    /** Mini-certificazioni disponibili: A1, A2, B1. */
+    fun miniCertificazioni(): List<MiniCertificazione> = listOf(
+        MiniCertificazione(
+            id = "mini-a1",
+            livello = LivelloCEFR.A1,
+            titolo = "Traguardo A1",
+            descrizione = "Primi scambi quotidiani: presentarsi, capire, scrivere, parlare.",
+            descrittori = listOf(
+                "Presentarsi e rispondere a domande semplici su di sé.",
+                "Capire frasi brevi e parole familiari in testi semplici.",
+                "Scrivere messaggi brevi e compilare un modulo.",
+                "Ordinare al ristorante e fare acquisti con frasi semplici."
+            )
+        ),
+        MiniCertificazione(
+            id = "mini-a2",
+            livello = LivelloCEFR.A2,
+            titolo = "Traguardo A2",
+            descrizione = "Situazioni di vita quotidiana e scambi semplici con maggiore autonomia.",
+            descrittori = listOf(
+                "Descrivere la propria vita quotidiana, il lavoro e l'ambiente.",
+                "Capire l'essenziale di annunci, dialoghi e brevi testi.",
+                "Scrivere brevi messaggi e appunti su argomenti familiari.",
+                "Affrontare situazioni quotidiane e scambiare informazioni semplici."
+            )
+        ),
+        MiniCertificazione(
+            id = "mini-b1",
+            livello = LivelloCEFR.B1,
+            titolo = "Traguardo B1",
+            descrizione = "Esperienze, opinioni e conversazioni su temi noti con frasi collegate.",
+            descrittori = listOf(
+                "Raccontare esperienze, progetti e opinioni con frasi collegate.",
+                "Capire i punti principali di testi e discorsi su temi noti.",
+                "Scrivere testi semplici su argomenti familiari o di interesse.",
+                "Gestire conversazioni su temi quotidiani e raccontare un'esperienza."
+            )
+        )
+    )
+
+    /** Mini-certificazione del livello richiesto, oppure null se non prevista. */
+    fun miniPer(livello: LivelloCEFR): MiniCertificazione? =
+        miniCertificazioni().firstOrNull { it.livello == livello }
 }

@@ -61,6 +61,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.alessandro.openlingo.data.CalibrazioneEsercizi
 import com.alessandro.openlingo.data.EsempioGrammatica
 import com.alessandro.openlingo.data.EsercizioUnita
 import com.alessandro.openlingo.data.GrammaticaSyllabus
@@ -118,6 +119,9 @@ fun UnitaGrammaticaScreen(
     var codaRipasso by rememberSaveable(unitaId) { mutableStateOf(listOf<Int>()) }
     var indiceRipasso by rememberSaveable(unitaId) { mutableStateOf(0) }
     var inRipasso by rememberSaveable(unitaId) { mutableStateOf(false) }
+    // Esiti del primo tentativo (senza il ripasso a fine sessione): servono a
+    // calibrare la difficoltà della sessione successiva sulla regola dell'85%.
+    var esitiSessione by remember(unitaId, tentativi) { mutableStateOf(listOf<Boolean>()) }
 
     // Banco della lezione: esercizi scritti + quelli generati dall'AI.
     val rotazioni by vm.rotazioniEsercizi.collectAsStateWithLifecycle()
@@ -169,6 +173,7 @@ fun UnitaGrammaticaScreen(
         codaRipasso = emptyList()
         indiceRipasso = 0
         inRipasso = false
+        esitiSessione = emptyList()
         if (nuovaSessione) {
             tentativi += 1
             seme = System.currentTimeMillis()
@@ -196,6 +201,7 @@ fun UnitaGrammaticaScreen(
         verificato = true
         FeedbackSensoriale.segna(context, corretto, suoniAttivi)
         if (inRipasso) return
+        esitiSessione = esitiSessione + corretto
         if (corretto) {
             corrette += 1
         } else {
@@ -226,6 +232,20 @@ fun UnitaGrammaticaScreen(
 
     LaunchedEffect(finito) {
         if (finito && !salvato) {
+            val (nuovoLivello, esitiAggiornati) = CalibrazioneEsercizi.registra(
+                sessione.rotazione.livelloCalibrato,
+                sessione.rotazione.esitiRecenti,
+                esitiSessione
+            )
+            if (esitiSessione.isNotEmpty()) {
+                vm.aggiornaRotazione(
+                    unita.id,
+                    sessione.rotazione.copy(
+                        livelloCalibrato = nuovoLivello,
+                        esitiRecenti = esitiAggiornati
+                    )
+                )
+            }
             vm.salvaPadronanzaGrammatica(
                 unitaId = unita.id,
                 corrette = corrette,

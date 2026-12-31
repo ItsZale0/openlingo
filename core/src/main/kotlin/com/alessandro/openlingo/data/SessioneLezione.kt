@@ -2,6 +2,7 @@ package com.alessandro.openlingo.data
 
 import com.alessandro.openlingo.data.local.EsercizioGenEntity
 import com.alessandro.openlingo.data.local.RotazioneUnita
+import kotlin.math.abs
 
 /**
  * Costruisce la sessione di esercizi di una lezione.
@@ -142,13 +143,27 @@ object SessioneLezione {
             seme = seme
         )
         val primaSessione = rotazione.visti.isEmpty()
-        val scelti = scegliPerDifficolta(candidati, ordine, n, primaSessione).map { candidati[it] }
+        // Calibrazione 85%: solo se ci sono esiti recenti si pesca vicino al
+        // livello calibrato; con rotazione nuova il comportamento è invariato.
+        val livelloBersaglio = if (rotazione.esitiRecenti.isNotEmpty()) {
+            rotazione.livelloCalibrato.coerceIn(
+                DifficoltaEsercizi.MINIMA,
+                DifficoltaEsercizi.MASSIMA
+            )
+        } else {
+            null
+        }
+        val scelti = scegliPerDifficolta(
+            candidati, ordine, n, primaSessione, livelloBersaglio
+        ).map { candidati[it] }
         val ids = scelti.map { it.id }
         val nuova = RotazioneUnita(
             visti = (visti + ids).distinct(),
             ultimi = ids,
             sessione = ids,
-            seme = seme
+            seme = seme,
+            livelloCalibrato = rotazione.livelloCalibrato,
+            esitiRecenti = rotazione.esitiRecenti
         )
         return SessioneUnita(conOpzioniMescolate(scelti, seme), nuova)
     }
@@ -177,6 +192,9 @@ object SessioneLezione {
      *
      * Nella prima sessione di una unità la produzione non compare: chi apre
      * l'argomento per la prima volta deve prima vedere la regola in azione.
+     * Con [livelloBersaglio] (calibrazione 85%) gli slot rimanenti sono riempiti
+     * partendo dagli esercizi più vicini al livello, a parità di distanza nel
+     * ordine mescolato; senza bersaglio l'ordine mescolato resta invariato.
      * Alla fine la sessione è ordinata per difficoltà crescente, così il
      * tentativo ha una scala e non un salto casuale.
      */
@@ -184,7 +202,8 @@ object SessioneLezione {
         banco: List<EsercizioUnita>,
         mescolati: List<Int>,
         n: Int,
-        primaSessione: Boolean
+        primaSessione: Boolean,
+        livelloBersaglio: Int? = null
     ): List<Int> {
         // In prima sessione la produzione è esclusa; se il banco non ha
         // abbastanza altri esercizi si torna al banco completo, perché una
@@ -230,7 +249,16 @@ object SessioneLezione {
                 banco[it].tipo == tipo && it !in scelti && ammesso(it)
             }?.let { aggiungi(it) }
         }
-        for (indice in disponibili) {
+        val successivi = if (livelloBersaglio == null) {
+            disponibili
+        } else {
+            disponibili.sortedWith(
+                compareBy<Int> {
+                    abs(DifficoltaEsercizi.punteggio(banco[it]) - livelloBersaglio)
+                }.thenBy { disponibili.indexOf(it) }
+            )
+        }
+        for (indice in successivi) {
             if (scelti.size >= n) break
             if (indice in scelti) continue
             if (ammesso(indice)) aggiungi(indice)

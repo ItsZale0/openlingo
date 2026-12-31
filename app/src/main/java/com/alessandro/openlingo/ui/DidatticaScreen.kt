@@ -95,6 +95,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.Composto
+import com.alessandro.openlingo.data.CoperturaLessicale
 import com.alessandro.openlingo.data.DidatticaImmersione
 import com.alessandro.openlingo.data.DomandaComprensione
 import com.alessandro.openlingo.data.FraseImmersione
@@ -134,7 +135,15 @@ fun DidatticaScreen(
     var tappa by rememberSaveable(livello) { mutableIntStateOf(0) }
     var giro by rememberSaveable(livello) { mutableIntStateOf(0) }
 
-    val storia = remember(livello, giro) { DidatticaImmersione.storiaAttiva(livello, giro) }
+    val parole by vm.parole.collectAsStateWithLifecycle(emptyList())
+    val paroleNote = remember(parole) { parole.map { it.german } }
+    val storia = remember(livello, giro, paroleNote) {
+        CoperturaLessicale.storiaAdatta(
+            DidatticaImmersione.storie(livello),
+            paroleNote,
+            giro
+        ) ?: DidatticaImmersione.storiaAttiva(livello, giro)
+    }
     val regole = remember(storia) { DidatticaImmersione.regoleDellaStoria(storia) }
     val miniera = remember(livello, giro) { DidatticaImmersione.frasiNuove(livello, giro) }
     val composti = remember(livello) { DidatticaImmersione.composti(livello) }
