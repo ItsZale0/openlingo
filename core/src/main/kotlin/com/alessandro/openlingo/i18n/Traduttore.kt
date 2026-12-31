@@ -9998,6 +9998,7 @@ object Traduttore {
         r.putAll(esattoChunk22())
         r.putAll(esattoChunk23())
         r.putAll(esattoChunk24())
+        r.putAll(esattoChunk25())
         r
     }
 
@@ -10755,6 +10756,22 @@ object Traduttore {
         "Capire i punti principali di testi e discorsi su temi noti." to "Understand the main points of texts and speech on familiar topics.",
         "Scrivere testi semplici su argomenti familiari o di interesse." to "Write simple texts on familiar or interesting topics.",
         "Gestire conversazioni su temi quotidiani e raccontare un'esperienza." to "Handle conversations on everyday topics and recount an experience.",
+    )
+
+    private fun esattoChunk25(): Map<String, String> = mapOf(
+        // Discriminazione uditiva (HVPT) e ritenzione stimata
+        "Discrimina" to "Discriminate",
+        "Ascolta e scegli la parola che senti" to "Listen and choose the word you hear",
+        "Era" to "It was",
+        "Ricomincia" to "Start over",
+        "Ritenzione stimata" to "Estimated retention",
+        "stima dal tuo storico di ripassi" to "estimate from your review history",
+        // Rubrica produzione scritta (criteri Goethe/telc/ÖSD)
+        "Punteggio per criterio" to "Score by criterion",
+        "Totale" to "Total",
+        "Adempimento del compito" to "Task fulfilment",
+        "Coerenza" to "Coherence",
+        "Correttezza formale" to "Formal accuracy",
     )
 
 }

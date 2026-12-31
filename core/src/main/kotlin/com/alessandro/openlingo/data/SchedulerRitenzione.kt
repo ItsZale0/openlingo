@@ -85,4 +85,23 @@ object SchedulerRitenzione {
         val stabilita = max(1f, review.intervalDays.toFloat() * review.easeFactor / 2.5f)
         return exp(-giorni / stabilita).toFloat().coerceIn(0f, 1f)
     }
+
+    /**
+     * Stima aggregata della ritenzione sulle sole carte con uno storico di
+     * ripasso ([ReviewEntity.lastReviewedAt] non nullo): le carte mai ripassate
+     * sono escluse per non gonfiare la media. Restituisce null se non c'e'
+     * alcuna carta ripassata. Media delle [ritenzioneStimata] individuali,
+     * limitata a 0f..1f: e' una euristica da tarare sui log di ripasso.
+     */
+    fun ritenzioneMedia(
+        reviews: Collection<ReviewEntity>,
+        now: Long = System.currentTimeMillis()
+    ): Float? {
+        val ripassate = reviews.filter { it.lastReviewedAt != null }
+        if (ripassate.isEmpty()) return null
+        return ripassate.map { ritenzioneStimata(it, now) }
+            .average()
+            .toFloat()
+            .coerceIn(0f, 1f)
+    }
 }

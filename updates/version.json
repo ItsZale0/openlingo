@@ -1,8 +1,8 @@
 {
-  "versionCode": 357,
-  "versionName": "1.51.34",
-  "changelog": "Calibrazione 85% estesa anche alla lezione rapida. Nuovo traguardo di livello multi-competenza nella schermata Progressi: superato quando lessico, grammatica, comprensione e produzione sono tutti sopra il 60%. Immersione più precisa: pre-insegnamento solo delle parole non ancora note, copertura reale visibile e scelta dell'episodio basata sulle parole già dimostrate. Ripasso basato sulla ritenzione: gli intervalli crescono in base alla facilità del ricordo, dopo un errore si accorciano senza azzerare tutto, tetto a 365 giorni.",
-  "minVersionCode": 0,
-  "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.34/OpenLingo-v1.51.34.apk",
-  "apkSha256": "4515a65a8fd45aa12ea37be2d71441cf95a5bece85113e8dd9eb107bca06780c"
+    "changelog":  "Nuovo allenamento di discriminazione uditiva in Pronuncia: ascolti una parola con voci diverse e scegli tra le due coppie minime, con ripasso degli errori e voce cambiata. Nella schermata Progressi compare la ritenzione stimata dal tuo storico di ripassi. Nella correzione della produzione scritta vedi il punteggio per ciascuno dei quattro criteri (adempimento, coerenza, lessico, correttezza formale) con totale e giudizio.",
+    "minVersionCode":  0,
+    "versionName":  "1.51.35",
+    "versionCode":  358,
+    "apkSha256":  "c42d937d6209011a8a7b1c984a03a9478c6ed691888bf0215ac88bbc355bd7f0",
+    "apkUrl":  "https://github.com/ItsZale0/openlingo/releases/download/v1.51.35/OpenLingo-v1.51.35.apk"
 }

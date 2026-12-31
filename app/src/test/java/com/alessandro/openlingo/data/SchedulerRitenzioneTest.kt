@@ -2,6 +2,8 @@ package com.alessandro.openlingo.data
 
 import com.alessandro.openlingo.data.local.ReviewEntity
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.concurrent.TimeUnit
@@ -120,5 +122,40 @@ class SchedulerRitenzioneTest {
         listOf(subito, dopoUnGiorno, dopoDieciGiorni, dopoMolto).forEach {
             assertTrue(it in 0f..1f)
         }
+    }
+
+    @Test
+    fun `ritenzioneMedia esclude le carte mai ripassate e restituisce null se non ce ne sono`() {
+        assertNull(SchedulerRitenzione.ritenzioneMedia(emptyList(), ora))
+        val maiRipassata = carta(lastReviewedAt = null)
+        assertNull(SchedulerRitenzione.ritenzioneMedia(listOf(maiRipassata), ora))
+    }
+
+    @Test
+    fun `ritenzioneMedia e compresa tra 0 e 1 con carte ripassate di recente`() {
+        val media = SchedulerRitenzione.ritenzioneMedia(
+            listOf(
+                carta(intervalDays = 10, easeFactor = 2.5f, lastReviewedAt = ora - 2 * giorno),
+                carta(intervalDays = 3, easeFactor = 2.0f, lastReviewedAt = ora - 4 * giorno),
+                carta(lastReviewedAt = null)
+            ),
+            ora
+        )
+        assertNotNull(media)
+        assertTrue(media!! in 0f..1f)
+        assertTrue(media < 1f)
+    }
+
+    @Test
+    fun `ritenzioneMedia e quasi 1 quando tutte le carte sono ripassate adesso`() {
+        val media = SchedulerRitenzione.ritenzioneMedia(
+            listOf(
+                carta(intervalDays = 1, lastReviewedAt = ora),
+                carta(intervalDays = 30, easeFactor = 2.8f, lastReviewedAt = ora)
+            ),
+            ora
+        )
+        assertNotNull(media)
+        assertEquals(1f, media!!, 0.0001f)
     }
 }

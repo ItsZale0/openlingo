@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.alessandro.openlingo.data.local.ProfiloUtente
 import com.alessandro.openlingo.data.DeduplicaEsercizi
+import com.alessandro.openlingo.data.ValutazioneProduzione
 import com.alessandro.openlingo.ui.theme.Spaziature
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.remote.TipoEsercizio
@@ -108,6 +109,10 @@ fun ProduzioneScrittaScreen(
     val apiKey by vm.tutorApiKey.collectAsStateWithLifecycle("")
     // Ultima correzione ricevuta dal tutor per il testo inviato da questa schermata
     val ultimaCorrezione = risposte.firstOrNull { it.testo.trim() == testoUtente.trim() }?.correzione
+    val profiloAttivo by vm.profiloAttivo.collectAsStateWithLifecycle(null)
+    val ultimaValutazione = remember(profiloAttivo, mostraCorrezione) {
+        profiloAttivo?.stato?.progresso?.valutazioniProduzione?.lastOrNull()
+    }
     var generaInCorso by remember { mutableStateOf(false) }
     var erroreGen by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
@@ -394,6 +399,9 @@ fun ProduzioneScrittaScreen(
                                         markdown = ultimaCorrezione,
                                         color = MaterialTheme.colorScheme.onSecondaryContainer
                                     )
+                                    if (mostraCorrezione && ultimaValutazione != null) {
+                                        RubricaProduzione(ultimaValutazione)
+                                    }
                                     Spacer(Modifier.height(Spaziature.sm))
                                     TextButton(onClick = onVaiACorrezioni) {
                                         Text(t("Vedi tutte le correzioni"))
@@ -436,4 +444,56 @@ fun ProduzioneScrittaScreen(
             confirmButton = { TextButton(onClick = { erroreGen = null }) { Text(t("OK")) } }
         )
     }
+}
+
+/** Punteggio sui quattro criteri ufficiali Goethe/telc/ÖSD dell'ultima prova. */
+@Composable
+private fun RubricaProduzione(v: ValutazioneProduzione) {
+    val coloreTesto = MaterialTheme.colorScheme.onSecondaryContainer
+    val criteri = listOf(
+        t("Adempimento del compito") to v.erfuellung,
+        t("Coerenza") to v.kohaerenz,
+        t("Lessico") to v.wortschatz,
+        t("Correttezza formale") to v.strukturen
+    )
+    HorizontalDivider(
+        modifier = Modifier.padding(vertical = 8.dp),
+        color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.2f)
+    )
+    Text(
+        t("Punteggio per criterio"),
+        style = MaterialTheme.typography.titleSmall,
+        fontWeight = FontWeight.SemiBold,
+        color = coloreTesto
+    )
+    Spacer(Modifier.height(6.dp))
+    criteri.forEach { (etichetta, punteggio) ->
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(etichetta, style = MaterialTheme.typography.bodySmall, color = coloreTesto)
+            Text(
+                "${punteggio.toInt()}/100",
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.SemiBold,
+                color = coloreTesto
+            )
+        }
+        LinearProgressIndicator(
+            progress = { (punteggio / 100f).coerceIn(0f, 1f) },
+            modifier = Modifier.fillMaxWidth().height(4.dp),
+            color = MaterialTheme.colorScheme.primary,
+            trackColor = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.15f)
+        )
+        Spacer(Modifier.height(4.dp))
+    }
+    Spacer(Modifier.height(4.dp))
+    Text(
+        t("Totale") + ": ${v.punteggio.toInt()}/100 · " +
+            (if (v.superato) t("Superato") else t("Da consolidare")) + " · " + v.praedikat,
+        style = MaterialTheme.typography.labelSmall,
+        fontWeight = FontWeight.SemiBold,
+        color = coloreTesto
+    )
 }

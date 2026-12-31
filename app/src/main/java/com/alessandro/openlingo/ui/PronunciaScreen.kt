@@ -40,7 +40,9 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -53,6 +55,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.alessandro.openlingo.data.DiscriminazioneUdito
 import com.alessandro.openlingo.data.Pronuncia
 import com.alessandro.openlingo.ui.theme.Spaziature
 import java.io.File
@@ -61,7 +64,8 @@ import java.util.Locale
 enum class SezionePronuncia(val etichetta: String) {
     COPPIE("Coppie minime"),
     FRASI("Frasi"),
-    CONSIGLI("Regole")
+    CONSIGLI("Regole"),
+    ASCOLTO("Discrimina")
 }
 
 /** Registratore audio minimale: un solo file in cache, riascoltabile. */
@@ -342,6 +346,10 @@ fun PronunciaScreen(
                     }
                 }
 
+                SezionePronuncia.ASCOLTO -> {
+                    SezioneDiscrimina(tts)
+                }
+
                 SezionePronuncia.CONSIGLI -> {
                     Pronuncia.consigli.forEach { consiglio ->
                         Card(
@@ -414,6 +422,127 @@ private fun RegistrazioneRow(
                     Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(4.dp))
                     Text(t("Riascolta"))
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Addestramento percettivo HVPT: si ascolta una delle due parole della coppia
+ * con voci TTS diverse e si sceglie quella sentita; gli errori tornano in un
+ * ripasso con voce diversa.
+ */
+@Composable
+private fun SezioneDiscrimina(tts: TtsHelper) {
+    var sessione by remember { mutableStateOf(DiscriminazioneUdito.sessioni(seme = 2025)) }
+    var indice by remember { mutableIntStateOf(0) }
+    var scelta by remember { mutableStateOf<String?>(null) }
+    var risposte by remember { mutableStateOf(listOf<Boolean>()) }
+    var sbagliate by remember { mutableStateOf(listOf<DiscriminazioneUdito.ProvaAscolto>()) }
+    var faseRipasso by remember { mutableStateOf(false) }
+    var sessioneRipasso by remember { mutableStateOf(listOf<DiscriminazioneUdito.ProvaAscolto>()) }
+
+    val lista = if (faseRipasso) sessioneRipasso else sessione
+    val prova = lista.getOrNull(indice)
+
+    LaunchedEffect(prova?.id) {
+        if (prova != null) {
+            tts.speak(prova.bersaglio, velocita = prova.voce.velocita, pitch = prova.voce.pitch)
+        }
+    }
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+    ) {
+        Column(Modifier.fillMaxWidth().padding(Spaziature.md)) {
+            if (prova == null) {
+                val esito = DiscriminazioneUdito.esito(risposte)
+                Text(
+                    t("Accuratezza") + ": ${(esito.accuratezza * 100).toInt()}%",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Spacer(Modifier.height(Spaziature.sm))
+                Button(onClick = {
+                    sessione = DiscriminazioneUdito.sessioni(seme = risposte.size + 17)
+                    indice = 0
+                    scelta = null
+                    risposte = emptyList()
+                    sbagliate = emptyList()
+                    faseRipasso = false
+                    sessioneRipasso = emptyList()
+                }) {
+                    Text(t("Ricomincia"))
+                }
+            } else {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        t("Ascolta e scegli la parola che senti"),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Text(
+                        "${indice + 1}/${lista.size}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Spacer(Modifier.height(Spaziature.sm))
+                OutlinedButton(onClick = {
+                    tts.speak(prova.bersaglio, velocita = prova.voce.velocita, pitch = prova.voce.pitch)
+                }) {
+                    Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text(t("Riascolta"))
+                }
+                Spacer(Modifier.height(Spaziature.md))
+                Row(horizontalArrangement = Arrangement.spacedBy(Spaziature.sm)) {
+                    listOf(prova.coppia.a, prova.coppia.b).forEach { parola ->
+                        OutlinedButton(
+                            onClick = {
+                                if (scelta == null) {
+                                    scelta = parola
+                                    val ok = DiscriminazioneUdito.giusta(prova, parola)
+                                    risposte = risposte + ok
+                                    if (!ok) sbagliate = sbagliate + prova
+                                }
+                            },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(parola, style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                        }
+                    }
+                }
+                scelta?.let { data ->
+                    Spacer(Modifier.height(Spaziature.sm))
+                    val ok = DiscriminazioneUdito.giusta(prova, data)
+                    Text(
+                        if (ok) t("Corretto") else t("Era") + " " + prova.bersaglio,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
+                    )
+                    Spacer(Modifier.height(Spaziature.xs))
+                    Button(onClick = {
+                        if (indice + 1 < lista.size) {
+                            indice++
+                            scelta = null
+                        } else if (!faseRipasso && sbagliate.isNotEmpty()) {
+                            sessioneRipasso = DiscriminazioneUdito.ripassoErrori(sbagliate, seme = 7)
+                            faseRipasso = true
+                            indice = 0
+                            scelta = null
+                        } else {
+                            indice = lista.size
+                            scelta = null
+                        }
+                    }) {
+                        Text(t("Prossima"))
+                    }
                 }
             }
         }

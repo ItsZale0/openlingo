@@ -49,6 +49,7 @@ import com.alessandro.openlingo.data.CalcoloProgresso
 import com.alessandro.openlingo.data.CertificazioniUfficiali
 import com.alessandro.openlingo.data.ErroreEntity
 import com.alessandro.openlingo.data.ReportInsegnante
+import com.alessandro.openlingo.data.SchedulerRitenzione
 import com.alessandro.openlingo.data.ValutazioneTraguardo
 import com.alessandro.openlingo.data.local.ProfiloUtente
 import com.alessandro.openlingo.ui.theme.dimensioneContenuto
@@ -71,6 +72,8 @@ fun ProgressoScreen(vm: OpenLingoViewModel, onIndietro: (() -> Unit)? = null) {
     val p by vm.progressoReale.collectAsStateWithLifecycle(null)
     val profilo by vm.profiloAttivo.collectAsStateWithLifecycle(null)
     val errori by vm.errori.collectAsStateWithLifecycle(emptyList())
+    val reviews by vm.reviews.collectAsStateWithLifecycle(emptyMap())
+    val ritenzione = remember(reviews) { SchedulerRitenzione.ritenzioneMedia(reviews.values) }
 
     ScreenScaffold(t("Progresso"), onBack = onIndietro) {
         val pr = p
@@ -112,7 +115,7 @@ fun ProgressoScreen(vm: OpenLingoViewModel, onIndietro: (() -> Unit)? = null) {
             CardTraguardoLivello(pr)
 
             // ---- 2. Numeri chiave ----
-            CardNumeriChiave(pr)
+            CardNumeriChiave(pr, ritenzione)
 
             // ---- 3. Cosa fare adesso ----
             CardProssimoPasso(pr)
@@ -272,7 +275,10 @@ private fun CardTraguardoLivello(pr: CalcoloProgresso.ProgressoReale) {
 }
 
 @Composable
-private fun CardNumeriChiave(pr: CalcoloProgresso.ProgressoReale) {
+private fun CardNumeriChiave(
+    pr: CalcoloProgresso.ProgressoReale,
+    ritenzione: Float? = null
+) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
@@ -310,6 +316,15 @@ private fun CardNumeriChiave(pr: CalcoloProgresso.ProgressoReale) {
                     MaterialTheme.colorScheme.tertiary, Modifier.weight(1f))
                 Kpi(t("Studio"), "${pr.minutiStudiati}m", t("minuti stimati"),
                     MaterialTheme.colorScheme.secondary, Modifier.weight(1f))
+            }
+            if (ritenzione != null) {
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    t("Ritenzione stimata") + ": ${(ritenzione * 100).toInt()}% · " +
+                        t("stima dal tuo storico di ripassi"),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     }
