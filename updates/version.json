@@ -1,8 +1,8 @@
 {
-    "changelog":  "Ripasso dentro la sessione a distanza crescente: gli esercizi sbagliati tornano dopo 2 domande e poi dopo 4, fino a tre tentativi, senza gonfiare punteggio né calibrazione. Gli errori della produzione scritta individuati dal tutor finiscono nel Quaderno errori con ripasso differito a un giorno. Roadmap didattica aggiornata.",
+    "changelog":  "Compiti orali task-based in Esercizi di conversazione: nove situazioni A1/A2/B1 con obiettivo, punti guida, modello audio, registrazione e correzione del tutor; gli errori finiscono nel Quaderno. Misura dei progressi: salva una fotografia delle quattro competenze e confronta prima/dopo in Progressi. Linguaggio più neutro: notifiche e schermate senza pressione da serie, KPI rinominato Giorni attivi.",
     "minVersionCode":  0,
-    "versionName":  "1.51.36",
-    "versionCode":  359,
-    "apkSha256":  "69f964ac69bd1816479b8828de3d81cdd38dc6574699ab14600a22ac073e367d",
-    "apkUrl":  "https://github.com/ItsZale0/openlingo/releases/download/v1.51.36/OpenLingo-v1.51.36.apk"
+    "versionName":  "1.51.37",
+    "versionCode":  360,
+    "apkSha256":  "15702b0cbe0e7417dddea1bbb575bc0668c144585b6de0f957fc71f34902232e",
+    "apkUrl":  "https://github.com/ItsZale0/openlingo/releases/download/v1.51.37/OpenLingo-v1.51.37.apk"
 }

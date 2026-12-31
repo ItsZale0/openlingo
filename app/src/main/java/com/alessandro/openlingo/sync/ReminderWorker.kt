@@ -51,7 +51,7 @@ class ReminderWorker(
         if (dueCount > 0) {
             sendNotification(
                 title = "Ripasso giornaliero",
-                message = "Hai $dueCount parole da ripassare oggi. Non perdere la serie!",
+                message = "Hai $dueCount parole da ripassare oggi. Quando vuoi, sono qui.",
                 dueCount = dueCount
             )
         } else if (paroleTotali > 0) {

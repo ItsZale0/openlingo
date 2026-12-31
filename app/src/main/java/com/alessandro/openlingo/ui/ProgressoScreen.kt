@@ -48,6 +48,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.CalcoloProgresso
 import com.alessandro.openlingo.data.CertificazioniUfficiali
 import com.alessandro.openlingo.data.ErroreEntity
+import com.alessandro.openlingo.data.MisuraProgressi.EsitoMisura
+import com.alessandro.openlingo.data.MisuraProgressi
 import com.alessandro.openlingo.data.ReportInsegnante
 import com.alessandro.openlingo.data.SchedulerRitenzione
 import com.alessandro.openlingo.data.ValutazioneTraguardo
@@ -117,6 +119,13 @@ fun ProgressoScreen(vm: OpenLingoViewModel, onIndietro: (() -> Unit)? = null) {
             // ---- 2. Numeri chiave ----
             CardNumeriChiave(pr, ritenzione)
 
+            // ---- 2b. Misura pre/post delle competenze ----
+            CardMisuraProgressi(
+                pr = pr,
+                misure = profilo?.stato?.misureProgressi.orEmpty(),
+                onSalva = { vm.salvaMisuraProgressi() }
+            )
+
             // ---- 3. Cosa fare adesso ----
             CardProssimoPasso(pr)
 
@@ -176,8 +185,8 @@ private fun CardLivello(pr: CalcoloProgresso.ProgressoReale) {
             Spacer(Modifier.height(8.dp))
             Text(
                 when {
-                    pr.streakGiorni >= 7 -> "${pr.streakGiorni} " + t("giorni di fila. Sei inarrestabile!")
-                    pr.streakGiorni >= 3 -> "${pr.streakGiorni} " + t("giorni di fila. Continua così!")
+                    pr.streakGiorni >= 7 -> "${pr.streakGiorni} " + t("giorni di pratica. Con calma.")
+                    pr.streakGiorni >= 3 -> "${pr.streakGiorni} " + t("giorni di pratica. Continua così!")
                     pr.streakGiorni > 0 -> "${pr.streakGiorni} " + t("giorno di fila. Ogni giorno conta.")
                     else -> t("Inizia oggi il tuo streak: basta un esercizio.")
                 },
@@ -312,7 +321,7 @@ private fun CardNumeriChiave(
             }
             Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Kpi(t("Streak"), "${pr.streakGiorni}g", t("record") + " ${pr.streakRecord}g",
+                Kpi(t("Giorni attivi"), "${pr.streakGiorni}g", t("record") + " ${pr.streakRecord}g",
                     MaterialTheme.colorScheme.tertiary, Modifier.weight(1f))
                 Kpi(t("Studio"), "${pr.minutiStudiati}m", t("minuti stimati"),
                     MaterialTheme.colorScheme.secondary, Modifier.weight(1f))
@@ -323,6 +332,91 @@ private fun CardNumeriChiave(
                     t("Ritenzione stimata") + ": ${(ritenzione * 100).toInt()}% · " +
                         t("stima dal tuo storico di ripassi"),
                     style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Misura pre/post (Fase 5): salva una fotografia delle 4 competenze e,
+ * da due misure in poi, mostra il confronto tra la prima e l'ultima.
+ * Niente giudizi o pressioni: solo i numeri reali che cambiano nel tempo.
+ */
+@Composable
+private fun CardMisuraProgressi(
+    pr: CalcoloProgresso.ProgressoReale?,
+    misure: List<EsitoMisura>,
+    onSalva: () -> Unit
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+    ) {
+        Column(Modifier.fillMaxWidth().padding(12.dp).animateContentSize()) {
+            Text(
+                t("Misura dei progressi"),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold
+            )
+            Text(
+                t("Fotografa le quattro competenze per confrontare prima e dopo."),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(10.dp))
+            OutlinedButton(onClick = onSalva, enabled = pr != null) {
+                Text(t("Salva misura di oggi"))
+            }
+
+            if (misure.size >= 2) {
+                val c = MisuraProgressi.confronto(misure.first(), misure.last())
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    t("Da") + " ${c.giorniTrascorsi} " + t("giorni"),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(4.dp))
+                val righe = listOf(
+                    Triple(t("Lessico"), c.iniziale.lessico, c.finale.lessico),
+                    Triple(t("Grammatica"), c.iniziale.grammatica, c.finale.grammatica),
+                    Triple(t("Comprensione"), c.iniziale.comprensione, c.finale.comprensione),
+                    Triple(t("Produzione"), c.iniziale.produzione, c.finale.produzione)
+                )
+                righe.forEach { (nome, iniziale, finale) ->
+                    val delta = finale - iniziale
+                    val colore = when {
+                        delta > 0 -> MaterialTheme.colorScheme.primary
+                        delta < 0 -> MaterialTheme.colorScheme.error
+                        else -> MaterialTheme.colorScheme.onSurfaceVariant
+                    }
+                    Row(
+                        Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(nome, style = MaterialTheme.typography.bodySmall)
+                        Text(
+                            "$iniziale → $finale (${if (delta > 0) "+" else ""}$delta)",
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.Bold,
+                            color = colore
+                        )
+                    }
+                }
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    t("Media") + ": ${c.mediaFinale}/100",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            } else if (misure.size == 1) {
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    t("Una misura salvata: salva un'altra misura più avanti per vedere il confronto."),
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }

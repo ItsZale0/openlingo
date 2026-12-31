@@ -1,5 +1,6 @@
 package com.alessandro.openlingo.data.local
 
+import com.alessandro.openlingo.data.MisuraProgressi.EsitoMisura
 import com.alessandro.openlingo.data.EsercizioAscolto
 import com.alessandro.openlingo.data.PadronanzaGrammatica
 import com.alessandro.openlingo.data.TestB1
@@ -418,7 +419,12 @@ data class ProfiloStato(
      * valore = true se l'esercizio è corretto, false se è sbagliato/ambiguo.
      * Gli esercizi segnati come sbagliati vengono esclusi e non riproposti.
      */
-    val feedbackEsercizi: Map<String, Boolean> = emptyMap()
+    val feedbackEsercizi: Map<String, Boolean> = emptyMap(),
+    /**
+     * Fotografie pre/post delle 4 competenze (Fase 5: misura dei progressi).
+     * Default vuoto = i profili salvati prima di questo campo restano validi.
+     */
+    val misureProgressi: List<EsitoMisura> = emptyList()
 )
 
 /**

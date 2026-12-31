@@ -63,10 +63,16 @@ riportati nella letteratura, non promesse di risultato per il singolo utente.
   con chatbot AI, prompt di interazione e feedback sui descrittori CEFR.
 - Motivazione SDT: autonomy (scelta del tema), competence (progresso reale),
   relatedness (tono del tutor), senza meccaniche punitive.
+- **Compiti orali task-based (implementato in v1.51.37)**: `CompitiOrale`: 9 compiti
+  A1/A2/B1, registrazione + correzione AI, errori nel Quaderno.
+- **Audit SDT (implementato in v1.51.37)**: rimosso linguaggio di pressione da
+  notifiche e UI, streak -> giorni attivi.
 
 ### Fase 5 — Validazione e multi-lingua
 - Valutazione pre/post con descrittori CEFR-like (comprensione, lessico, produzione)
   e misura del tempo utile, non del tempo di schermo.
+- **Misura pre/post (implementato in v1.51.37)**: `MisuraProgressi`: fotografia
+  4 competenze, confronto prima/dopo in Progressi.
 - Estensione del motore ad altre lingue target riusando il localization layer.
 - Raccolta di dati locali anonimizzati per validare le soglie di calibrazione.
 

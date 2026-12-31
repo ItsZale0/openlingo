@@ -35,6 +35,7 @@ import com.alessandro.openlingo.data.local.ProviderAI
 import com.alessandro.openlingo.data.local.configurazioneAI
 import com.alessandro.openlingo.data.local.providerEffettivo
 import com.alessandro.openlingo.data.CalcoloCompetenze
+import com.alessandro.openlingo.data.MisuraProgressi
 import com.alessandro.openlingo.data.ControlloGrammatica
 import com.alessandro.openlingo.data.EserciziLessico
 import com.alessandro.openlingo.data.EsercizioLessico
@@ -1077,6 +1078,29 @@ class OpenLingoViewModel(application: Application) : AndroidViewModel(applicatio
                 t("Complimenti! I tuoi progressi ti portano a ") + " ${stimato.label} " + t("!")
             else
                 t("Livello riallineato a ") + " ${stimato.label} " + t(": completa più test per avanzare.")
+        }
+    }
+
+    /**
+     * Salva una fotografia delle 4 competenze per il confronto pre/post (Fase 5).
+     * Usa gli stessi dati reali di [verificaEPromuovi] e conserva al massimo
+     * 20 misure, così lo stato del profilo non cresce senza limite.
+     */
+    fun salvaMisuraProgressi() {
+        viewModelScope.launch {
+            val profilo = profileManager.profiloAttivo() ?: return@launch
+            val parole = repo.observeWords().first()
+            val reviews = repo.reviewsFlow.first()
+            val log = repo.ripassiLogFlow.first()
+            val progresso = profilo.stato.progresso
+            val competenze = CalcoloCompetenze.calcola(
+                parole, reviews, progresso, System.currentTimeMillis(), log
+            )
+            val misura = MisuraProgressi.daCompetenze(competenze, System.currentTimeMillis())
+            val aggiornate = (profilo.stato.misureProgressi + misura).takeLast(20)
+            profileManager.aggiornaStatoAttivo(
+                profilo.stato.copy(misureProgressi = aggiornate), immediato = true
+            )
         }
     }
 

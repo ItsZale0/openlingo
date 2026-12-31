@@ -284,7 +284,7 @@ object AdaptiveSessionEngine {
             sessioni.any { it.urgente } -> t("Oggi conviene concentrarsi sulle aree con il badge Priorità.")
             daRipassare >= 20 -> t("Tante parole da ripassare. Inizia dal ripasso!")
             daRipassare >= 10 -> t("Buon ritmo! Mantieni la costanza.")
-            progresso.streakGiorni >= 7 -> t("Streak di ${progresso.streakGiorni} giorni! Sei inarrestabile.")
+            progresso.streakGiorni >= 7 -> t("Streak di ${progresso.streakGiorni} giorni! Continua con calma.")
             competenze.grammatica >= 60f && daRipassare == 0 -> t("Prosegui così, stai facendo ottimi progressi.")
             else -> t("Buona sessione di studio!")
         }

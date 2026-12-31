@@ -25,8 +25,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
+import com.alessandro.openlingo.data.CompitiOrale
 import com.alessandro.openlingo.data.RotoreEsercizi
 import com.alessandro.openlingo.data.Sprechuebungen
+import com.alessandro.openlingo.data.local.FeedbackEntry
 import com.alessandro.openlingo.ui.theme.Spaziature
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.LocalContext
@@ -64,6 +66,16 @@ fun SprechuebungenScreen(
     var messaggio by remember { mutableStateOf<String?>(null) }
     var permessoNegato by remember { mutableStateOf(false) }
     var valutazione by remember(indice) { mutableIntStateOf(0) }
+
+    // Compiti orali task-based (Fase 4): stato separato dal banco di prompt.
+    var modalitaCompiti by remember { mutableStateOf(false) }
+    val compiti = remember(livello) { CompitiOrale.perLivello(livello) }
+    var indiceCompito by remember(livello) { mutableIntStateOf(0) }
+    var testoRisposta by remember { mutableStateOf("") }
+    var testoInviato by remember { mutableStateOf<String?>(null) }
+    val correzioneInCorso by vm.correzioneInCorso.collectAsStateWithLifecycle(false)
+    val risposte by vm.risposte.collectAsStateWithLifecycle()
+    val apiKey by vm.tutorApiKey.collectAsStateWithLifecycle("")
 
     val launcher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -125,12 +137,9 @@ fun SprechuebungenScreen(
     }
 
     val prompt = prompts.getOrNull(indiciGiorno.getOrNull(indice) ?: indice)
+    val compito = compiti.getOrNull(indiceCompito)
 
     ScreenScaffold(t("Esercizi di conversazione"), onBack = onIndietro) {
-        if (prompt == null || prompts.isEmpty()) {
-            Text(t("Nessun esercizio per questo livello."))
-            return@ScreenScaffold
-        }
         // Nessun verticalScroll qui: ScreenScaffold avvolge gia' il contenuto
         // in uno scroll verticale. Due scroll annidati fanno crashare Compose
         // (IllegalStateException: infinite max height constraints, v1.47.0).
@@ -138,138 +147,403 @@ fun SprechuebungenScreen(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(Spaziature.sm)
         ) {
-            Text(
-                t("Esercizi di produzione orale: leggi la situazione, parla, registrati e confronta con il modello.") + " " + t("Livello ") + " ${prompt.livello} " + t("."),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Text(
-                "${indice + 1} " + t("di") + " ${prompts.size}",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+            Row(horizontalArrangement = Arrangement.spacedBy(Spaziature.sm)) {
+                FilterChip(
+                    selected = !modalitaCompiti,
+                    onClick = { modalitaCompiti = false },
+                    label = { Text(t("Esercizi")) }
+                )
+                FilterChip(
+                    selected = modalitaCompiti,
+                    onClick = { modalitaCompiti = true },
+                    label = { Text(t("Compiti")) }
+                )
+            }
+            if (modalitaCompiti) {
+                if (compito == null) {
+                    Text(t("Nessun esercizio per questo livello."))
+                } else {
+                    CardCompitoOrale(
+                        compito = compito,
+                        indice = indiceCompito,
+                        totale = compiti.size,
+                        tts = tts,
+                        registrando = registrando,
+                        permessoNegato = permessoNegato,
+                        messaggio = messaggio,
+                        haRegistrazione = registratore.ultimoFile != null,
+                        testoRisposta = testoRisposta,
+                        onTestoRisposta = { testoRisposta = it },
+                        correzioneInCorso = correzioneInCorso,
+                        risposte = risposte,
+                        testoInviato = testoInviato,
+                        apiKey = apiKey,
+                        onAvviaRegistrazione = ::avviaRegistrazione,
+                        onFermaRegistrazione = ::fermaRegistrazione,
+                        onRiproduci = { registratore.ultimoFile?.let { registratore.riproduci(it) } },
+                        onCorreggi = {
+                            testoInviato = testoRisposta
+                            vm.inviaRisposta(testoRisposta)
+                        },
+                        onPrecedente = { if (indiceCompito > 0) indiceCompito-- },
+                        onSuccessivo = { if (indiceCompito < compiti.size - 1) indiceCompito++ }
+                    )
+                }
+            } else if (prompt == null || prompts.isEmpty()) {
+                Text(t("Nessun esercizio per questo livello."))
+            } else {
+                Text(
+                    t("Esercizi di produzione orale: leggi la situazione, parla, registrati e confronta con il modello.") + " " + t("Livello ") + " ${prompt.livello} " + t("."),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    "${indice + 1} " + t("di") + " ${prompts.size}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
 
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
-            ) {
-                Column(Modifier.padding(Spaziature.md)) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+                ) {
+                    Column(Modifier.padding(Spaziature.md)) {
+                        Text(
+                            t(prompt.situazione).uppercase(),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            t(prompt.prompt),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            t("Vocabolario utile") + ": " + prompt.vocabolario.joinToString(", ") { t(it) },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                    }
+                }
+
+                // Modello
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(Spaziature.md)) {
+                        Text(t("Risposta modello"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        Spacer(Modifier.height(4.dp))
+                        Text(prompt.modello, style = MaterialTheme.typography.bodyMedium)
+                        Spacer(Modifier.height(8.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(Spaziature.sm)) {
+                            OutlinedButton(onClick = { tts.speak(prompt.modello, 0.8f) }) {
+                                Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(Modifier.width(4.dp))
+                                Text(t("Ascolta (lento)"))
+                            }
+                            OutlinedButton(onClick = { tts.speak(prompt.modello, 1f) }) {
+                                Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(Modifier.width(4.dp))
+                                Text(t("Ascolta"))
+                            }
+                        }
+                    }
+                }
+
+                // Registrazione
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(Spaziature.md)) {
+                        Text(t("La tua registrazione"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        Spacer(Modifier.height(8.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(Spaziature.sm)) {
+                            Button(
+                                onClick = { if (registrando) fermaRegistrazione() else avviaRegistrazione() },
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Icon(if (registrando) Icons.Filled.Stop else Icons.Filled.Mic, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(Modifier.width(4.dp))
+                                Text(if (registrando) "Stop" else t("Registra"))
+                            }
+                            OutlinedButton(
+                                onClick = { registratore.ultimoFile?.let { registratore.riproduci(it) } },
+                                enabled = registratore.ultimoFile != null && !registrando,
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(Modifier.width(4.dp))
+                                Text(t("Riascolta"))
+                            }
+                        }
+                        Column(Modifier.fillMaxWidth().animateContentSize()) {
+                            messaggio?.let {
+                                Spacer(Modifier.height(6.dp))
+                                Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            if (permessoNegato) {
+                                Spacer(Modifier.height(6.dp))
+                                Text(t("Permesso microfono negato. Attivalo nelle impostazioni."), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                            }
+                        }
+                    }
+                }
+
+                // Autovalutazione
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(Spaziature.md)) {
+                        Text(t("Autovalutazione"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        Spacer(Modifier.height(4.dp))
+                        Text(t("Quanto è stata fluente la tua risposta? (1 = molto difficile, 5 = fluida)"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Spacer(Modifier.height(8.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            (1..5).forEach { v ->
+                                FilterChip(
+                                    selected = valutazione == v,
+                                    onClick = { valutazione = v },
+                                    label = { Text(v.toString()) }
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Navigazione
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(Spaziature.sm)
+                ) {
+                    OutlinedButton(
+                        onClick = { if (indice > 0) indice-- },
+                        enabled = indice > 0,
+                        modifier = Modifier.weight(1f)
+                    ) { Text(t("Precedente")) }
+                    Button(
+                        onClick = { if (indice < prompts.size - 1) { indice++; valutazione = 0 } },
+                        enabled = indice < prompts.size - 1,
+                        modifier = Modifier.weight(1f)
+                    ) { Text(t("Prossimo")) }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Compito orale task-based: scenario, obiettivo, punti guida e frase modello;
+ * l'utente tenta prima di parlare, poi può riascoltarsi e chiedere la
+ * correzione al tutor (output + recast). Gli errori rilevati confluiscono
+ * nel Quaderno errori tramite [OpenLingoViewModel.inviaRisposta].
+ */
+@Composable
+private fun CardCompitoOrale(
+    compito: CompitiOrale.CompitoOrale,
+    indice: Int,
+    totale: Int,
+    tts: TtsHelper,
+    registrando: Boolean,
+    permessoNegato: Boolean,
+    messaggio: String?,
+    haRegistrazione: Boolean,
+    testoRisposta: String,
+    onTestoRisposta: (String) -> Unit,
+    correzioneInCorso: Boolean,
+    risposte: List<FeedbackEntry>,
+    testoInviato: String?,
+    apiKey: String,
+    onAvviaRegistrazione: () -> Unit,
+    onFermaRegistrazione: () -> Unit,
+    onRiproduci: () -> Unit,
+    onCorreggi: () -> Unit,
+    onPrecedente: () -> Unit,
+    onSuccessivo: () -> Unit
+) {
+    val inviato = testoInviato?.trim()
+    val correzioneTutor = if (inviato == null) null
+    else risposte.firstOrNull { it.testo.trim() == inviato && !it.correzione.isNullOrBlank() }?.correzione
+
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(Spaziature.sm)
+    ) {
+        Text(
+            t("Compito") + " ${indice + 1} " + t("di") + " $totale",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+        ) {
+            Column(Modifier.padding(Spaziature.md)) {
+                Text(
+                    t(compito.titolo).uppercase(),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    t(compito.scenario),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    t("Obiettivo") + ": " + t(compito.obiettivo),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    t("Punti guida"),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+                compito.puntiGuida.forEach { punto ->
                     Text(
-                        t(prompt.situazione).uppercase(),
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        t(prompt.prompt),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        t("Vocabolario utile") + ": " + prompt.vocabolario.joinToString(", ") { t(it) },
+                        "• " + t(punto),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
                 }
             }
+        }
 
-            // Modello
-            Card(modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(Spaziature.md)) {
-                    Text(t("Risposta modello"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                    Spacer(Modifier.height(4.dp))
-                    Text(prompt.modello, style = MaterialTheme.typography.bodyMedium)
-                    Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(Spaziature.sm)) {
-                        OutlinedButton(onClick = { tts.speak(prompt.modello, 0.8f) }) {
-                            Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(4.dp))
-                            Text(t("Ascolta (lento)"))
-                        }
-                        OutlinedButton(onClick = { tts.speak(prompt.modello, 1f) }) {
-                            Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(4.dp))
-                            Text(t("Ascolta"))
-                        }
+        // Frase modello in tedesco (non tradotta) con TTS lento.
+        Card(modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(Spaziature.md)) {
+                Text(
+                    t("Frase modello"),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(compito.fraseModello, style = MaterialTheme.typography.bodyMedium)
+                Spacer(Modifier.height(8.dp))
+                OutlinedButton(onClick = { tts.speak(compito.fraseModello, 0.8f) }) {
+                    Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text(t("Ascolta (lento)"))
+                }
+            }
+        }
+
+        // Registrazione: condivide stato e permesso con la modalità esercizi.
+        Card(modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(Spaziature.md)) {
+                Text(t("La tua registrazione"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(Spaziature.sm)) {
+                    Button(
+                        onClick = { if (registrando) onFermaRegistrazione() else onAvviaRegistrazione() },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Icon(if (registrando) Icons.Filled.Stop else Icons.Filled.Mic, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(4.dp))
+                        Text(if (registrando) "Stop" else t("Registra"))
+                    }
+                    OutlinedButton(
+                        onClick = onRiproduci,
+                        enabled = haRegistrazione && !registrando,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(4.dp))
+                        Text(t("Riascolta"))
+                    }
+                }
+                Column(Modifier.fillMaxWidth().animateContentSize()) {
+                    messaggio?.let {
+                        Spacer(Modifier.height(6.dp))
+                        Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    if (permessoNegato) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(t("Permesso microfono negato. Attivalo nelle impostazioni."), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
                     }
                 }
             }
+        }
 
-            // Registrazione
-            Card(modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(Spaziature.md)) {
-                    Text(t("La tua registrazione"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                    Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(Spaziature.sm)) {
-                        Button(
-                            onClick = { if (registrando) fermaRegistrazione() else avviaRegistrazione() },
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Icon(if (registrando) Icons.Filled.Stop else Icons.Filled.Mic, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(4.dp))
-                            Text(if (registrando) "Stop" else t("Registra"))
-                        }
-                        OutlinedButton(
-                            onClick = { registratore.ultimoFile?.let { registratore.riproduci(it) } },
-                            enabled = registratore.ultimoFile != null && !registrando,
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(4.dp))
-                            Text(t("Riascolta"))
-                        }
-                    }
-                    Column(Modifier.fillMaxWidth().animateContentSize()) {
-                        messaggio?.let {
-                            Spacer(Modifier.height(6.dp))
-                            Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        if (permessoNegato) {
-                            Spacer(Modifier.height(6.dp))
-                            Text(t("Permesso microfono negato. Attivalo nelle impostazioni."), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
-                        }
-                    }
+        // Correzione con il tutor AI (output + recast, errori al Quaderno).
+        Card(modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(Spaziature.md)) {
+                OutlinedTextField(
+                    value = testoRisposta,
+                    onValueChange = onTestoRisposta,
+                    label = { Text(t("Scrivi o trascrivi cosa hai detto")) },
+                    minLines = 2,
+                    maxLines = 4,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(Modifier.height(8.dp))
+                Button(
+                    onClick = onCorreggi,
+                    enabled = testoRisposta.isNotBlank() && !correzioneInCorso
+                ) {
+                    Text(t("Correggi con il tutor"))
                 }
-            }
-
-            // Autovalutazione
-            Card(modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(Spaziature.md)) {
-                    Text(t("Autovalutazione"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                    Spacer(Modifier.height(4.dp))
-                    Text(t("Quanto è stata fluente la tua risposta? (1 = molto difficile, 5 = fluida)"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        (1..5).forEach { v ->
-                            FilterChip(
-                                selected = valutazione == v,
-                                onClick = { valutazione = v },
-                                label = { Text(v.toString()) }
+                Column(Modifier.fillMaxWidth().animateContentSize()) {
+                    when {
+                        correzioneInCorso -> {
+                            Spacer(Modifier.height(8.dp))
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                                Spacer(Modifier.width(8.dp))
+                                Text(
+                                    t("Il tutor sta correggendo il tuo testo…"),
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                            }
+                        }
+                        correzioneTutor != null -> {
+                            Spacer(Modifier.height(8.dp))
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                colors = CardDefaults.cardColors(
+                                    containerColor = MaterialTheme.colorScheme.secondaryContainer
+                                )
+                            ) {
+                                Column(Modifier.padding(Spaziature.sm)) {
+                                    MarkdownText(
+                                        markdown = correzioneTutor,
+                                        color = MaterialTheme.colorScheme.onSecondaryContainer
+                                    )
+                                }
+                            }
+                        }
+                        apiKey.isBlank() -> {
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                t("Per ricevere la correzione serve una chiave API gratuita (Profilo → Tutor AI)."),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error
                             )
                         }
                     }
                 }
             }
+        }
 
-            // Navigazione
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(Spaziature.sm)
-            ) {
-                OutlinedButton(
-                    onClick = { if (indice > 0) indice-- },
-                    enabled = indice > 0,
-                    modifier = Modifier.weight(1f)
-                ) { Text(t("Precedente")) }
-                Button(
-                    onClick = { if (indice < prompts.size - 1) { indice++; valutazione = 0 } },
-                    enabled = indice < prompts.size - 1,
-                    modifier = Modifier.weight(1f)
-                ) { Text(t("Prossimo")) }
-            }
+        // Navigazione tra i compiti del livello.
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(Spaziature.sm)
+        ) {
+            OutlinedButton(
+                onClick = onPrecedente,
+                enabled = indice > 0,
+                modifier = Modifier.weight(1f)
+            ) { Text(t("Precedente")) }
+            OutlinedButton(
+                onClick = onSuccessivo,
+                enabled = indice < totale - 1,
+                modifier = Modifier.weight(1f)
+            ) { Text(t("Prossimo compito")) }
         }
     }
 }

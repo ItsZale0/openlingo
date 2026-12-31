@@ -181,7 +181,7 @@ object CalcoloPercorsoAdattivo {
         val messaggio = when {
             daRipassare >= 20 -> t("Torna in carriera! Tante parole da ripassare.")
             daRipassare >= 10 -> t("Buon ritmo! Mantieni la costanza.")
-            statistiche.streakGiorni >= 7 -> t("Streak di") + " ${statistiche.streakGiorni} " + t("giorni! Sei inarrestabile.")
+            statistiche.streakGiorni >= 7 -> t("Streak di") + " ${statistiche.streakGiorni} " + t("giorni! Continua con calma.")
             competenze.grammatica >= 60f && daRipassare == 0 -> t("Prosegui così, stai facendo ottimi progressi.")
             competenze.grammatica < 40f -> t("La grammatica ti sta mettendo alla prova. Forza, puoi farcela!")
             competenze.lessico < 30f -> t("Sei all'inizio del viaggio. Ogni parola conta!")
