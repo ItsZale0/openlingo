@@ -344,7 +344,9 @@ data class ProfiloConfig(
     /** Data (YYYY-MM-DD) in cui la missione giornaliera è stata completata. Vuoto = non completata oggi. */
     val missioneGiornalieraCompletata: String = "",
     /** Codice lingua target (es. "de"). Default tedesco per profili esistenti. */
-    val linguaTarget: String = "de"
+    val linguaTarget: String = "de",
+    /** Tema di studio scelto per i prompt AI (id di TemiStudio; vuoto = tema libero). */
+    val temaScelto: String = ""
 )
 
 /** Stato persistente per profilo — dati completamente separati per utente */

@@ -383,6 +383,21 @@ class ProfileManager(
         saveToDataStore()
     }
 
+    /** Tema di studio scelto per i prompt AI del profilo attivo (vuoto = tema libero). */
+    fun temaSceltoAttivo(): String = profiloAttivo()?.config?.temaScelto.orEmpty()
+
+    /** Aggiorna il tema di studio scelto per il profilo attivo. */
+    suspend fun cambiaTemaScelto(id: String) {
+        val repo = _repository.value
+        val profiloAttivoId = repo.profiloAttivoId ?: return
+        val profilo = repo.profili[profiloAttivoId] ?: return
+        val aggiornato = profilo.copy(
+            config = profilo.config.copy(temaScelto = id.trim())
+        )
+        _repository.value = repo.copy(profili = repo.profili + (profiloAttivoId to aggiornato))
+        saveToDataStore()
+    }
+
     /** Aggiorna il feed URL del profilo attivo. */
     suspend fun aggiornaFeedUrl(nuovoUrl: String) {
         val repo = _repository.value

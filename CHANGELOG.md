@@ -2,6 +2,12 @@
 
 All notable changes to OpenLingo are documented here. Release tags: https://github.com/ItsZale0/openlingo/tags
 
+## v1.51.42 — 2026-12-31
+
+### Fase 4 e Fase 5
+- **Scelta del tema di studio**: nelle impostazioni lo studente sceglie tra tema libero e sei temi (vita quotidiana, lavoro, viaggi, cultura, tecnologia, salute e benessere); `TemiStudio` passa il tema ai prompt AI per adattare esempi, esercizi e conversazioni senza imporre contenuti.
+- **Sezione «Tempo utile» nei Progressi**: `TempoUtile` stima localmente i minuti di recupero, ascolto e produzione da eventi reali (non tempo di schermo), insieme ai descrittori «so fare» raggiunti.
+
 ## v1.51.41 — 2026-12-31
 
 ### Fase 4

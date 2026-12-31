@@ -10000,6 +10000,7 @@ object Traduttore {
         r.putAll(esattoChunk24())
         r.putAll(esattoChunk25())
         r.putAll(esattoChunk26())
+        r.putAll(esattoChunk27())
         r
     }
 
@@ -10907,6 +10908,26 @@ object Traduttore {
         "So proporre data e luogo a un gruppo" to "I can propose a date and a place to a group",
         "So chiedere l'opinione degli altri e rispondere a un'obiezione" to "I can ask the others' opinion and respond to an objection",
         "So confermare il piano comune e gli ultimi dettagli" to "I can confirm the shared plan and the final details",
+    )
+
+    private fun esattoChunk27(): Map<String, String> = mapOf(
+        // Fase 4 SDT — autonomia: scelta del tema di studio
+        "Tema di studio" to "Study topic",
+        "Scegli il tema che l'AI usa per esempi, esercizi e conversazioni. Lo puoi cambiare quando vuoi." to "Choose the topic the AI uses for examples, exercises and conversations. You can change it anytime.",
+        "Tema libero" to "Free topic",
+        "Casa, famiglia, spesa, orari e piccole faccende di tutti i giorni." to "Home, family, shopping, schedules and everyday chores.",
+        "Ufficio, colleghi, clienti, riunioni e mail di lavoro." to "Office, colleagues, clients, meetings and work emails.",
+        "Treni, alberghi, indicazioni, biglietti e visite in città nuove." to "Trains, hotels, directions, tickets and visits to new cities.",
+        "Cinema, libri, mostre, musica e storia." to "Cinema, books, exhibitions, music and history.",
+        "Computer, internet, smartphone, app e sicurezza online." to "Computers, the internet, smartphones, apps and online safety.",
+        "Salute e benessere" to "Health and wellbeing",
+        "Visite dal medico, farmacia, palestra, sonno e alimentazione." to "Doctor's visits, pharmacy, gym, sleep and nutrition.",
+        // Fase 5 — tempo utile e descrittori «so fare» raggiunti
+        "Tempo utile" to "Useful time",
+        "Minuti stimati di recupero, ascolto e produzione da eventi reali. Non è tempo di schermo." to "Estimated minutes of retrieval, listening and production from real events. This is not screen time.",
+        "Recupero" to "Retrieval",
+        "Completa ripassi, ascolti o produzioni per vedere il tempo utile." to "Complete reviews, listening tasks or writing tasks to see your useful time.",
+        "Descrittori «so fare» raggiunti" to "Can-do descriptors achieved",
     )
 }
 

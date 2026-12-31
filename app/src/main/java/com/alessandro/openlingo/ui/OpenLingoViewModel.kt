@@ -27,6 +27,7 @@ import com.alessandro.openlingo.data.Statistiche
 import com.alessandro.openlingo.data.SyncResult
 import com.alessandro.openlingo.data.TestB1
 import com.alessandro.openlingo.data.selezionaProssimaLezione
+import com.alessandro.openlingo.data.TemiStudio
 import com.alessandro.openlingo.data.WordRepository
 import com.alessandro.openlingo.data.DiscriminazioneUdito.EsitoAscolto
 import com.alessandro.openlingo.data.local.ShadowingEsito
@@ -539,6 +540,22 @@ class OpenLingoViewModel(application: Application) : AndroidViewModel(applicatio
     fun setDidatticaImmersione(attiva: Boolean) {
         viewModelScope.launch { profileManager.cambiaDidatticaImmersione(attiva) }
     }
+
+    /** Tema di studio scelto dallo studente per i prompt AI. */
+    val temaScelto: StateFlow<String> = profileManager.repositoryFlow
+        .map { r ->
+            val id = r.profiloAttivoId
+            id?.let { r.profili[it]?.config?.temaScelto }.orEmpty()
+        }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, "")
+
+    fun setTemaScelto(id: String) {
+        viewModelScope.launch { profileManager.cambiaTemaScelto(id) }
+    }
+
+    /** Contesto personale + eventuale tema scelto, da passare ai prompt AI. */
+    private fun contestoPerPrompt(): String =
+        TemiStudio.combinaContesto(contestoUtente.value, temaScelto.value)
 
     private val _sessione = MutableStateFlow(SessionState())
     val sessione: StateFlow<SessionState> = _sessione.asStateFlow()
@@ -1187,7 +1204,7 @@ class OpenLingoViewModel(application: Application) : AndroidViewModel(applicatio
             testoStudente = testo,
             livello = livello,
             lezione = lezioneCorrente.value,
-            contestoUtente = contestoUtente.value
+            contestoUtente = contestoPerPrompt()
         )
     }
 
@@ -1581,7 +1598,7 @@ class OpenLingoViewModel(application: Application) : AndroidViewModel(applicatio
             cronologia = cronologia,
             livello = livello,
             lezione = lezione,
-            contestoUtente = contestoUtente.value
+            contestoUtente = contestoPerPrompt()
         )
     }
 
@@ -1617,7 +1634,7 @@ class OpenLingoViewModel(application: Application) : AndroidViewModel(applicatio
                 cronologia = cronologia,
                 livello = livello,
                 lezione = lezione,
-                contestoUtente = contestoUtente.value
+                contestoUtente = contestoPerPrompt()
             )
         }
     }

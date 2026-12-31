@@ -55,7 +55,9 @@ import com.alessandro.openlingo.data.MisuraProgressi.EsitoMisura
 import com.alessandro.openlingo.data.MisuraProgressi
 import com.alessandro.openlingo.data.ReportInsegnante
 import com.alessandro.openlingo.data.SchedulerRitenzione
+import com.alessandro.openlingo.data.TempoUtile
 import com.alessandro.openlingo.data.ValutazioneTraguardo
+import com.alessandro.openlingo.data.local.ProfiloStato
 import com.alessandro.openlingo.data.local.ProfiloUtente
 import com.alessandro.openlingo.data.local.RotazioneUnita
 import com.alessandro.openlingo.ui.theme.dimensioneContenuto
@@ -133,6 +135,8 @@ fun ProgressoScreen(vm: OpenLingoViewModel, onIndietro: (() -> Unit)? = null) {
                 ritenzione30 = ritenzione30,
                 coppie30 = coppie30,
                 rotazioni = profilo?.stato?.rotazioniEsercizi.orEmpty(),
+                stato = profilo?.stato,
+                produzioni = pr.produzioniScritte,
                 onSalva = { vm.salvaMisuraProgressi() }
             )
 
@@ -361,6 +365,8 @@ private fun CardMisuraProgressi(
     ritenzione30: Float?,
     coppie30: Int,
     rotazioni: Map<String, RotazioneUnita>,
+    stato: ProfiloStato?,
+    produzioni: Int,
     onSalva: () -> Unit
 ) {
     Card(
@@ -453,6 +459,48 @@ private fun CardMisuraProgressi(
             } else {
                 Text(
                     t("Servono verifiche ripetute a distanza di 30 giorni."),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            // Tempo utile (Fase 5): minuti stimati da eventi reali, non tempo di schermo.
+            Spacer(Modifier.height(10.dp))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Spacer(Modifier.height(8.dp))
+            val tempo = remember(stato, produzioni) {
+                TempoUtile.daProfilo(stato ?: ProfiloStato(), produzioni)
+            }
+            Text(
+                t("Tempo utile"),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold
+            )
+            Text(
+                t("Minuti stimati di recupero, ascolto e produzione da eventi reali. Non è tempo di schermo."),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            if (tempo.haDati) {
+                Text(
+                    "${t("Recupero")}: ${tempo.minutiRetrieval}m · " +
+                        "${t("Ascolto")}: ${tempo.minutiAscolto}m · " +
+                        "${t("Produzione")}: ${tempo.minutiProduzione}m · " +
+                        "${t("Totale")}: ${tempo.minutiUtili}m",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            } else {
+                Text(
+                    t("Completa ripassi, ascolti o produzioni per vedere il tempo utile."),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            val desc = stato?.descrittoriOrale.orEmpty()
+            if (desc.isNotEmpty()) {
+                Text(
+                    t("Descrittori «so fare» raggiunti") + ": ${desc.values.count { it }}/${desc.size}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

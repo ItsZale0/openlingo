@@ -1,8 +1,8 @@
 {
-    "changelog": "Compiti orali: per ogni compito compaiono i descrittori CEFR «so fare» e puoi segnare Sì o Non ancora dopo il tentativo, con autovalutazione salvata nel profilo. Lingua target letta da un unico punto anche nelle schermate di ascolto, traduzione e pronuncia. Pulizia dei warning di compilazione.",
+    "changelog": "Autonomia: nelle impostazioni puoi scegliere il tema di studio (quotidiano, lavoro, viaggi, cultura, tecnologia, salute) e l'AI lo usa per esempi, esercizi e conversazioni. Nei Progressi arriva il tempo utile: stima locale dei minuti di recupero, ascolto e produzione da eventi reali, con i descrittori «so fare» raggiunti.",
     "minVersionCode": 0,
-    "versionName": "1.51.41",
-    "versionCode": 364,
-    "apkSha256": "6454c8d42cea9808df04e1ead502db75f76c7462e0fab55b8434b2b900c2bf95",
-    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.41/OpenLingo-v1.51.41.apk"
+    "versionName": "1.51.42",
+    "versionCode": 365,
+    "apkSha256": "ea9a492c30947524e3b0814e4f205adb76607082328033ab27c9b4950cdf00f3",
+    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.42/OpenLingo-v1.51.42.apk"
 }

@@ -1,4 +1,4 @@
-﻿@file:OptIn(ExperimentalMaterial3Api::class)
+﻿@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 
 package com.alessandro.openlingo.ui
 
@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.foundation.layout.Row
@@ -82,6 +84,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.ProfiliPreset
+import com.alessandro.openlingo.data.TemiStudio
 import com.alessandro.openlingo.data.local.LivelloCEFR
 import com.alessandro.openlingo.data.local.ProfiloUtente
 import com.alessandro.openlingo.data.local.ProviderAI
@@ -274,6 +277,7 @@ fun ImpostazioniScreen(
     val customWords by vm.enableCustomWords.collectAsStateWithLifecycle(false)
     val googleSheets by vm.enableGoogleSheets.collectAsStateWithLifecycle(false)
     val immersione by vm.didatticaImmersione.collectAsStateWithLifecycle(false)
+    val temaScelto by vm.temaScelto.collectAsStateWithLifecycle("")
     val ultimoSync by vm.ultimoSync.collectAsStateWithLifecycle(null)
     val updateState by updater.state.collectAsStateWithLifecycle(UpdateState.Idle)
     val ultimoControllo by updater.ultimoControllo.collectAsStateWithLifecycle("")
@@ -672,6 +676,38 @@ fun ImpostazioniScreen(
                     SettingsButton(onClick = { vm.aggiornaContestoUtente(contestoUtente) }) {
                         Text(t("Salva contesto"))
                     }
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        t("Tema di studio"),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        t("Scegli il tema che l'AI usa per esempi, esercizi e conversazioni. Lo puoi cambiare quando vuoi."),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    val temaAttivo = TemiStudio.perId(temaScelto)
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        TemiStudio.TUTTI.forEach { tema ->
+                            FilterChip(
+                                selected = temaAttivo.id == tema.id,
+                                onClick = { vm.setTemaScelto(tema.id) },
+                                label = { Text(t(tema.nome)) }
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        t(temaAttivo.descrizione),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
                 Spacer(Modifier.height(12.dp))
 
