@@ -75,6 +75,7 @@ import com.alessandro.openlingo.data.local.PianoEntity
 import com.alessandro.openlingo.data.local.ProgressoFeedEntity
 import com.alessandro.openlingo.data.local.SessioneEntity
 import com.alessandro.openlingo.data.ErroreEntity
+import com.alessandro.openlingo.data.ErroriProduzione
 import com.alessandro.openlingo.data.ErroriSRS
 import com.alessandro.openlingo.data.EsercizioUnita
 import com.alessandro.openlingo.data.GrammaticaSyllabus
@@ -1990,23 +1991,7 @@ class OpenLingoViewModel(application: Application) : AndroidViewModel(applicatio
                 livello = livello,
                 now = adesso
             )
-            val esistenti = profilo.stato.errori
-            val indice = esistenti.indexOfFirst { it.chiave == nuovo.chiave }
-            val aggiornati = if (indice >= 0) {
-                esistenti.toMutableList().apply {
-                    this[indice] = esistenti[indice].copy(
-                        rispostaData = rispostaData,
-                        spiegazione = spiegazione.ifBlank { esistenti[indice].spiegazione },
-                        ultimaVolta = adesso,
-                        ripetizioni = 0,
-                        intervalloGiorni = 1,
-                        prossimaRipasso = adesso + 24L * 60L * 60L * 1000L,
-                        risolto = false
-                    )
-                }
-            } else {
-                (esistenti + nuovo).takeLast(300)
-            }
+            val aggiornati = ErroriProduzione.aggiungiErrore(profilo.stato.errori, nuovo)
             profileManager.aggiornaStatoAttivo(profilo.stato.copy(errori = aggiornati))
         }
     }
@@ -2282,6 +2267,7 @@ class OpenLingoViewModel(application: Application) : AndroidViewModel(applicatio
                 )
                 val valutazione = ParserValutazione.parse(rispostaGrezza)
                 val numParole = CalcoloProduzione.contaParole(testo)
+                val adesso = System.currentTimeMillis()
                 val v = CalcoloProduzione.costruisci(
                     numErrori = valutazione.numErrori,
                     numParole = numParole,
@@ -2290,7 +2276,7 @@ class OpenLingoViewModel(application: Application) : AndroidViewModel(applicatio
                     kohaerenzTutor = valutazione.kohaerenz,
                     wortschatzTutor = valutazione.wortschatz,
                     correzione = valutazione.correzione,
-                    now = System.currentTimeMillis()
+                    now = adesso
                 )
                 // Testo leggibile degli errori + commento, per la schermata
                 val erroriLetti = ParserValutazione.elencaErrori(rispostaGrezza)
@@ -2305,10 +2291,29 @@ class OpenLingoViewModel(application: Application) : AndroidViewModel(applicatio
                         append("\n\n").append(valutazione.correzione)
                     }
                 }
-                // Salva la valutazione nel profilo (entra nelle statistiche)
+                // Salva la valutazione e gli errori strutturati nello stesso stato:
+                // ogni errore di produzione torna nel Quaderno errori dopo 1 giorno.
                 val statoCorrente = profileManager.statoAttivo()
+                var erroriAggiornati = statoCorrente.errori
+                ParserValutazione.errori(rispostaGrezza).forEach { err ->
+                    if (err.estratto.isNotBlank() && err.correzione.isNotBlank()) {
+                        val nuovo = ErroriSRS.nuovo(
+                            tipo = "produzione",
+                            domanda = err.estratto,
+                            rispostaCorretta = err.correzione,
+                            rispostaData = err.estratto,
+                            spiegazione = err.spiegazione,
+                            livello = livello,
+                            now = adesso
+                        )
+                        erroriAggiornati = ErroriProduzione.aggiungiErrore(
+                            erroriAggiornati, nuovo, now = adesso
+                        )
+                    }
+                }
                 profileManager.aggiornaStatoAttivo(
                     statoCorrente.copy(
+                        errori = erroriAggiornati,
                         progresso = statoCorrente.progresso.copy(
                             valutazioniProduzione = (statoCorrente.progresso.valutazioniProduzione + v).limita()
                         )
@@ -2323,10 +2328,10 @@ class OpenLingoViewModel(application: Application) : AndroidViewModel(applicatio
                 )
                 // Cap: la cronologia delle correzioni cresce altrimenti all'infinito.
                 _risposte.value = (listOf(entry) + _risposte.value).takeLast(LIMITE_RISPOSTE)
-                val nuovoStato = profilo.stato.copy(
-                    risposte = listOf(entry) + profilo.stato.risposte
+                val aggiornato = profileManager.statoAttivo()
+                profileManager.aggiornaStatoAttivo(
+                    aggiornato.copy(risposte = listOf(entry) + aggiornato.risposte)
                 )
-                profileManager.aggiornaStatoAttivo(nuovoStato)
             } catch (e: Exception) {
                 _messaggio.value = t("Errore durante la correzione: ") + " ${e.message}"
             } finally {

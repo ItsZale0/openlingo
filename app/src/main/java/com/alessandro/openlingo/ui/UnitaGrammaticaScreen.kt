@@ -66,6 +66,7 @@ import com.alessandro.openlingo.data.EsempioGrammatica
 import com.alessandro.openlingo.data.EsercizioUnita
 import com.alessandro.openlingo.data.GrammaticaSyllabus
 import com.alessandro.openlingo.data.PercorsoLezioni
+import com.alessandro.openlingo.data.RecuperoInSessione
 import com.alessandro.openlingo.data.local.RotazioneUnita
 import com.alessandro.openlingo.data.SessioneLezione
 import com.alessandro.openlingo.data.TabellaGrammatica
@@ -101,7 +102,6 @@ fun UnitaGrammaticaScreen(
     val suoniAttivi = ricordaSuoniAttivi(context)
 
     var scheda by rememberSaveable(unitaId) { mutableStateOf(0) }
-    var indice by rememberSaveable(unitaId) { mutableStateOf(0) }
     var corrette by rememberSaveable(unitaId) { mutableStateOf(0) }
     var scelta by rememberSaveable(unitaId) { mutableStateOf(-1) }
     var testo by rememberSaveable(unitaId) { mutableStateOf("") }
@@ -113,13 +113,7 @@ fun UnitaGrammaticaScreen(
     var seme by rememberSaveable(unitaId) { mutableStateOf(System.currentTimeMillis()) }
     var tentativi by rememberSaveable(unitaId) { mutableStateOf(0) }
     var errori by rememberSaveable(unitaId) { mutableStateOf(listOf<ErroreRisposta>()) }
-    // Recupero attivo: gli esercizi sbagliati al primo tentativo tornano una
-    // volta a fine sessione, prima del risultato. Il punteggio di padronanza
-    // resta contato solo sul primo tentativo, così il ripasso non gonfia l'esito.
-    var codaRipasso by rememberSaveable(unitaId) { mutableStateOf(listOf<Int>()) }
-    var indiceRipasso by rememberSaveable(unitaId) { mutableStateOf(0) }
-    var inRipasso by rememberSaveable(unitaId) { mutableStateOf(false) }
-    // Esiti del primo tentativo (senza il ripasso a fine sessione): servono a
+    // Esiti del primo tentativo (senza i ripassi in-sessione): servono a
     // calibrare la difficoltà della sessione successiva sulla regola dell'85%.
     var esitiSessione by remember(unitaId, tentativi) { mutableStateOf(listOf<Boolean>()) }
 
@@ -144,6 +138,17 @@ fun UnitaGrammaticaScreen(
     }
     val eserciziSessione = sessione.esercizi
 
+    // Coda dinamica di recupero in-sessione: gli sbagliati tornano dopo 2 e 4
+    // altre domande (max 3 tentativi), senza contare i ripassi nella padronanza.
+    var sequenza by rememberSaveable(unitaId) { mutableStateOf(emptyList<Int>()) }
+    var posizione by rememberSaveable(unitaId) { mutableStateOf(0) }
+    LaunchedEffect(eserciziSessione) {
+        if (sequenza.isEmpty() && eserciziSessione.isNotEmpty()) {
+            sequenza = RecuperoInSessione.nuovaSequenza(eserciziSessione.size)
+            posizione = 0
+        }
+    }
+
     // Salva la sessione in corso: così riaprendo la lezione si riprende la
     // stessa sequenza invece di ricominciare da capo.
     LaunchedEffect(sessione.rotazione) {
@@ -155,14 +160,16 @@ fun UnitaGrammaticaScreen(
         if (scheda == 1) vm.generaEserciziUnita(unita.id)
     }
 
-    val indiceDomanda: Int? = if (inRipasso) codaRipasso.getOrNull(indiceRipasso) else indice
+    val indiceDomanda: Int? = sequenza.getOrNull(posizione)
     val esercizio = indiceDomanda?.let { eserciziSessione.getOrNull(it) }
+    val inRipasso = indiceDomanda != null && !RecuperoInSessione.primo(sequenza, posizione)
     val percentuale = if (eserciziSessione.isEmpty()) 0
     else corrette * 100 / eserciziSessione.size
     val promosso = percentuale >= GrammaticaSyllabus.SOGLIA_PADRONANZA
 
     fun resetPratica(nuovaSessione: Boolean = false) {
-        indice = 0
+        sequenza = emptyList()
+        posizione = 0
         corrette = 0
         scelta = -1
         testo = ""
@@ -170,9 +177,6 @@ fun UnitaGrammaticaScreen(
         finito = false
         salvato = false
         errori = emptyList()
-        codaRipasso = emptyList()
-        indiceRipasso = 0
-        inRipasso = false
         esitiSessione = emptyList()
         if (nuovaSessione) {
             tentativi += 1
@@ -189,7 +193,7 @@ fun UnitaGrammaticaScreen(
 
     fun verificaRisposta() {
         val e = esercizio ?: return
-        val posizione = indiceDomanda ?: return
+        val posizioneItem = indiceDomanda ?: return
         val corretto = if (e.tipo == TipoEsercizioGrammatica.SCELTA_MULTIPLA) {
             GrammaticaSyllabus.rispostaSceltaCorretta(
                 e,
@@ -200,13 +204,16 @@ fun UnitaGrammaticaScreen(
         }
         verificato = true
         FeedbackSensoriale.segna(context, corretto, suoniAttivi)
-        if (inRipasso) return
-        esitiSessione = esitiSessione + corretto
-        if (corretto) {
-            corrette += 1
-        } else {
-            errori = errori + ErroreRisposta(posizione, rispostaData(e))
-            if (posizione !in codaRipasso) codaRipasso = codaRipasso + posizione
+        val primo = RecuperoInSessione.primo(sequenza, posizione)
+        sequenza = RecuperoInSessione.registra(sequenza, posizione, corretto)
+        // Solo il primo tentativo conta per padronanza, calibrazione e errori.
+        if (primo) {
+            esitiSessione = esitiSessione + corretto
+            if (corretto) {
+                corrette += 1
+            } else {
+                errori = errori + ErroreRisposta(posizioneItem, rispostaData(e))
+            }
         }
     }
 
@@ -214,17 +221,8 @@ fun UnitaGrammaticaScreen(
         scelta = -1
         testo = ""
         verificato = false
-        if (inRipasso) {
-            if (indiceRipasso < codaRipasso.lastIndex) {
-                indiceRipasso += 1
-            } else {
-                finito = true
-            }
-        } else if (indice < eserciziSessione.lastIndex) {
-            indice += 1
-        } else if (codaRipasso.isNotEmpty()) {
-            inRipasso = true
-            indiceRipasso = 0
+        if (posizione < sequenza.lastIndex) {
+            posizione += 1
         } else {
             finito = true
         }
@@ -324,8 +322,8 @@ fun UnitaGrammaticaScreen(
                 vm = vm,
                 unita = unita,
                 esercizio = esercizio,
-                indice = if (inRipasso) indiceRipasso else indice,
-                totale = if (inRipasso) codaRipasso.size else eserciziSessione.size,
+                indice = posizione,
+                totale = sequenza.size.coerceAtLeast(1),
                 scelta = scelta,
                 testo = testo,
                 verificato = verificato,

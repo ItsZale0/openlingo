@@ -41,17 +41,21 @@ riportati nella letteratura, non promesse di risultato per il singolo utente.
   con descrittori "so fare" e soglia di superamento del 60% nel riepilogo verifica.
 
 ### Fase 2 — Scheduler a ritenzione e recupero in-sessione
-- Scheduler a ritenzione target (non solo intervalli fissi): ripasso quando la
-  probabilità di ricordare scende sotto soglia.
-- Retrieval in-sessione a spacing crescente dentro la stessa lezione.
-- Produzione guidata con prompt e feedback correttivo esplicito.
+- **Scheduler a ritenzione (implementato in v1.51.34)**: `SchedulerRitenzione`
+  con crescita ease-based, lapse, cap 365 giorni e ritenzione stimata in Progressi.
+- **Retrieval in-sessione a spacing crescente (implementato in v1.51.36)**:
+  `RecuperoInSessione` ripropone gli errori dopo 2 e 4 domande, max 3 tentativi;
+  solo il primo tentativo conta per padronanza e calibrazione.
+- **Produzione guidata (rubrica per criterio in v1.51.35; re-test differito errori
+  produzione in Quaderno errori in v1.51.36)**: prompt e feedback correttivo
+  esplicito, con gli errori strutturati schedulati per il ripasso a 1 giorno.
 
 ### Fase 3 — Input comprensibile calibrato e pronuncia (Sprint 3b)
 - **Sprint 3b — Immersioni i+1 (implementato in v1.51.33)**: copertura lessicale
   calcolata sulle parole reali del profilo; selezione dell'episodio con >=95% di
   copertura e pre-insegnamento delle parole chiave mancanti.
-- HVPT: variabilità di parlanti, velocità e frasi; ciclo di shadowing con
-  riascolto e autovalutazione.
+- **HVPT (implementato in v1.51.35)**: `DiscriminazioneUdito` con 5 profili voce,
+  12 prove e ripasso degli errori con voce diversa.
 - Interleaving delle micro-storie della stessa serie (narrow reading).
 
 ### Fase 4 — Speaking task-based e motivazione

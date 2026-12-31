@@ -1,8 +1,8 @@
 {
-    "changelog":  "Nuovo allenamento di discriminazione uditiva in Pronuncia: ascolti una parola con voci diverse e scegli tra le due coppie minime, con ripasso degli errori e voce cambiata. Nella schermata Progressi compare la ritenzione stimata dal tuo storico di ripassi. Nella correzione della produzione scritta vedi il punteggio per ciascuno dei quattro criteri (adempimento, coerenza, lessico, correttezza formale) con totale e giudizio.",
+    "changelog":  "Ripasso dentro la sessione a distanza crescente: gli esercizi sbagliati tornano dopo 2 domande e poi dopo 4, fino a tre tentativi, senza gonfiare punteggio né calibrazione. Gli errori della produzione scritta individuati dal tutor finiscono nel Quaderno errori con ripasso differito a un giorno. Roadmap didattica aggiornata.",
     "minVersionCode":  0,
-    "versionName":  "1.51.35",
-    "versionCode":  358,
-    "apkSha256":  "c42d937d6209011a8a7b1c984a03a9478c6ed691888bf0215ac88bbc355bd7f0",
-    "apkUrl":  "https://github.com/ItsZale0/openlingo/releases/download/v1.51.35/OpenLingo-v1.51.35.apk"
+    "versionName":  "1.51.36",
+    "versionCode":  359,
+    "apkSha256":  "69f964ac69bd1816479b8828de3d81cdd38dc6574699ab14600a22ac073e367d",
+    "apkUrl":  "https://github.com/ItsZale0/openlingo/releases/download/v1.51.36/OpenLingo-v1.51.36.apk"
 }
