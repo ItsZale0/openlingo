@@ -342,7 +342,9 @@ data class ProfiloConfig(
     /** Modalità Immersione: percorso didattico separato (input comprensibile, shadowing, ascolto passivo). */
     val didatticaImmersione: Boolean = false,
     /** Data (YYYY-MM-DD) in cui la missione giornaliera è stata completata. Vuoto = non completata oggi. */
-    val missioneGiornalieraCompletata: String = ""
+    val missioneGiornalieraCompletata: String = "",
+    /** Codice lingua target (es. "de"). Default tedesco per profili esistenti. */
+    val linguaTarget: String = "de"
 )
 
 /** Stato persistente per profilo — dati completamente separati per utente */

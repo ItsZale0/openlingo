@@ -1,8 +1,8 @@
 {
-    "changelog":  "Immersione: le micro-storie della stessa serie alternano gli episodi e la rotazione resta salvata tra una sessione e l'altra. Progressi di apprendimento persistiti: shadowing con ripetizioni e miglior verifica vocale, ultime sessioni di discriminazione uditiva, autovalutazione degli esercizi di conversazione. Gioco di ruolo salvato e ripristinato per scenario; conversazione vocale salvata, con pulsante per la correzione finale del tutor.",
-    "minVersionCode":  0,
-    "versionName":  "1.51.39",
-    "versionCode":  362,
-    "apkSha256":  "47bcdb4b37ec2441a80aeb8592d14360a8f7edd8df247e5b79467c1b5214f5c3",
-    "apkUrl":  "https://github.com/ItsZale0/openlingo/releases/download/v1.51.39/OpenLingo-v1.51.39.apk"
+    "changelog": "Progressi: nuovo export locale e anonimo dei dati di calibrazione (unità calibrate, accuratezza media, fascia 80-90%, distribuzione dei livelli) condivisione via JSON, senza nomi né dati personali. Base multi-lingua: lingua target, voce TTS, riconoscimento vocale e prompt del tutor leggono da un unico punto; il tedesco resta la lingua attiva. Changelog riallineato.",
+    "minVersionCode": 0,
+    "versionName": "1.51.40",
+    "versionCode": 363,
+    "apkSha256": "cc6c53529144cb769cbc7dded9b9e15ac7b721d93d51049b0c0d3b76a5bb288c",
+    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.40/OpenLingo-v1.51.40.apk"
 }

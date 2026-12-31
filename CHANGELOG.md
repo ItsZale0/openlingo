@@ -2,6 +2,25 @@
 
 All notable changes to OpenLingo are documented here. Release tags: https://github.com/ItsZale0/openlingo/tags
 
+## v1.51.40 — 2026-12-31
+
+### Fase 5
+- **Export locale dei dati di calibrazione anonimi**: `MetricheCalibrazione` produce un riepilogo JSON aggregato (unità calibrate, risposte valutate, accuratezza media, banda 80-90%, distribuzione dei livelli) esportabile da Progressi tramite condivisione; nessun nome, nessuna telemetria di rete.
+- **Base multi-lingua**: `LingueTarget` e `ProfiloConfig.linguaTarget` sono il punto unico per lingua e locale target letti da TTS/ASR/prompt; le banche di contenuti restano dedicate al tedesco.
+- **Documentazione**: CHANGELOG riallineato alle release v1.51.38/v1.51.39, roadmap Fase 5 aggiornata e commento stantio in `CalcoloCompetenze` corretto.
+
+## v1.51.39 — 2026-12-31
+
+### App
+- Interleaving delle micro-storie (narrow reading) con rotazione persistita per livello nel profilo.
+- Persistenza di shadowing, statistiche HVPT, roleplay, voice chat e autovalutazioni orali.
+
+## v1.51.38 — 2026-12-31
+
+### App
+- Verifica pronuncia con voce nel passo shadowing: confronto formativo tra frase modello e trascrizione ASR.
+- Ritenzione a 30 giorni calcolata dai log di verifica e mostrata in Progressi, con dati locali e nessuna telemetria.
+
 ## v1.51.18 — 2026-11-11
 
 ### Exercises

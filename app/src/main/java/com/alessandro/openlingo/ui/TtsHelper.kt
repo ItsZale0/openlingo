@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.alessandro.openlingo.data.LingueTarget
 import java.util.Locale
 
 /**
@@ -27,7 +28,7 @@ import java.util.Locale
 object TtsCondiviso {
 
     private var motore: TextToSpeech? = null
-    private var linguaCorrente: Locale = Locale.GERMAN
+    private var linguaCorrente: Locale = LingueTarget.PREDEFINITA.locale
     private var inCoda: String? = null
 
     /** Stato osservabile: true mentre il motore sta parlando. */
@@ -42,7 +43,7 @@ object TtsCondiviso {
     fun parla(
         context: Context,
         testo: String,
-        locale: Locale = Locale.GERMAN,
+        locale: Locale = LingueTarget.PREDEFINITA.locale,
         velocita: Float = 1f,
         pitch: Float = 1f,
         voce: String? = null
@@ -69,7 +70,7 @@ object TtsCondiviso {
     fun vociTedesche(): List<Pair<String, String>> {
         val voci = motore?.voices ?: return emptyList()
         return voci
-            .filter { it.locale.language.equals("de", ignoreCase = true) }
+            .filter { it.locale.language.equals(LingueTarget.PREDEFINITA.codice, ignoreCase = true) }
             .map { it.name to "${it.locale.displayName} - ${it.name.substringAfterLast('#')}" }
             .distinct()
             .sortedBy { it.second }
@@ -78,7 +79,9 @@ object TtsCondiviso {
     /** true se il dispositivo ha una voce austriaca (de-AT). */
     fun supportaAustriaco(): Boolean {
         val voci = motore?.voices ?: return false
-        return voci.any { it.locale.language == "de" && it.locale.country == "AT" }
+        return voci.any {
+            it.locale.language == LingueTarget.PREDEFINITA.codice && it.locale.country == "AT"
+        }
     }
 
     private fun impostaParametri(tts: TextToSpeech, velocita: Float, pitch: Float, voce: String?) {
@@ -152,7 +155,10 @@ object TtsCondiviso {
  * Wrapper usato dalle schermate. Non possiede piu' un motore proprio: delega a
  * [TtsCondiviso], cosi' tutte le schermate usano la stessa istanza.
  */
-class TtsHelper(context: Context, private val locale: Locale = Locale.GERMAN) {
+class TtsHelper(
+    context: Context,
+    private val locale: Locale = LingueTarget.PREDEFINITA.locale
+) {
 
     private val appContext: Context = context.applicationContext
 
@@ -175,6 +181,9 @@ class TtsHelper(context: Context, private val locale: Locale = Locale.GERMAN) {
 }
 
 @Composable
-fun rememberTtsHelper(context: Context, locale: Locale = Locale.GERMAN): TtsHelper {
+fun rememberTtsHelper(
+    context: Context,
+    locale: Locale = LingueTarget.PREDEFINITA.locale
+): TtsHelper {
     return remember(locale) { TtsHelper(context, locale) }
 }

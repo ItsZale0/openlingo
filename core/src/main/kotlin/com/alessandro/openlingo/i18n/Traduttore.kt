@@ -10869,6 +10869,14 @@ object Traduttore {
         "Sto preparando la correzione…" to "Preparing your review…",
         "Errore durante la correzione: " to "Error during the review: ",
         "Errore: " to "Error: ",
+        // Calibrazione anonima (Fase 5)
+        "Calibrazione anonima" to "Anonymous calibration",
+        "Dati locali, senza nomi: servono a validare le soglie di difficoltà." to "Local, nameless data: used to validate difficulty thresholds.",
+        "Unità calibrate" to "Calibrated units",
+        "Accuratezza media" to "Average accuracy",
+        "In banda 80-90%" to "In the 80-90% band",
+        "Condividi dati calibrazione" to "Share calibration data",
+        "Nessun dato personale: solo conteggi aggregati." to "No personal data: aggregate counts only.",
     )
 }
 

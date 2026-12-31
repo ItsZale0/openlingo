@@ -13,7 +13,7 @@ import android.speech.tts.UtteranceProgressListener
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import java.util.Locale
+import com.alessandro.openlingo.data.LingueTarget
 
 /**
  * Stati del flusso vocale push-to-talk.
@@ -62,7 +62,7 @@ class VoiceHelper(private val context: Context) {
         if (tts != null) return
         tts = TextToSpeech(context.applicationContext) { status ->
             if (status == TextToSpeech.SUCCESS) {
-                tts?.language = Locale.GERMAN
+                tts?.language = LingueTarget.PREDEFINITA.locale
                 ttsReady = true
                 // Se c'era un testo in attesa, ora può essere riprodotto
                 pendingText?.let {
@@ -169,7 +169,7 @@ class VoiceHelper(private val context: Context) {
             // Intent di riconoscimento
             val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE, "de-DE")
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE, LingueTarget.PREDEFINITA.tag)
                 putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
                 putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
             }

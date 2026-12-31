@@ -86,8 +86,8 @@ riportati nella letteratura, non promesse di risultato per il singolo utente.
 - **Metriche locali di validazione (implementato in v1.51.38)**: ritenzione a 30
   giorni calcolata dai log di verifica, mostrata in Progressi; nessuna telemetria
   di rete.
-- Estensione del motore ad altre lingue target riusando il localization layer.
-- Raccolta di dati locali anonimizzati per validare le soglie di calibrazione.
+- **Base multi-lingua (implementato in v1.51.40)**: `LingueTarget` + `ProfiloConfig.linguaTarget`; TTS/ASR/prompt leggono da lì, restano da tradurre le banche di contenuti per altre lingue.
+- **Raccolta di dati locali anonimizzati (implementato in v1.51.40)**: `MetricheCalibrazione` esporta su richiesta un JSON aggregato senza nomi per validare le soglie di calibrazione (80-90%); nessuna telemetria di rete.
 
 ## KPI
 

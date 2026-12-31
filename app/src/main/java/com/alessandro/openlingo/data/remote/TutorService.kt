@@ -1,5 +1,6 @@
 package com.alessandro.openlingo.data.remote
 
+import com.alessandro.openlingo.data.LingueTarget
 import com.alessandro.openlingo.data.local.ConfigurazioneAI
 import kotlinx.serialization.Serializable
 
@@ -44,11 +45,11 @@ class TutorService(
         }
 
         val systemPrompt = """
-            Sei un tutor di tedesco per uno studente italiano di livello $livello.
+            Sei un tutor di ${LingueTarget.PREDEFINITA.nomeItaliano} per uno studente italiano di livello $livello.
 
             REGOLE DA SEGUIRE ALLA LETTERA:
             1. Rispondi ESCLUSIVAMENTE in italiano. Spiegazioni, correzioni e domande sono in italiano.
-            2. NON usare l'inglese. NON scrivere spiegazioni in tedesco. Il tedesco compare SOLO negli esempi (parole e frasi).
+            2. NON usare l'inglese. NON scrivere spiegazioni in ${LingueTarget.PREDEFINITA.nomeItaliano}. Il ${LingueTarget.PREDEFINITA.nomeItaliano} compare SOLO negli esempi (parole e frasi).
             3. Esempio corretto: Il sostantivo **der Tisch** (il tavolo) e maschile, quindi si dice con l'articolo **der**.
             4. Esempio SBAGLIATO da evitare: "The noun **der Tisch** is masculine." oppure "Das Nomen **der Tisch** ist maskulin."
             5. Rispondi in modo completo e dettagliato.
@@ -102,7 +103,7 @@ class TutorService(
         contestoUtente: String = ""
     ): String {
         val systemPrompt = """
-            Sei un valutatore di tedesco scritto per uno studente italiano di livello $livello.
+            Sei un valutatore di ${LingueTarget.PREDEFINITA.nomeItaliano} scritto per uno studente italiano di livello $livello.
             Valuti secondo i criteri ufficiali Goethe/telc per la prova di Schreiben.
 
             Restituisci SOLO un JSON valido, senza testo prima o dopo, senza ```json:
@@ -163,7 +164,7 @@ class TutorService(
             else "\n- CONTESTO DELLO STUDENTE: \"${it.take(400)}\". Usalo solo per capire il lessico atteso, senza aggiungere commenti."
         }
         val systemPrompt = """
-            Sei un correttore di tedesco per uno studente italiano di livello $livello.
+            Sei un correttore di ${LingueTarget.PREDEFINITA.nomeItaliano} per uno studente italiano di livello $livello.
             Regole:
             - Analizza la risposta dello studente e individua TUTTI gli errori (grammatica, vocabolario, sintassi, articoli, preposizioni, coniugazioni).
             - Rispondi SOLO con la correzione in italiano, una riga per errore nel formato "- **Errore**: [descrizione] → **Correzione**: [forma corretta]".
@@ -211,7 +212,7 @@ class TutorService(
             else "\nCONTESTO DELLO STUDENTE: \"${it.take(400)}\". Adatta il ruolo e il lessico a questo contesto quando ha senso."
         }
         val systemPrompt = """
-            Sei un ${scenario.ruoloAI} in un gioco di ruolo per uno studente italiano di tedesco di livello $livello.
+            Sei un ${scenario.ruoloAI} in un gioco di ruolo per uno studente italiano di ${LingueTarget.PREDEFINITA.nomeItaliano} di livello $livello.
 
             SCENARIO: ${scenario.titolo}
             SITUAZIONE: ${scenario.situazione}
@@ -219,13 +220,13 @@ class TutorService(
             RUOLO DELLO STUDENTE: ${scenario.ruoloUtente}
 
             Regole:
-            - Interagisci SEMPRE in tedesco (con traduzione in italiano tra parentesi se necessario).
+            - Interagisci SEMPRE in ${LingueTarget.PREDEFINITA.nomeItaliano} (con traduzione in italiano tra parentesi se necessario).
             - Resti nel personaggio per tutta la conversazione.
             - Adatta la difficoltà al livello $livello: usa frasi semplici e vocabolario di base.
             - Se lo studente sbaglia, correggi gentilmente e continua la conversazione.
             - La lezione corrente è la numero $lezione.
             - Mantieni la conversazione naturale e realistica.
-            - Se lo studente usa l'italiano, rispondi in tedesco incoraggiandolo a continuare.
+            - Se lo studente usa l'italiano, rispondi in ${LingueTarget.PREDEFINITA.nomeItaliano} incoraggiandolo a continuare.
             - Usa markdown semplice: **grassetto** per i termini chiave.
             - Non usare tabelle né HTML.$contesto
         """.trimIndent()

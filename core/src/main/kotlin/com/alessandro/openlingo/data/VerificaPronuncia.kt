@@ -1,6 +1,5 @@
 package com.alessandro.openlingo.data
 
-import java.util.Locale
 import kotlin.math.roundToInt
 
 /**
@@ -28,7 +27,7 @@ object VerificaPronuncia {
      * sostituisce ogni carattere non lettera con uno spazio e suddivide.
      */
     fun tokenizza(testo: String): List<String> {
-        val normalizzato = testo.lowercase(Locale.GERMAN)
+        val normalizzato = testo.lowercase(LingueTarget.PREDEFINITA.locale)
             .replace("ä", "ae")
             .replace("ö", "oe")
             .replace("ü", "ue")

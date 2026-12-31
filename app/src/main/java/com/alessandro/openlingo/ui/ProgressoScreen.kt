@@ -49,6 +49,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.CalcoloProgresso
 import com.alessandro.openlingo.data.CertificazioniUfficiali
 import com.alessandro.openlingo.data.ErroreEntity
+import com.alessandro.openlingo.data.MetricheCalibrazione
 import com.alessandro.openlingo.data.MetricheValidazione
 import com.alessandro.openlingo.data.MisuraProgressi.EsitoMisura
 import com.alessandro.openlingo.data.MisuraProgressi
@@ -56,6 +57,7 @@ import com.alessandro.openlingo.data.ReportInsegnante
 import com.alessandro.openlingo.data.SchedulerRitenzione
 import com.alessandro.openlingo.data.ValutazioneTraguardo
 import com.alessandro.openlingo.data.local.ProfiloUtente
+import com.alessandro.openlingo.data.local.RotazioneUnita
 import com.alessandro.openlingo.ui.theme.dimensioneContenuto
 import com.alessandro.openlingo.ui.theme.spaziaturaSchermo
 
@@ -130,6 +132,7 @@ fun ProgressoScreen(vm: OpenLingoViewModel, onIndietro: (() -> Unit)? = null) {
                 misure = profilo?.stato?.misureProgressi.orEmpty(),
                 ritenzione30 = ritenzione30,
                 coppie30 = coppie30,
+                rotazioni = profilo?.stato?.rotazioniEsercizi.orEmpty(),
                 onSalva = { vm.salvaMisuraProgressi() }
             )
 
@@ -357,6 +360,7 @@ private fun CardMisuraProgressi(
     misure: List<EsitoMisura>,
     ritenzione30: Float?,
     coppie30: Int,
+    rotazioni: Map<String, RotazioneUnita>,
     onSalva: () -> Unit
 ) {
     Card(
@@ -453,6 +457,50 @@ private fun CardMisuraProgressi(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+
+            // Calibrazione anonima (Fase 5): riepilogo locale esportabile su richiesta.
+            Spacer(Modifier.height(10.dp))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Spacer(Modifier.height(8.dp))
+            val riepilogo = remember(rotazioni) {
+                MetricheCalibrazione.riepilogo(rotazioni, System.currentTimeMillis())
+            }
+            val context = LocalContext.current
+            Text(
+                t("Calibrazione anonima"),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold
+            )
+            Text(
+                t("Dati locali, senza nomi: servono a validare le soglie di difficoltà."),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Text(
+                "${t("Unità calibrate")}: ${riepilogo.unitaCalibrate}/${riepilogo.unitaTotali} · " +
+                    "${t("Accuratezza media")}: ${(riepilogo.accuratezzaMedia * 100).toInt()}% · " +
+                    "${t("In banda 80-90%")}: ${(riepilogo.inBanda * 100).toInt()}%",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(6.dp))
+            OutlinedButton(
+                onClick = {
+                    condividi(
+                        context = context,
+                        oggetto = "OpenLingo - calibrazione anonima",
+                        testo = MetricheCalibrazione.serializza(riepilogo)
+                    )
+                },
+                enabled = riepilogo.risposteValutate > 0
+            ) {
+                Text(t("Condividi dati calibrazione"))
+            }
+            Text(
+                t("Nessun dato personale: solo conteggi aggregati."),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }

@@ -11,8 +11,8 @@ import com.alessandro.openlingo.data.local.WordEntity
  *
  * - Lessico: parole mature / 2000 * 100 (cap 100)
  * - Grammatica: basata su errori nelle review (accuratezza) e test di grammatica
- * - Comprensione: basata su quiz di comprensione (da implementare)
- * - Produzione: basata su frasi complete (da implementare)
+ * - Comprensione: media degli ultimi quiz di comprensione
+ * - Produzione: media degli ultimi quiz e delle produzioni scritte valutate
  */
 object CalcoloCompetenze {
 
