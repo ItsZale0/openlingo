@@ -19,6 +19,15 @@ import java.util.Locale
  */
 object CalcoloPercorsoGiornaliero {
 
+    /** ID stabili dei passi del piano: condivisi con le schermate che li completano. */
+    const val PASSO_RIPASSO = "ripasso"
+    const val PASSO_TEST_LIVELLO = "test-livello"
+    const val PASSO_GRAMMATICA = "grammatica"
+    const val PASSO_COMPRENSIONE = "comprensione"
+    const val PASSO_PRODUZIONE = "produzione"
+    const val PASSO_VOCABOLARIO = "vocabolario"
+    const val PASSO_SESSIONE = "sessione"
+
     /** Budget massimo del piano: "circa 20 minuti" con un piccolo margine. */
     const val MINUTI_MASSIMI = 22
 
@@ -50,7 +59,9 @@ object CalcoloPercorsoGiornaliero {
         val stimaMinuti: Int,
         val azione: String,
         val urgente: Boolean = false,
-        val completato: Boolean = false
+        val completato: Boolean = false,
+        /** Perché questo passo è nel piano di oggi: una riga, mostrata in home. */
+        val motivo: String = ""
     )
 
     data class PercorsoGiornaliero(
@@ -77,6 +88,10 @@ object CalcoloPercorsoGiornaliero {
 
         val prossimoPasso: PassoPercorso?
             get() = passi.firstOrNull { !it.completato }
+
+        /** Posizione (1-based) del prossimo passo da fare; uguale a passi.size se tutto è concluso. */
+        val numeroProssimoPasso: Int
+            get() = passi.indexOfFirst { !it.completato }.let { if (it < 0) passi.size else it + 1 }
     }
 
     /**
@@ -114,7 +129,7 @@ object CalcoloPercorsoGiornaliero {
             val minuti = (daRipassare * 0.5f).toInt().coerceIn(4, 8)
             candidati.add(
                 PassoPercorso(
-                    id = "ripasso",
+                    id = PASSO_RIPASSO,
                     titolo = t("Ripasso flashcard"),
                     descrizione = t("$daRipassare parole in scadenza") + " · " + t("~$minuti min"),
                     tipo = TipoPasso.RIPASSO,
@@ -122,7 +137,8 @@ object CalcoloPercorsoGiornaliero {
                     stimaMinuti = minuti,
                     azione = "ripasso",
                     urgente = daRipassare >= 10,
-                    completato = "ripasso" in passiCompletatiOggi
+                    completato = PASSO_RIPASSO in passiCompletatiOggi,
+                    motivo = t("Parole pronte per il ripasso: fissale adesso, prima che scendano.")
                 )
             )
         }
@@ -143,14 +159,15 @@ object CalcoloPercorsoGiornaliero {
             val minuti = 15
             candidati.add(
                 PassoPercorso(
-                    id = "test-livello",
+                    id = PASSO_TEST_LIVELLO,
                     titolo = t("Verifica il tuo livello"),
                     descrizione = t("Test di") + " ${obiettivoLivello.label} · ~$minuti min",
                     tipo = TipoPasso.TEST_LIVELLO,
                     priorita = prioritaCounter++,
                     stimaMinuti = minuti,
                     azione = "verifica",
-                    completato = "test-livello" in passiCompletatiOggi
+                    completato = PASSO_TEST_LIVELLO in passiCompletatiOggi,
+                    motivo = t("Sei vicino al livello obiettivo: verifica ciò che sai.")
                 )
             )
         }
@@ -168,7 +185,7 @@ object CalcoloPercorsoGiornaliero {
             }
             candidati.add(
                 PassoPercorso(
-                    id = "grammatica",
+                    id = PASSO_GRAMMATICA,
                     titolo = if (prossimaUnitaId != null) t("Percorso grammaticale") else t("Esercizi di grammatica"),
                     descrizione = descrizione,
                     tipo = TipoPasso.GRAMMATICA,
@@ -176,7 +193,12 @@ object CalcoloPercorsoGiornaliero {
                     stimaMinuti = minuti,
                     azione = prossimaUnitaId?.let { "unita_grammatica/$it" } ?: "grammatica",
                     urgente = competenze.grammatica < 40f,
-                    completato = "grammatica" in passiCompletatiOggi
+                    completato = PASSO_GRAMMATICA in passiCompletatiOggi,
+                    motivo = if (prossimaUnitaId != null) {
+                        t("La prossima unità del percorso grammaticale, spiegata e messa subito in pratica.")
+                    } else {
+                        t("La grammatica è la competenza da rinforzare: una regola alla volta.")
+                    }
                 )
             )
         }
@@ -189,7 +211,7 @@ object CalcoloPercorsoGiornaliero {
             supporti.add(
                 Supporto(
                     PassoPercorso(
-                        id = "comprensione",
+                        id = PASSO_COMPRENSIONE,
                         titolo = t("Comprensione"),
                         descrizione = t("Ascolto e lettura") + " · " + t("~$minuti min"),
                         tipo = TipoPasso.COMPRENSIONE,
@@ -197,7 +219,8 @@ object CalcoloPercorsoGiornaliero {
                         stimaMinuti = minuti,
                         azione = "comprensione",
                         urgente = competenze.comprensione < 40f,
-                        completato = "comprensione" in passiCompletatiOggi
+                        completato = PASSO_COMPRENSIONE in passiCompletatiOggi,
+                        motivo = t("La comprensione è sotto la soglia: ascolto e lettura calibrati.")
                     ),
                     competenze.comprensione,
                     1
@@ -209,7 +232,7 @@ object CalcoloPercorsoGiornaliero {
             supporti.add(
                 Supporto(
                     PassoPercorso(
-                        id = "produzione",
+                        id = PASSO_PRODUZIONE,
                         titolo = t("Produzione"),
                         descrizione = t("Scrivi e rivedi un testo") + " · " + t("~$minuti min"),
                         tipo = TipoPasso.PRODUZIONE,
@@ -217,7 +240,8 @@ object CalcoloPercorsoGiornaliero {
                         stimaMinuti = minuti,
                         azione = "produzione",
                         urgente = competenze.produzione < 40f,
-                        completato = "produzione" in passiCompletatiOggi
+                        completato = PASSO_PRODUZIONE in passiCompletatiOggi,
+                        motivo = t("La produzione è sotto la soglia: scrivere e rivedere un testo.")
                     ),
                     competenze.produzione,
                     2
@@ -229,7 +253,7 @@ object CalcoloPercorsoGiornaliero {
             supporti.add(
                 Supporto(
                     PassoPercorso(
-                        id = "vocabolario",
+                        id = PASSO_VOCABOLARIO,
                         titolo = t("Lessico"),
                         descrizione = t("Parole utili per il livello") + " · " + t("~$minuti min"),
                         tipo = TipoPasso.VOCABOLARIO,
@@ -237,7 +261,8 @@ object CalcoloPercorsoGiornaliero {
                         stimaMinuti = minuti,
                         azione = "wortliste",
                         urgente = competenze.lessico < 25f,
-                        completato = "vocabolario" in passiCompletatiOggi
+                        completato = PASSO_VOCABOLARIO in passiCompletatiOggi,
+                        motivo = t("Il lessico è sotto la soglia: parole utili per il livello.")
                     ),
                     competenze.lessico,
                     0
@@ -254,14 +279,15 @@ object CalcoloPercorsoGiornaliero {
         if (candidati.isEmpty()) {
             candidati.add(
                 PassoPercorso(
-                    id = "sessione",
+                    id = PASSO_SESSIONE,
                     titolo = t("Sessione di studio"),
                     descrizione = t("Ripasso completo e nuovi argomenti") + " · " + t("~20 min"),
                     tipo = TipoPasso.SESSIONE_GUIDATA,
                     priorita = 1,
                     stimaMinuti = 20,
                     azione = "esercizi",
-                    completato = "sessione" in passiCompletatiOggi
+                    completato = PASSO_SESSIONE in passiCompletatiOggi,
+                    motivo = t("Le aree principali sono coperte: una sessione leggera mantiene il ritmo.")
                 )
             )
         }

@@ -302,12 +302,6 @@ fun StudioVeloceScreen(
                                 modifier = Modifier.weight(1f)
                             )
                             AzioneRapida(
-                                icona = Icons.Filled.Translate,
-                                etichetta = t("Grammatica"),
-                                onClick = onVaiAPercorsoGrammatica,
-                                modifier = Modifier.weight(1f)
-                            )
-                            AzioneRapida(
                                 icona = Icons.Filled.BarChart,
                                 etichetta = t("Progresso"),
                                 onClick = onVaiAProgresso,
@@ -503,7 +497,7 @@ private fun PianoOggiCard(
             ) {
                 Column(Modifier.weight(1f)) {
                     Text(
-                        t("PIANO DI OGGI"),
+                        if (prossimo != null) t("FAI QUESTO ADESSO") else t("PIANO DI OGGI"),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.65f)
@@ -515,12 +509,27 @@ private fun PianoOggiCard(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
+                    if (prossimo != null) {
+                        Text(
+                            t("Passo ${percorso.numeroProssimoPasso} di ${percorso.passiTotali}"),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
+                        )
+                    }
                     Spacer(Modifier.height(4.dp))
                     Text(
                         prossimo?.let { t(it.descrizione) } ?: t(percorso.messaggioMotivazionale),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.82f)
                     )
+                    if (prossimo != null && prossimo.motivo.isNotBlank()) {
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            t(prossimo.motivo),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.78f)
+                        )
+                    }
                 }
                 Spacer(Modifier.width(Spaziature.sm))
                 ProgressoOggiRing(
@@ -560,7 +569,7 @@ private fun PianoOggiCard(
                     }
                 } else {
                     OutlinedButton(onClick = onRipassoLibero) {
-                        Text(t("Ripasso"))
+                        Text(t("Ripasso libero"))
                     }
                 }
             }
@@ -758,6 +767,15 @@ private fun PassoPianoRiga(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
+                if (passo.motivo.isNotBlank()) {
+                    Text(
+                        t(passo.motivo),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
             if (passo.completato) {
                 Text(
@@ -832,7 +850,7 @@ private fun PercorsoGrammaticaCard(
     val progresso = if (totale == 0) 0f else completate.toFloat() / totale
     val etichetta = when (prossima?.stato) {
         StatoUnita.DA_RIPASSARE -> t("Ripasso in scadenza")
-        StatoUnita.DISPONIBILE -> t("Prossimo passo")
+        StatoUnita.DISPONIBILE -> t("Prossima unità")
         StatoUnita.COMPLETATA -> t("Percorso completato")
         StatoUnita.BLOCCATA -> t("Unità bloccata")
         null -> t("Percorso grammaticale")

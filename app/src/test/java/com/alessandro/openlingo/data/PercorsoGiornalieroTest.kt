@@ -471,4 +471,49 @@ class PercorsoGiornalieroTest {
             percorso.passi.all { it.azione.isNotBlank() }
         )
     }
+
+    @Test
+    fun `ogni passo ha un motivo leggibile`() {
+        val s = stats(accuratezza = 0.35f)
+        val percorso = CalcoloPercorsoGiornaliero.genera(
+            statistiche = s,
+            competenze = s.punteggiCompetenze!!,
+            daRipassare = 8,
+            livelloCorrente = LivelloCEFR.A1,
+            prossimaUnitaId = "a1-praesens",
+            prossimaUnitaTitolo = "Presente"
+        )
+        assertTrue("Il piano dovrebbe avere almeno un passo", percorso.passi.isNotEmpty())
+        assertTrue(
+            "Ogni passo deve avere un motivo leggibile",
+            percorso.passi.all { it.motivo.isNotBlank() }
+        )
+    }
+
+    @Test
+    fun `numeroProssimoPasso avanza con i passi completati`() {
+        val s = stats(accuratezza = 0.35f)
+        val percorso = CalcoloPercorsoGiornaliero.genera(
+            statistiche = s,
+            competenze = s.punteggiCompetenze!!,
+            daRipassare = 8,
+            livelloCorrente = LivelloCEFR.A1
+        )
+        assertEquals(1, percorso.numeroProssimoPasso)
+        val dopoPrimo = CalcoloPercorsoGiornaliero.completaPasso(
+            percorso,
+            percorso.passi.first().id
+        )
+        if (percorso.passi.size >= 2) {
+            assertEquals(2, dopoPrimo.numeroProssimoPasso)
+        } else {
+            assertTrue(dopoPrimo.numeroProssimoPasso <= dopoPrimo.passi.size)
+        }
+        var completo = dopoPrimo
+        percorso.passi.forEach { passo ->
+            completo = CalcoloPercorsoGiornaliero.completaPasso(completo, passo.id)
+        }
+        assertEquals(completo.passi.size, completo.numeroProssimoPasso)
+        assertTrue("Il percorso dovrebbe essere completato", completo.percorsoCompletato)
+    }
 }

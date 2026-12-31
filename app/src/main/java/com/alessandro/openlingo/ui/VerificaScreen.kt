@@ -47,6 +47,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.alessandro.openlingo.data.CalcoloPercorsoGiornaliero
 import com.alessandro.openlingo.data.ParolaTedesca
 import com.alessandro.openlingo.data.VerificaLessico
 import com.alessandro.openlingo.ui.theme.AltezzaBottonePrincipale
@@ -68,6 +69,12 @@ fun VerificaScreen(vm: OpenLingoViewModel, onIndietro: () -> Unit) {
     val tts = rememberTtsHelper(context)
 
     LaunchedEffect(Unit) { vm.avviaVerifica() }
+
+    LaunchedEffect(esito) {
+        if (esito != null) {
+            vm.completaPassoGiornaliero(CalcoloPercorsoGiornaliero.PASSO_TEST_LIVELLO)
+        }
+    }
 
     ScreenScaffold(t("Verifica lessico"), onBack = onIndietro, scrollable = false) {
         Column(Modifier.fillMaxSize().widthIn(max = dimensioneContenuto())) {

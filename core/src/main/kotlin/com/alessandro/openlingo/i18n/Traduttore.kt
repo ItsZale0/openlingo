@@ -10346,11 +10346,22 @@ object Traduttore {
         "Nessun errore trovato. Ottimo lavoro!" to "No errors found. Great work!",
         "Controllo aggiornamenti..." to "Checking for updates...",
         "Controllo aggiornamenti…" to "Checking for updates...",
+        "FAI QUESTO ADESSO" to "DO THIS NOW",
+        "Ripasso libero" to "Free review",
+        "Parole pronte per il ripasso: fissale adesso, prima che scendano." to "Words are ready for review: lock them in now, before they fade.",
+        "Sei vicino al livello obiettivo: verifica ciò che sai." to "You are close to your target level: check what you know.",
+        "La prossima unità del percorso grammaticale, spiegata e messa subito in pratica." to "The next grammar-path unit, explained and put straight into practice.",
+        "La grammatica è la competenza da rinforzare: una regola alla volta." to "Grammar is the skill to strengthen: one rule at a time.",
+        "La comprensione è sotto la soglia: ascolto e lettura calibrati." to "Comprehension is below the threshold: graded listening and reading.",
+        "La produzione è sotto la soglia: scrivere e rivedere un testo." to "Production is below the threshold: write and review a text.",
+        "Il lessico è sotto la soglia: parole utili per il livello." to "Vocabulary is below the threshold: useful words for your level.",
+        "Le aree principali sono coperte: una sessione leggera mantiene il ritmo." to "The main areas are covered: a light session keeps the rhythm.",
     )
 
     private val schemi: List<Pair<Regex, String>> = listOf(
         Regex("^Automatico \\((.+)\\)$") to "Automatic ($1)",
         Regex("^lezione (\\d+)$") to "lesson $1",
+        Regex("^Passo (\\d+) di (\\d+)$") to "Step $1 of $2",
         Regex("^Livello (.+) · lezione (\\d+)$") to "Level $1 · lesson $2",
         Regex("^Data: (.+)$") to "Date: $1",
         Regex("^• (\\d+) ripassi$") to "$1 reviews",
