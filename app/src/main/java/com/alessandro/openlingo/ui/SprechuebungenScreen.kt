@@ -192,6 +192,11 @@ fun SprechuebungenScreen(
             } else if (prompt == null || prompts.isEmpty()) {
                 Text(t("Nessun esercizio per questo livello."))
             } else {
+                val chiaveOrale = "orale|${livello}|${prompt.situazione}|${prompt.prompt}"
+                val votoSalvato = profilo?.stato?.autovalutazioniOrale?.get(chiaveOrale) ?: 0
+                LaunchedEffect(chiaveOrale, votoSalvato) {
+                    if (valutazione == 0 && votoSalvato > 0) valutazione = votoSalvato
+                }
                 Text(
                     t("Esercizi di produzione orale: leggi la situazione, parla, registrati e confronta con il modello.") + " " + t("Livello ") + " ${prompt.livello} " + t("."),
                     style = MaterialTheme.typography.bodySmall,
@@ -299,8 +304,11 @@ fun SprechuebungenScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             (1..5).forEach { v ->
                                 FilterChip(
-                                    selected = valutazione == v,
-                                    onClick = { valutazione = v },
+                                    selected = valutazione == v || (valutazione == 0 && votoSalvato == v),
+                                    onClick = {
+                                        valutazione = v
+                                        vm.salvaAutovalutazioneOrale(chiaveOrale, v)
+                                    },
                                     label = { Text(v.toString()) }
                                 )
                             }

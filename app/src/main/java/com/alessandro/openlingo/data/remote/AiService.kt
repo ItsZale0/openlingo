@@ -54,6 +54,14 @@ class AiService(
         contestoUtente: String = ""
     ): String = tutor.valutaProduzione(config, testoStudente, livello, lezione, contestoUtente)
 
+    suspend fun correggiRisposta(
+        config: ConfigurazioneAI,
+        testoStudente: String,
+        livello: String,
+        lezione: Int,
+        contestoUtente: String = ""
+    ): String = tutor.correggiRisposta(config, testoStudente, livello, lezione, contestoUtente)
+
     suspend fun generaEsercizi(
         config: ConfigurazioneAI,
         tipo: TipoEsercizio,

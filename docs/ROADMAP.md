@@ -58,7 +58,12 @@ riportati nella letteratura, non promesse di risultato per il singolo utente.
   12 prove e ripasso degli errori con voce diversa.
 - **Verifica pronuncia con voce (implementato in v1.51.38)**: confronto token tra
   frase modello e trascrizione ASR nel passo shadowing, solo feedback formativo.
-- Interleaving delle micro-storie della stessa serie (narrow reading).
+- **Interleaving delle micro-storie (narrow reading) (implementato in v1.51.39)**:
+  `InterleavingStorie` alterna gli episodi delle serie e la rotazione per livello
+  è persistita nel profilo.
+- **Persistenza shadowing e statistiche HVPT (implementato in v1.51.39)**:
+  ripetizioni e miglior verifica vocale per frase, ultime sessioni di
+  discriminazione uditiva e giro delle immersioni restano nel profilo.
 
 ### Fase 4 — Speaking task-based e motivazione
 - Attività task-based (ordinare, chiedere indicazioni, raccontare un'esperienza)
@@ -69,6 +74,9 @@ riportati nella letteratura, non promesse di risultato per il singolo utente.
   A1/A2/B1, registrazione + correzione AI, errori nel Quaderno.
 - **Audit SDT (implementato in v1.51.37)**: rimosso linguaggio di pressione da
   notifiche e UI, streak -> giorni attivi.
+- **Persistenza roleplay, voice chat e autovalutazioni (implementato in v1.51.39)**:
+  conversazioni per scenario/speaking ripristinate alla riapertura, correzione
+  finale della conversazione vocale e autovalutazioni orali salvate nel profilo.
 
 ### Fase 5 — Validazione e multi-lingua
 - Valutazione pre/post con descrittori CEFR-like (comprensione, lessico, produzione)

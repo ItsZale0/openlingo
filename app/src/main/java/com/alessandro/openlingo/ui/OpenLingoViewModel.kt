@@ -28,6 +28,8 @@ import com.alessandro.openlingo.data.SyncResult
 import com.alessandro.openlingo.data.TestB1
 import com.alessandro.openlingo.data.selezionaProssimaLezione
 import com.alessandro.openlingo.data.WordRepository
+import com.alessandro.openlingo.data.DiscriminazioneUdito.EsitoAscolto
+import com.alessandro.openlingo.data.local.ShadowingEsito
 import com.alessandro.openlingo.data.local.ProfiloStato
 import com.alessandro.openlingo.data.local.LivelloIniziale
 import com.alessandro.openlingo.data.local.ConfigurazioneAI
@@ -1102,6 +1104,73 @@ class OpenLingoViewModel(application: Application) : AndroidViewModel(applicatio
                 profilo.stato.copy(misureProgressi = aggiornate), immediato = true
             )
         }
+    }
+
+    /** Salva il giro corrente delle micro-storie di immersione per livello. */
+    fun salvaGiroStoria(livello: String, giro: Int) {
+        viewModelScope.launch {
+            val profilo = profileManager.profiloAttivo() ?: return@launch
+            val nuovoStato = profilo.stato.copy(
+                rotazioneStorie = profilo.stato.rotazioneStorie + (livello to giro)
+            )
+            profileManager.aggiornaStatoAttivo(nuovoStato, immediato = true)
+        }
+    }
+
+    /** Salva ripetizioni e miglior percentuale di verifica vocale per frase. */
+    fun salvaShadowing(frase: String, ripetizioni: Int, percentuale: Int? = null) {
+        if (frase.isBlank()) return
+        viewModelScope.launch {
+            val profilo = profileManager.profiloAttivo() ?: return@launch
+            val esistente = profilo.stato.shadowing[frase] ?: ShadowingEsito()
+            val aggiornato = ShadowingEsito(
+                ripetizioni = maxOf(esistente.ripetizioni, ripetizioni),
+                migliorPercentuale = maxOf(esistente.migliorPercentuale, percentuale ?: 0)
+            )
+            val nuovoStato = profilo.stato.copy(
+                shadowing = profilo.stato.shadowing + (frase to aggiornato)
+            )
+            profileManager.aggiornaStatoAttivo(nuovoStato, immediato = true)
+        }
+    }
+
+    /** Salva l'esito di una sessione HVPT (ultime 20). */
+    fun salvaEsitoAscolto(esito: EsitoAscolto) {
+        if (esito.prove <= 0) return
+        viewModelScope.launch {
+            val profilo = profileManager.profiloAttivo() ?: return@launch
+            val nuovoStato = profilo.stato.copy(
+                sessioniAscolto = (profilo.stato.sessioniAscolto + esito).takeLast(20)
+            )
+            profileManager.aggiornaStatoAttivo(nuovoStato, immediato = true)
+        }
+    }
+
+    /** Salva l'autovalutazione orale (1-5) per un prompt stabile. */
+    fun salvaAutovalutazioneOrale(chiave: String, voto: Int) {
+        if (voto !in 1..5) return
+        viewModelScope.launch {
+            val profilo = profileManager.profiloAttivo() ?: return@launch
+            val esistenti = profilo.stato.autovalutazioniOrale
+            val nuovo = (esistenti - chiave) + (chiave to voto)
+            val aggiornate = if (nuovo.size > 300) nuovo.toList().takeLast(299).toMap() + (chiave to voto)
+            else nuovo
+            profileManager.aggiornaStatoAttivo(
+                profilo.stato.copy(autovalutazioniOrale = aggiornate), immediato = true
+            )
+        }
+    }
+
+    /** Correzione finale della conversazione vocale, con contesto del profilo. */
+    suspend fun correggiConversazione(testo: String): Result<String> = runCatching {
+        val livello = profiloAttivo.value?.stato?.progresso?.livelloCorrente?.codiceBreve() ?: "A1"
+        aiService.correggiRisposta(
+            config = configurazioneAI(),
+            testoStudente = testo,
+            livello = livello,
+            lezione = lezioneCorrente.value,
+            contestoUtente = contestoUtente.value
+        )
     }
 
     /**
@@ -2364,14 +2433,17 @@ class OpenLingoViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
-    /** Salva le conversazioni (tutor/speaking) nel profilo. */
+    /** Salva le conversazioni (tutor/speaking/roleplay) nel profilo. */
     fun saveConversazioni(profiloId: String, tipo: String, conversazioni: List<ConversazioneEntry>) {
         viewModelScope.launch {
             val profilo = profileManager.profiloAttivo() ?: return@launch
             if (profilo.id != profiloId) return@launch
+            // Per il roleplay si sostituisce solo lo scenario corrente, così
+            // le conversazioni degli altri scenari restano ripristinabili.
+            val scenarioCorrente = conversazioni.firstOrNull()?.scenario
             val nuovoStato = profilo.stato.copy(
                 conversazioni = profilo.stato.conversazioni
-                    .filter { it.tipo != tipo } + conversazioni
+                    .filter { c -> c.tipo != tipo || (tipo == "roleplay" && c.scenario != scenarioCorrente) } + conversazioni
             )
             profileManager.aggiornaStatoAttivo(nuovoStato)
         }

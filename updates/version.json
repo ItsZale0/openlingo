@@ -1,8 +1,8 @@
 {
-    "changelog":  "Verifica con voce nello shadowing: dopo aver ripetuto la frase, l'app ascolta e confronta le parole riconosciute con il modello, mostrando percentuale di parole centrate e parole da rivedere. In Progressi arriva la ritenzione a 30 giorni calcolata dai log di verifica, con numero di parole verificate: dati solo locali, nessuna telemetria.",
+    "changelog":  "Immersione: le micro-storie della stessa serie alternano gli episodi e la rotazione resta salvata tra una sessione e l'altra. Progressi di apprendimento persistiti: shadowing con ripetizioni e miglior verifica vocale, ultime sessioni di discriminazione uditiva, autovalutazione degli esercizi di conversazione. Gioco di ruolo salvato e ripristinato per scenario; conversazione vocale salvata, con pulsante per la correzione finale del tutor.",
     "minVersionCode":  0,
-    "versionName":  "1.51.38",
-    "versionCode":  361,
-    "apkSha256":  "7fcdc5d533889996d0d316c85c7c5ae5fe6ce2c9155b2b20b05eb8d58317466b",
-    "apkUrl":  "https://github.com/ItsZale0/openlingo/releases/download/v1.51.38/OpenLingo-v1.51.38.apk"
+    "versionName":  "1.51.39",
+    "versionCode":  362,
+    "apkSha256":  "47bcdb4b37ec2441a80aeb8592d14360a8f7edd8df247e5b79467c1b5214f5c3",
+    "apkUrl":  "https://github.com/ItsZale0/openlingo/releases/download/v1.51.39/OpenLingo-v1.51.39.apk"
 }

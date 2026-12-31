@@ -10862,6 +10862,13 @@ object Traduttore {
         "Ritenzione a 30 giorni" to "30-day retention",
         "dati locali" to "local data",
         "Servono verifiche ripetute a distanza di 30 giorni." to "Needs repeated checks 30 days apart.",
+        // Interleaving, persistenza shadowing/HVPT e correzione conversazione
+        "Miglior verifica" to "Best check",
+        "Ultime sessioni" to "Recent sessions",
+        "Correggi la conversazione" to "Review the conversation",
+        "Sto preparando la correzione…" to "Preparing your review…",
+        "Errore durante la correzione: " to "Error during the review: ",
+        "Errore: " to "Error: ",
     )
 }
 

@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.alessandro.openlingo.data.local.ConversazioneEntry
 import com.alessandro.openlingo.data.remote.TutorService
 import com.alessandro.openlingo.ui.theme.spaziaturaSchermo
 import kotlinx.coroutines.delay
@@ -68,11 +69,59 @@ fun RoleplayScreen(vm: OpenLingoViewModel) {
     var rispostaAnimata by remember { mutableStateOf("") }
     var animazioneAttiva by remember { mutableStateOf(false) }
     var rispostaDaAnimare by remember { mutableStateOf("") }
+    var ripristinato by remember(scenarioCorrente?.id) { mutableStateOf(false) }
+
+    fun salvaConversazione() {
+        val p = profilo ?: return
+        val idScenario = scenarioCorrente?.id ?: return
+        val ora = System.currentTimeMillis()
+        vm.saveConversazioni(
+            p.id,
+            "roleplay",
+            messaggi.filterNot { it.errore }.mapIndexed { i, m ->
+                ConversazioneEntry(
+                    id = "rp_${idScenario}_${i}_$ora",
+                    tipo = "roleplay",
+                    ruolo = if (m.daUtente) "utente" else "tutor",
+                    testo = m.testo,
+                    timestamp = ora + i,
+                    scenario = idScenario
+                )
+            }
+        )
+    }
+
+    // Ripristino della conversazione dello scenario attivo al cambio profilo o
+    // alla riapertura dell'app; senza salvataggi resta il saluto iniziale.
+    LaunchedEffect(scenarioCorrente?.id, profilo != null) {
+        val idScenario = scenarioCorrente?.id
+        val p = profilo
+        if (idScenario == null || p == null || ripristinato) return@LaunchedEffect
+        ripristinato = true
+        val salvati = p.stato.conversazioni
+            .filter { it.tipo == "roleplay" && it.scenario == idScenario }
+            .sortedBy { it.timestamp }
+        messaggi = if (salvati.isNotEmpty()) {
+            salvati.map { MessaggioRoleplay(it.testo, daUtente = it.ruolo == "utente") }
+        } else {
+            listOf(
+                MessaggioRoleplay(
+                    testo = scenarioCorrente.let { s ->
+                        t("Hai scelto") + ": ${t(s.titolo)}. ${t(s.situazione)} " +
+                            t("Il tuo ruolo") + ": ${t(s.ruoloUtente)}. " +
+                            t("Il mio ruolo") + ": ${t(s.ruoloAI)}. " + t("Iniziamo!")
+                    },
+                    daUtente = false
+                )
+            )
+        }
+    }
 
     fun invia(testo: String) {
         val t = testo.trim()
         if (t.isBlank() || caricamento) return
         messaggi = messaggi + MessaggioRoleplay(t, daUtente = true)
+        salvaConversazione()
         input = ""
         caricamento = true
 
@@ -85,12 +134,14 @@ fun RoleplayScreen(vm: OpenLingoViewModel) {
             risultato.fold(
                 onSuccess = { risposta ->
                     messaggi = messaggi + MessaggioRoleplay(risposta, daUtente = false)
+                    salvaConversazione()
                     rispostaAnimata = ""
                     rispostaDaAnimare = risposta
                     animazioneAttiva = true
                 },
                 onFailure = { e ->
                     messaggi = messaggi + MessaggioRoleplay(e.message ?: t("Errore sconosciuto"), daUtente = false, errore = true)
+                    salvaConversazione()
                 }
             )
             caricamento = false

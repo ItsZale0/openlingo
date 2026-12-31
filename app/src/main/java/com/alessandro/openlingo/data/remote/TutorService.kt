@@ -143,17 +143,33 @@ class TutorService(
         testoStudente: String,
         livello: String,
         lezione: Int
+    ): String = correggiRisposta(config, testoStudente, livello, lezione, "")
+
+    /**
+     * Corregge una risposta in tedesco di uno studente, tenendo conto del suo
+     * contesto personale (professione, interessi, obiettivi).
+     *
+     * @return la correzione in italiano, una riga per errore
+     */
+    suspend fun correggiRisposta(
+        config: ConfigurazioneAI,
+        testoStudente: String,
+        livello: String,
+        lezione: Int,
+        contestoUtente: String
     ): String {
+        val contesto = contestoUtente.trim().let {
+            if (it.isEmpty()) ""
+            else "\n- CONTESTO DELLO STUDENTE: \"${it.take(400)}\". Usalo solo per capire il lessico atteso, senza aggiungere commenti."
+        }
         val systemPrompt = """
             Sei un correttore di tedesco per uno studente italiano di livello $livello.
             Regole:
             - Analizza la risposta dello studente e individua TUTTI gli errori (grammatica, vocabolario, sintassi, articoli, preposizioni, coniugazioni).
-            - Per ogni errore, scrivi una riga nel formato: "- **Errore**: [descrizione] → **Correzione**: [forma corretta]"
-            - Se non ci sono errori, rispondi: "Corretto! Ottimo lavoro."
-            - Spiega brevemente il perché di ogni correzione.
-            - La lezione corrente è la numero $lezione.
-            - Usa markdown semplice: **grassetto** per i termini chiave, - per gli elenchi.
-            - Non usare tabelle né HTML.
+            - Rispondi SOLO con la correzione in italiano, una riga per errore nel formato "- **Errore**: [descrizione] → **Correzione**: [forma corretta]".
+            - Se non ci sono errori scrivi "Corretto! Ottimo lavoro.".
+            - Non aggiungere introduzioni, conclusioni, tabelle, HTML o testo fuori dal formato; spiega brevemente il perché dentro la descrizione dell'errore.
+            - La lezione corrente è la numero $lezione.$contesto
         """.trimIndent()
 
         return clientAI.chat(

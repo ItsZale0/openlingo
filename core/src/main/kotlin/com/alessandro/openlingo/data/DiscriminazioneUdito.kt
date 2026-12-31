@@ -1,5 +1,6 @@
 package com.alessandro.openlingo.data
 
+import kotlinx.serialization.Serializable
 import kotlin.random.Random
 
 /**
@@ -62,6 +63,7 @@ object DiscriminazioneUdito {
     }
 
     /** Esito di una serie di risposte (accuratezza 0f se non ci sono prove). */
+    @Serializable
     data class EsitoAscolto(val prove: Int, val corrette: Int) {
         val accuratezza: Float
             get() = if (prove == 0) 0f else corrette.toFloat() / prove

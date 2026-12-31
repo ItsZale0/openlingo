@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.alessandro.openlingo.data.local.ConversazioneEntry
 import com.alessandro.openlingo.ui.theme.spaziaturaSchermo
 import kotlinx.coroutines.launch
 import com.alessandro.openlingo.ui.theme.Spaziature
@@ -57,8 +58,27 @@ fun VoiceChatScreen(vm: OpenLingoViewModel, onIndietro: () -> Unit) {
         )
     }
     var elaborazione by remember { mutableStateOf(false) }
+    var correggendo by remember { mutableStateOf(false) }
     var correzione by remember { mutableStateOf<String?>(null) }
     var mostrandoCorrezione by remember { mutableStateOf(false) }
+
+    fun salvaConversazione() {
+        val p = profilo ?: return
+        val ora = System.currentTimeMillis()
+        vm.saveConversazioni(
+            p.id,
+            "speaking",
+            messaggi.mapIndexed { i, m ->
+                ConversazioneEntry(
+                    id = "vc_${ora}_$i",
+                    tipo = "speaking",
+                    ruolo = if (m.daUtente) "utente" else "tutor",
+                    testo = m.testo,
+                    timestamp = ora + i
+                )
+            }
+        )
+    }
 
     // Cleanup
     DisposableEffect(Unit) {
@@ -137,6 +157,50 @@ fun VoiceChatScreen(vm: OpenLingoViewModel, onIndietro: () -> Unit) {
 
             Spacer(Modifier.height(8.dp))
 
+            // Correzione finale della conversazione (feedback correttivo).
+            if (messaggi.any { it.daUtente } && !elaborazione && !correggendo) {
+                OutlinedButton(
+                    onClick = {
+                        correggendo = true
+                        correzione = null
+                        mostrandoCorrezione = false
+                        scope.launch {
+                            val testoUtente = messaggi.filter { it.daUtente }
+                                .joinToString("\n") { it.testo }
+                            salvaConversazione()
+                            val risultato = vm.correggiConversazione(testoUtente)
+                            risultato.fold(
+                                onSuccess = { testo ->
+                                    correzione = testo
+                                    mostrandoCorrezione = true
+                                },
+                                onFailure = { e ->
+                                    correzione = t("Errore durante la correzione: ") +
+                                        (e.message ?: t("Errore sconosciuto"))
+                                    mostrandoCorrezione = true
+                                }
+                            )
+                            correggendo = false
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(t("Correggi la conversazione"))
+                }
+            }
+            if (correggendo) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                    Spacer(Modifier.width(8.dp))
+                    Text(t("Sto preparando la correzione…"), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+
+            Spacer(Modifier.height(8.dp))
+
             // Push-to-talk
             VoiceInputBar(
                 voiceHelper = voiceHelper,
@@ -154,12 +218,14 @@ fun VoiceChatScreen(vm: OpenLingoViewModel, onIndietro: () -> Unit) {
                             )
                             val risposta = risultato.getOrThrow()
                             messaggi = messaggi + MessaggioVoiceChat(risposta, daUtente = false)
+                            salvaConversazione()
                             ttsHelper.speak(risposta)
                         } catch (e: Exception) {
                             messaggi = messaggi + MessaggioVoiceChat(
                                 t("Errore: ") + " ${e.message}",
                                 daUtente = false
                             )
+                            salvaConversazione()
                         } finally {
                             elaborazione = false
                         }

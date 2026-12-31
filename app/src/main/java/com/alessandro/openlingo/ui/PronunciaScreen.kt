@@ -52,6 +52,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -139,6 +140,7 @@ class RegistratoreAudio(private val context: Context) {
  */
 @Composable
 fun PronunciaScreen(
+    vm: OpenLingoViewModel,
     onIndietro: () -> Unit = {}
 ) {
     val context = LocalContext.current
@@ -347,7 +349,7 @@ fun PronunciaScreen(
                 }
 
                 SezionePronuncia.ASCOLTO -> {
-                    SezioneDiscrimina(tts)
+                    SezioneDiscrimina(tts, vm)
                 }
 
                 SezionePronuncia.CONSIGLI -> {
@@ -434,7 +436,8 @@ private fun RegistrazioneRow(
  * ripasso con voce diversa.
  */
 @Composable
-private fun SezioneDiscrimina(tts: TtsHelper) {
+private fun SezioneDiscrimina(tts: TtsHelper, vm: OpenLingoViewModel) {
+    val profilo by vm.profiloAttivo.collectAsStateWithLifecycle(null)
     var sessione by remember { mutableStateOf(DiscriminazioneUdito.sessioni(seme = 2025)) }
     var indice by remember { mutableIntStateOf(0) }
     var scelta by remember { mutableStateOf<String?>(null) }
@@ -442,6 +445,7 @@ private fun SezioneDiscrimina(tts: TtsHelper) {
     var sbagliate by remember { mutableStateOf(listOf<DiscriminazioneUdito.ProvaAscolto>()) }
     var faseRipasso by remember { mutableStateOf(false) }
     var sessioneRipasso by remember { mutableStateOf(listOf<DiscriminazioneUdito.ProvaAscolto>()) }
+    var salvato by remember { mutableStateOf(false) }
 
     val lista = if (faseRipasso) sessioneRipasso else sessione
     val prova = lista.getOrNull(indice)
@@ -449,6 +453,13 @@ private fun SezioneDiscrimina(tts: TtsHelper) {
     LaunchedEffect(prova?.id) {
         if (prova != null) {
             tts.speak(prova.bersaglio, velocita = prova.voce.velocita, pitch = prova.voce.pitch)
+        }
+    }
+
+    LaunchedEffect(prova?.id, risposte.size) {
+        if (prova == null && !salvato && risposte.isNotEmpty()) {
+            salvato = true
+            vm.salvaEsitoAscolto(DiscriminazioneUdito.esito(risposte))
         }
     }
 
@@ -465,6 +476,17 @@ private fun SezioneDiscrimina(tts: TtsHelper) {
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
+                val recenti = profilo?.stato?.sessioniAscolto.orEmpty()
+                if (recenti.isNotEmpty()) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        t("Ultime sessioni") + ": " + recenti.takeLast(5).joinToString(" · ") {
+                            "${(it.accuratezza * 100).toInt()}%"
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
                 Spacer(Modifier.height(Spaziature.sm))
                 Button(onClick = {
                     sessione = DiscriminazioneUdito.sessioni(seme = risposte.size + 17)
@@ -474,6 +496,7 @@ private fun SezioneDiscrimina(tts: TtsHelper) {
                     sbagliate = emptyList()
                     faseRipasso = false
                     sessioneRipasso = emptyList()
+                    salvato = false
                 }) {
                     Text(t("Ricomincia"))
                 }

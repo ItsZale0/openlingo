@@ -211,7 +211,7 @@ fun AppNav(
                 QuadernoErroriScreen(vm = vm, onIndietro = { nav.popBackStack() })
             }
             composable("pronuncia") {
-                PronunciaScreen(onIndietro = { nav.popBackStack() })
+                PronunciaScreen(vm = vm, onIndietro = { nav.popBackStack() })
             }
             composable("sprechuebungen") {
                 SprechuebungenScreen(vm = vm, onIndietro = { nav.popBackStack() })

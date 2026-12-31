@@ -106,7 +106,9 @@ import com.alessandro.openlingo.data.DomandaComprensione
 import com.alessandro.openlingo.data.FraseImmersione
 import com.alessandro.openlingo.data.FraseShadowing
 import com.alessandro.openlingo.data.Glossa
+import com.alessandro.openlingo.data.InterleavingStorie
 import com.alessandro.openlingo.data.StoriaImmersione
+import com.alessandro.openlingo.data.local.ShadowingEsito
 import com.alessandro.openlingo.data.UnitaGrammatica
 import com.alessandro.openlingo.data.VerificaPronuncia
 import com.alessandro.openlingo.ui.theme.spaziaturaSchermo
@@ -141,6 +143,14 @@ fun DidatticaScreen(
 
     var tappa by rememberSaveable(livello) { mutableIntStateOf(0) }
     var giro by rememberSaveable(livello) { mutableIntStateOf(0) }
+    var giroCaricato by rememberSaveable(livello) { mutableStateOf(false) }
+    LaunchedEffect(livello, profilo?.id, profilo != null) {
+        val p = profilo ?: return@LaunchedEffect
+        if (!giroCaricato) {
+            giro = p.stato.rotazioneStorie[livello] ?: 0
+            giroCaricato = true
+        }
+    }
 
     val parole by vm.parole.collectAsStateWithLifecycle(emptyList())
     val reviews by vm.reviews.collectAsStateWithLifecycle(emptyMap())
@@ -153,8 +163,9 @@ fun DidatticaScreen(
             .ifEmpty { parole.map { it.german } }
     }
     val storia = remember(livello, giro, paroleNote) {
+        val ordinate = InterleavingStorie.ordine(DidatticaImmersione.storie(livello))
         CoperturaLessicale.storiaAdatta(
-            DidatticaImmersione.storie(livello),
+            ordinate,
             paroleNote,
             giro
         ) ?: DidatticaImmersione.storiaAttiva(livello, giro)
@@ -294,6 +305,7 @@ fun DidatticaScreen(
         indiceAscolto = 0
         indiceShadow = 0
         giro += 1
+        vm.salvaGiroStoria(livello, giro)
         tappa = 0
     }
 
@@ -383,8 +395,17 @@ fun DidatticaScreen(
                             frasi = shadowing,
                             indice = indiceShadow.coerceIn(0, (shadowing.size - 1).coerceAtLeast(0)),
                             ripetizioni = ripetizioni,
+                            esitiShadow = profilo?.stato?.shadowing.orEmpty(),
                             onIndice = { indiceShadow = it },
-                            onRipeti = { i -> ripetizioni[i] = (ripetizioni[i] ?: 0) + 1 },
+                            onRipeti = { i ->
+                                ripetizioni[i] = ((ripetizioni[i] ?: 0) + 1).coerceAtMost(3)
+                                shadowing.getOrNull(i)?.let { frase ->
+                                    vm.salvaShadowing(frase.tedesco, ripetizioni[i] ?: 0)
+                                }
+                            },
+                            onVerificaVoce = { testo, percentuale ->
+                                vm.salvaShadowing(testo, ripetizioni[indiceShadow] ?: 0, percentuale)
+                            },
                             onAscolta = { testo, velocita -> ascolta(testo, velocita) }
                         )
                         4 -> PassoAscolto(
@@ -1476,13 +1497,16 @@ private fun PassoShadowing(
     frasi: List<FraseShadowing>,
     indice: Int,
     ripetizioni: Map<Int, Int>,
+    esitiShadow: Map<String, ShadowingEsito>,
     onIndice: (Int) -> Unit,
     onRipeti: (Int) -> Unit,
+    onVerificaVoce: (String, Int) -> Unit,
     onAscolta: (String, Float) -> Unit
 ) {
     if (frasi.isEmpty()) return
     val frase = frasi[indice.coerceIn(0, frasi.size - 1)]
     val fatte = (ripetizioni[indice] ?: 0).coerceAtMost(3)
+    val migliore = esitiShadow[frase.tedesco]?.migliorPercentuale ?: 0
 
     // Verifica pronuncia (Fase 3): ascolto locale con SpeechRecognizer,
     // confronto tollerante delle parole e solo feedback formativo.
@@ -1517,6 +1541,7 @@ private fun PassoShadowing(
                     inAscolto = false
                     trascrizione = testo
                     esitoVoce = VerificaPronuncia.confronto(frase.tedesco, testo)
+                    esitoVoce?.let { onVerificaVoce(frase.tedesco, it.percentuale) }
                 },
                 onStateChange = { stato ->
                     if (stato == VoiceState.ERROR) {
@@ -1716,6 +1741,14 @@ private fun PassoShadowing(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    if (migliore > 0 && esitoVoce == null) {
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            t("Miglior verifica") + ": $migliore%",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
                     Spacer(Modifier.height(10.dp))
                     Button(
                         onClick = { avviaAscoltoHolder.value() },

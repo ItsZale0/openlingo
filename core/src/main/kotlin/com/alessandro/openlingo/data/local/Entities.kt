@@ -1,6 +1,7 @@
 package com.alessandro.openlingo.data.local
 
 import com.alessandro.openlingo.data.MisuraProgressi.EsitoMisura
+import com.alessandro.openlingo.data.DiscriminazioneUdito.EsitoAscolto
 import com.alessandro.openlingo.data.EsercizioAscolto
 import com.alessandro.openlingo.data.PadronanzaGrammatica
 import com.alessandro.openlingo.data.TestB1
@@ -424,7 +425,24 @@ data class ProfiloStato(
      * Fotografie pre/post delle 4 competenze (Fase 5: misura dei progressi).
      * Default vuoto = i profili salvati prima di questo campo restano validi.
      */
-    val misureProgressi: List<EsitoMisura> = emptyList()
+    val misureProgressi: List<EsitoMisura> = emptyList(),
+    /**
+     * Giro corrente delle micro-storie di immersione, per codice livello
+     * (es. "A1" -> 2): mantiene l'interleaving anche chiudendo l'app.
+     */
+    val rotazioneStorie: Map<String, Int> = emptyMap(),
+    /**
+     * Miglior esito di shadowing con voce, per frase tedesca.
+     */
+    val shadowing: Map<String, ShadowingEsito> = emptyMap(),
+    /**
+     * Ultime sessioni di discriminazione uditiva (HVPT), al massimo 20.
+     */
+    val sessioniAscolto: List<EsitoAscolto> = emptyList(),
+    /**
+     * Autovalutazione della fluidità orale, per prompt stabile.
+     */
+    val autovalutazioniOrale: Map<String, Int> = emptyMap()
 )
 
 /**
@@ -460,6 +478,13 @@ data class ProgressoLezione(
     /** True quando la sessione di esercizi è stata portata a termine. */
     val completata: Boolean = false,
     val aggiornato: Long = 0L
+)
+
+/** Miglior risultato di shadowing con verifica vocale per una frase. */
+@Serializable
+data class ShadowingEsito(
+    val ripetizioni: Int = 0,
+    val migliorPercentuale: Int = 0
 )
 
 /** Piano di studio verso il B2. */
@@ -519,11 +544,13 @@ data class FeedbackEntry(
 @Serializable
 data class ConversazioneEntry(
     val id: String,
-    val tipo: String, // "tutor" o "speaking"
+    val tipo: String, // "tutor", "speaking" o "roleplay"
     val ruolo: String, // "utente" o "tutor"
     val testo: String,
     val timestamp: Long,
-    val correzione: String? = null
+    val correzione: String? = null,
+    /** Id dello scenario, per ripristinare le conversazioni di ruolo per scenario. */
+    val scenario: String = ""
 )
 
 /**
