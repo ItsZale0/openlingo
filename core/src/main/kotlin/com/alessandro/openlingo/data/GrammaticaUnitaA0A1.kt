@@ -13,6 +13,7 @@ internal fun unitaA0Alfabeto(): UnitaGrammatica = unitaGrammatica(
     obiettivo = "Riconoscere i suoni tedeschi più frequenti e leggere le prime parole.",
     minuti = 14,
     regola = listOf(
+        "IL SENSO: il tedesco si legge quasi come si scrive: a ogni combinazione di lettere corrisponde un suono fisso. Imparati i pochi suoni che cambiano, puoi leggere subito qualsiasi parola.",
         "L'alfabeto tedesco ha 26 lettere più ä, ö, ü e la lettera ß (che vale come ss).",
         "Le combinazioni ei e ie non si leggono allo stesso modo: ei suona [ai], ie suona [i:] lungo.",
         "sch si pronuncia come la sc di «scena»; z suona [ts]; v spesso suona [f]; w suona [v].",
@@ -51,11 +52,11 @@ internal fun unitaA0Alfabeto(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Ich heiße Anna.", "Mi chiamo Anna."),
-        esempioUnita("Wo wohnst du?", "Dove abiti?"),
-        esempioUnita("Die Schule ist schön.", "La scuola è bella."),
-        esempioUnita("Ich möchte Deutsch lernen.", "Vorrei imparare il tedesco."),
-        esempioUnita("Das ist mein Vater.", "Questo è mio padre.")
+        esempioUnita("Ich heiße Anna.", "Mi chiamo Anna.", "ei = ai, ie = i lungo, sch = sc di «scena». La ß vale ss."),
+        esempioUnita("Wo wohnst du?", "Dove abiti?", "ei = ai, ie = i lungo, sch = sc di «scena». La ß vale ss."),
+        esempioUnita("Die Schule ist schön.", "La scuola è bella.", "ei = ai, ie = i lungo, sch = sc di «scena». La ß vale ss."),
+        esempioUnita("Ich möchte Deutsch lernen.", "Vorrei imparare il tedesco.", "ei = ai, ie = i lungo, sch = sc di «scena». La ß vale ss."),
+        esempioUnita("Das ist mein Vater.", "Questo è mio padre.", "ei = ai, ie = i lungo, sch = sc di «scena». La ß vale ss.")
     ),
     errori = listOf(
         erroreUnita(
@@ -181,6 +182,7 @@ internal fun unitaA0PronomiSein(): UnitaGrammatica = unitaGrammatica(
     minuti = 12,
     prerequisiti = listOf("a0-alfabeto"),
     regola = listOf(
+        "IL SENSO: i pronomi dicono chi fa l'azione e il verbo sein (essere) si adatta a loro. È come in italiano «io sono, tu sei»: cambia solo la desinenza.",
         "I pronomi al nominativo sono: ich, du, er/sie/es, wir, ihr, sie. La forma di cortesia Sie si scrive con la maiuscola.",
         "Il verbo sein (essere) è irregolare: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.",
         "Si usa sein per identità, origine, nazionalità, professione, età, stato e luogo: Ich bin Italiener. Sie ist Lehrerin.",
@@ -213,11 +215,11 @@ internal fun unitaA0PronomiSein(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Ich bin Italiener.", "Sono italiano."),
-        esempioUnita("Woher kommst du?", "Di dove sei?"),
-        esempioUnita("Sie ist Lehrerin.", "Lei è insegnante."),
-        esempioUnita("Wir sind glücklich.", "Siamo felici."),
-        esempioUnita("Sind Sie Herr Müller?", "Lei è il signor Müller?")
+        esempioUnita("Ich bin Italiener.", "Sono italiano.", "sein: bin, bist, ist, sind, seid, sind. L'età si dice con sein."),
+        esempioUnita("Woher kommst du?", "Di dove sei?", "sein: bin, bist, ist, sind, seid, sind. L'età si dice con sein."),
+        esempioUnita("Sie ist Lehrerin.", "Lei è insegnante.", "sein: bin, bist, ist, sind, seid, sind. L'età si dice con sein."),
+        esempioUnita("Wir sind glücklich.", "Siamo felici.", "sein: bin, bist, ist, sind, seid, sind. L'età si dice con sein."),
+        esempioUnita("Sind Sie Herr Müller?", "Lei è il signor Müller?", "sein: bin, bist, ist, sind, seid, sind. L'età si dice con sein.")
     ),
     errori = listOf(
         erroreUnita(
@@ -336,6 +338,7 @@ internal fun unitaA0Articoli(): UnitaGrammatica = unitaGrammatica(
     minuti = 12,
     prerequisiti = listOf("a0-pronomi-sein"),
     regola = listOf(
+        "IL SENSO: ogni sostantivo tedesco ha un genere fisso — maschile, femminile o neutro — e l'articolo lo annuncia. Imparare la parola insieme all'articolo significa impararne due in un colpo.",
         "Il tedesco ha tre generi: maschile (der), femminile (die), neutro (das). Il plurale usa sempre die.",
         "Il genere non si deduce sempre dal significato: das Mädchen (la ragazza) è neutro, der Name è maschile, die Tür è femminile.",
         "Alcuni suffissi aiutano: -ung, -heit, -keit, -schaft, -tion sono normalmente femminili; -er, -ling, -ismus spesso maschili; -chen, -lein, -ment spesso neutri.",
@@ -380,11 +383,11 @@ internal fun unitaA0Articoli(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Der Mann ist Lehrer.", "L'uomo è insegnante."),
-        esempioUnita("Die Frau liest ein Buch.", "La donna legge un libro."),
-        esempioUnita("Das Kind spielt im Garten.", "Il bambino gioca in giardino."),
-        esempioUnita("Die Bücher sind neu.", "I libri sono nuovi."),
-        esempioUnita("Das Mädchen ist meine Schwester.", "La ragazza è mia sorella.")
+        esempioUnita("Der Mann ist Lehrer.", "L'uomo è insegnante.", "Der, die, das: il genere va imparato con il sostantivo. Al plurale l'articolo è sempre die."),
+        esempioUnita("Die Frau liest ein Buch.", "La donna legge un libro.", "Der, die, das: il genere va imparato con il sostantivo. Al plurale l'articolo è sempre die."),
+        esempioUnita("Das Kind spielt im Garten.", "Il bambino gioca in giardino.", "Der, die, das: il genere va imparato con il sostantivo. Al plurale l'articolo è sempre die."),
+        esempioUnita("Die Bücher sind neu.", "I libri sono nuovi.", "Der, die, das: il genere va imparato con il sostantivo. Al plurale l'articolo è sempre die."),
+        esempioUnita("Das Mädchen ist meine Schwester.", "La ragazza è mia sorella.", "Der, die, das: il genere va imparato con il sostantivo. Al plurale l'articolo è sempre die.")
     ),
     errori = listOf(
         erroreUnita(
@@ -501,6 +504,7 @@ internal fun unitaA0Plurale(): UnitaGrammatica = unitaGrammatica(
     minuti = 12,
     prerequisiti = listOf("a0-articoli"),
     regola = listOf(
+        "IL SENSO: al plurale l'articolo è sempre die; cambia solo la fine del sostantivo. Raggruppare le parole per tipo di plurale rende tutto più prevedibile.",
         "Al plurale l'articolo è sempre die, ma il sostantivo cambia in modi diversi.",
         "Le desinenze più comuni sono -e (Tisch -> Tische), -en (Frau -> Frauen), -er (Kind -> Kinder), -s (Auto -> Autos) e nessuna desinenza (Lehrer -> Lehrer).",
         "Molti maschili e neutri prendono -e o -er; molti femminili prendono -en.",
@@ -537,11 +541,11 @@ internal fun unitaA0Plurale(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Die Kinder singen im Park.", "I bambini cantano nel parco."),
-        esempioUnita("Die Frauen arbeiten hier.", "Le donne lavorano qui."),
-        esempioUnita("Die Bücher sind interessant.", "I libri sono interessanti."),
-        esempioUnita("Die Autos sind neu.", "Le auto sono nuove."),
-        esempioUnita("Die Lehrer kommen morgen.", "Gli insegnanti arrivano domani.")
+        esempioUnita("Die Kinder singen im Park.", "I bambini cantano nel parco.", "Plurale: articolo die + desinenza. Impara il plurale insieme al singolare."),
+        esempioUnita("Die Frauen arbeiten hier.", "Le donne lavorano qui.", "Plurale: articolo die + desinenza. Impara il plurale insieme al singolare."),
+        esempioUnita("Die Bücher sind interessant.", "I libri sono interessanti.", "Plurale: articolo die + desinenza. Impara il plurale insieme al singolare."),
+        esempioUnita("Die Autos sind neu.", "Le auto sono nuove.", "Plurale: articolo die + desinenza. Impara il plurale insieme al singolare."),
+        esempioUnita("Die Lehrer kommen morgen.", "Gli insegnanti arrivano domani.", "Plurale: articolo die + desinenza. Impara il plurale insieme al singolare.")
     ),
     errori = listOf(
         erroreUnita(
@@ -658,6 +662,7 @@ internal fun unitaA0Frase(): UnitaGrammatica = unitaGrammatica(
     minuti = 13,
     prerequisiti = listOf("a0-articoli"),
     regola = listOf(
+        "IL SENSO: in tedesco il verbo coniugato sta sempre in seconda posizione nella frase principale. Se metti un'altra parola all'inizio, il soggetto le passa subito dietro.",
         "Nella frase principale il verbo coniugato occupa la seconda posizione: Ich gehe heute ins Kino.",
         "Se la frase inizia con un'espressione di tempo o luogo, il soggetto passa dopo il verbo: Heute gehe ich ins Kino.",
         "La domanda sì/no mette il verbo in prima posizione: Gehst du ins Kino?",
@@ -688,11 +693,11 @@ internal fun unitaA0Frase(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Ich lerne jeden Tag Deutsch.", "Imparo il tedesco ogni giorno."),
-        esempioUnita("Heute gehe ich ins Kino.", "Oggi vado al cinema."),
-        esempioUnita("Wo arbeitest du?", "Dove lavori?"),
-        esempioUnita("Hast du Zeit?", "Hai tempo?"),
-        esempioUnita("Ich habe keine Zeit.", "Non ho tempo.")
+        esempioUnita("Ich lerne jeden Tag Deutsch.", "Imparo il tedesco ogni giorno.", "Verbo in seconda posizione. Domanda sì/no: verbo in prima. W-Wort + verbo + soggetto."),
+        esempioUnita("Heute gehe ich ins Kino.", "Oggi vado al cinema.", "Verbo in seconda posizione. Domanda sì/no: verbo in prima. W-Wort + verbo + soggetto."),
+        esempioUnita("Wo arbeitest du?", "Dove lavori?", "Verbo in seconda posizione. Domanda sì/no: verbo in prima. W-Wort + verbo + soggetto."),
+        esempioUnita("Hast du Zeit?", "Hai tempo?", "Verbo in seconda posizione. Domanda sì/no: verbo in prima. W-Wort + verbo + soggetto."),
+        esempioUnita("Ich habe keine Zeit.", "Non ho tempo.", "Verbo in seconda posizione. Domanda sì/no: verbo in prima. W-Wort + verbo + soggetto.")
     ),
     errori = listOf(
         erroreUnita(
@@ -813,6 +818,7 @@ internal fun unitaA1Modali(): UnitaGrammatica = unitaGrammatica(
     minuti = 14,
     prerequisiti = listOf("a1-praesens"),
     regola = listOf(
+        "IL SENSO: i verbi modali dicono come vedi l'azione (potere, dovere, volere, piacere). Sono il verbo in seconda posizione, mentre l'infinito resta in fondo alla frase.",
         "I verbi modali più importanti sono können (potere), müssen (dovere), dürfen (avere il permesso), wollen (volere), sollen (dovere/consiglio), mögen (piacere) e möchten (vorrei).",
         "Alla prima e alla terza persona singolare i modali non prendono la desinenza -t: ich kann, du kannst, er kann; ich muss, du musst, er muss.",
         "Il modale coniugato sta in seconda posizione; l'infinito del verbo principale va alla fine: Ich kann heute nicht kommen.",
@@ -849,11 +855,11 @@ internal fun unitaA1Modali(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Ich kann gut schwimmen.", "So nuotare bene."),
-        esempioUnita("Du musst heute arbeiten.", "Oggi devi lavorare."),
-        esempioUnita("Er darf nicht rauchen.", "Non può fumare."),
-        esempioUnita("Wir wollen nach Berlin fahren.", "Vogliamo andare a Berlino."),
-        esempioUnita("Ich möchte einen Kaffee.", "Vorrei un caffè.")
+        esempioUnita("Ich kann gut schwimmen.", "So nuotare bene.", "Modale in seconda posizione, infinito alla fine. ich/er: kann, muss, will (senza -t)."),
+        esempioUnita("Du musst heute arbeiten.", "Oggi devi lavorare.", "Modale in seconda posizione, infinito alla fine. ich/er: kann, muss, will (senza -t)."),
+        esempioUnita("Er darf nicht rauchen.", "Non può fumare.", "Modale in seconda posizione, infinito alla fine. ich/er: kann, muss, will (senza -t)."),
+        esempioUnita("Wir wollen nach Berlin fahren.", "Vogliamo andare a Berlino.", "Modale in seconda posizione, infinito alla fine. ich/er: kann, muss, will (senza -t)."),
+        esempioUnita("Ich möchte einen Kaffee.", "Vorrei un caffè.", "Modale in seconda posizione, infinito alla fine. ich/er: kann, muss, will (senza -t).")
     ),
     errori = listOf(
         erroreUnita(
@@ -966,6 +972,7 @@ internal fun unitaA1Separabili(): UnitaGrammatica = unitaGrammatica(
     minuti = 13,
     prerequisiti = listOf("a1-praesens"),
     regola = listOf(
+        "IL SENSO: molti verbi tedeschi sono fatti di un verbo più un prefisso (aufstehen, einkaufen). Nella frase principale il prefisso si stacca e va in fondo.",
         "Molti verbi tedeschi hanno un prefisso separabile: auf-, an-, aus-, ein-, mit-, zu-, ab-, vor-, zurück-, fern-.",
         "Nella frase principale il verbo coniugato resta in seconda posizione e il prefisso va alla fine: Ich stehe um 6 Uhr auf.",
         "All'infinito e nel participio passato il prefisso resta unito al verbo: aufstehen, aufgestanden.",
@@ -1002,11 +1009,11 @@ internal fun unitaA1Separabili(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Ich stehe um 6 Uhr auf.", "Mi alzo alle 6."),
-        esempioUnita("Der Kurs fängt um 10 Uhr an.", "Il corso inizia alle 10."),
-        esempioUnita("Wir kaufen im Supermarkt ein.", "Facciamo la spesa al supermercato."),
-        esempioUnita("Kommst du mit?", "Vieni con noi?"),
-        esempioUnita("Er sieht abends fern.", "La sera guarda la TV.")
+        esempioUnita("Ich stehe um 6 Uhr auf.", "Mi alzo alle 6.", "Prefisso separabile: verbo in seconda posizione, prefisso in fondo. Nel participio: aufgestanden."),
+        esempioUnita("Der Kurs fängt um 10 Uhr an.", "Il corso inizia alle 10.", "Prefisso separabile: verbo in seconda posizione, prefisso in fondo. Nel participio: aufgestanden."),
+        esempioUnita("Wir kaufen im Supermarkt ein.", "Facciamo la spesa al supermercato.", "Prefisso separabile: verbo in seconda posizione, prefisso in fondo. Nel participio: aufgestanden."),
+        esempioUnita("Kommst du mit?", "Vieni con noi?", "Prefisso separabile: verbo in seconda posizione, prefisso in fondo. Nel participio: aufgestanden."),
+        esempioUnita("Er sieht abends fern.", "La sera guarda la TV.", "Prefisso separabile: verbo in seconda posizione, prefisso in fondo. Nel participio: aufgestanden.")
     ),
     errori = listOf(
         erroreUnita(
@@ -1451,6 +1458,7 @@ internal fun unitaA1Imperativo(): UnitaGrammatica = unitaGrammatica(
     minuti = 12,
     prerequisiti = listOf("a1-praesens"),
     regola = listOf(
+        "IL SENSO: l'imperativo è il verbo che dà un ordine, un consiglio o un invito diretto. In tedesco si rivolge a du, ihr o Sie e nella forma du non prende il pronome.",
         "La forma du si costruisce dalla radice del verbo senza -st: machen -> Mach!; la -e finale è facoltativa.",
         "La forma ihr usa la radice + -t: Macht das!",
         "La forma Sie usa l'infinito + Sie: Machen Sie das!",
@@ -1483,11 +1491,11 @@ internal fun unitaA1Imperativo(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Mach bitte die Tür zu!", "Per favore, chiudi la porta!"),
-        esempioUnita("Kommt mit!", "Venite con noi!"),
-        esempioUnita("Warten Sie bitte hier!", "Aspetti qui, per favore!"),
-        esempioUnita("Sei ruhig!", "Stai zitto!"),
-        esempioUnita("Steh um 7 Uhr auf!", "Alzati alle 7!")
+        esempioUnita("Mach bitte die Tür zu!", "Per favore, chiudi la porta!", "um = ora · am = giorno · im = mese/stagione · in = tra quanto · seit = da (ancora in corso) · vor = fa."),
+        esempioUnita("Kommt mit!", "Venite con noi!", "um = ora · am = giorno · im = mese/stagione · in = tra quanto · seit = da (ancora in corso) · vor = fa."),
+        esempioUnita("Warten Sie bitte hier!", "Aspetti qui, per favore!", "um = ora · am = giorno · im = mese/stagione · in = tra quanto · seit = da (ancora in corso) · vor = fa."),
+        esempioUnita("Sei ruhig!", "Stai zitto!", "um = ora · am = giorno · im = mese/stagione · in = tra quanto · seit = da (ancora in corso) · vor = fa."),
+        esempioUnita("Steh um 7 Uhr auf!", "Alzati alle 7!", "um = ora · am = giorno · im = mese/stagione · in = tra quanto · seit = da (ancora in corso) · vor = fa.")
     ),
     errori = listOf(
         erroreUnita(

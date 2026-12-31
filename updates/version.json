@@ -1,8 +1,8 @@
 {
-  "versionCode": 352,
-  "versionName": "1.51.29",
-  "changelog": "Grammar lessons rewritten to be clear, simple and complete: preposition lessons now explain the meaning before the rule (stato fermo vs movimento), with practical tips, contractions and annotated examples.",
+  "versionCode": 353,
+  "versionName": "1.51.30",
+  "changelog": "Grammar lessons rewritten to be clear, simple and complete: every unit opens with the meaning first (IL SENSO), annotated examples, typical errors and a memory rule. Vocabulary is now ordered by real usage frequency, and wrong answers return at the end of a lesson with a one-tap Rileggi la regola shortcut.",
   "minVersionCode": 0,
-  "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.29/OpenLingo-v1.51.29.apk",
-  "apkSha256": "1dd14030134378b3b864fbf8cff1ed25bf42001d0142b449fa5be49822224b1b"
+  "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.30/OpenLingo-v1.51.30.apk",
+  "apkSha256": "a710914e74d33ac5055f55a4f6a8b7bc098d5f01dcac69d2292ef55d31fd0188"
 }

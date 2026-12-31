@@ -15,6 +15,7 @@ internal fun unitaB1Plusquamperfekt(): UnitaGrammatica = unitaGrammatica(
     minuti = 12,
     prerequisiti = listOf("a2-praeteritum"),
     regola = listOf(
+        "IL SENSO: il Plusquamperfekt è il passato del passato: dice ciò che era già successo prima di un altro fatto passato.",
         "Il Plusquamperfekt esprime un'azione conclusa prima di un'altra azione passata: Als ich ankam, war er schon gegangen.",
         "Forma: ausiliare al Präteritum (hatte/war) + Partizip II — come il Perfekt, ma con hatte/war invece di hat/ist.",
         "Ausiliare (come nel Perfekt): haben per la maggior parte dei verbi, sein per i verbi di movimento/cambiamento di stato.",
@@ -34,10 +35,10 @@ internal fun unitaB1Plusquamperfekt(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Als ich ankam, war er schon gegangen.", "Quando arrivai, era già partito."),
-        esempioUnita("Nachdem sie gegangen war, räumte ich auf.", "Dopo che se ne era andata, feci ordine."),
-        esempioUnita("Ich hatte das Buch schon gelesen, als du mir davon erzähltest.", "Avevo già letto il libro quando me ne parlasti."),
-        esempioUnita("Er war schon abgereist, als wir ankamen.", "Era già partito quando arrivammo.")
+        esempioUnita("Als ich ankam, war er schon gegangen.", "Quando arrivai, era già partito.", "Plusquamperfekt = hatte/war (Präteritum) + Partizip II; l'azione precedente prende il Plusquamperfekt."),
+        esempioUnita("Nachdem sie gegangen war, räumte ich auf.", "Dopo che se ne era andata, feci ordine.", "Plusquamperfekt = hatte/war (Präteritum) + Partizip II; l'azione precedente prende il Plusquamperfekt."),
+        esempioUnita("Ich hatte das Buch schon gelesen, als du mir davon erzähltest.", "Avevo già letto il libro quando me ne parlasti.", "Plusquamperfekt = hatte/war (Präteritum) + Partizip II; l'azione precedente prende il Plusquamperfekt."),
+        esempioUnita("Er war schon abgereist, als wir ankamen.", "Era già partito quando arrivammo.", "Plusquamperfekt = hatte/war (Präteritum) + Partizip II; l'azione precedente prende il Plusquamperfekt.")
     ),
     errori = listOf(
         erroreUnita("Als ich ankam, hat er schon gegessen.", "Als ich ankam, war er schon gegangen.", "Azione precedente in contesto passato: Plusquamperfekt (war ... gegangen)."),
@@ -64,6 +65,7 @@ internal fun unitaB1NDeklination(): UnitaGrammatica = unitaGrammatica(
     minuti = 12,
     prerequisiti = listOf("a2-dativo"),
     regola = listOf(
+        "IL SENSO: alcuni nomi maschili di persona prendono -en in tutti i casi tranne il nominativo singolare. È una classe piccola, che vale la pena riconoscere subito.",
         "Alcuni sostantivi maschili (per lo più persone, professioni, nazionalità) prendono -n o -en in tutti i casi tranne il nominativo singolare.",
         "Lista tipica: der Herr, der Junge, der Mensch, der Student, der Kollege, der Polizist, der Patient, der Kunde, der Präsident, der Held, der Experte, der Neffe, der Affe, der Löwe, der Nachbar, der Bauer, der Deutsche, der Franzose.",
         "Genitivo singolare: -n (der Studenten) oppure -ens (des Herrn).",
@@ -95,11 +97,11 @@ internal fun unitaB1NDeklination(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Der Student kommt.", "Lo studente viene."),
-        esempioUnita("Ich sehe den Studenten.", "Vedo lo studente."),
-        esempioUnita("Ich helfe dem Studenten.", "Aiuto lo studente."),
-        esempioUnita("Das Buch des Studenten ist neu.", "Il libro dello studente è nuovo."),
-        esempioUnita("Der Kollege, den ich kenne, ist nett.", "Il collega che conosco è simpatico.")
+        esempioUnita("Der Student kommt.", "Lo studente viene.", "Maschile persona/professione → -n/-en in tutti i casi tranne il nominativo singolare."),
+        esempioUnita("Ich sehe den Studenten.", "Vedo lo studente.", "Maschile persona/professione → -n/-en in tutti i casi tranne il nominativo singolare."),
+        esempioUnita("Ich helfe dem Studenten.", "Aiuto lo studente.", "Maschile persona/professione → -n/-en in tutti i casi tranne il nominativo singolare."),
+        esempioUnita("Das Buch des Studenten ist neu.", "Il libro dello studente è nuovo.", "Maschile persona/professione → -n/-en in tutti i casi tranne il nominativo singolare."),
+        esempioUnita("Der Kollege, den ich kenne, ist nett.", "Il collega che conosco è simpatico.", "Maschile persona/professione → -n/-en in tutti i casi tranne il nominativo singolare.")
     ),
     errori = listOf(
         erroreUnita("Ich sehe den Student.", "Ich sehe den Studenten.", "n-Deklination: accusativo -en."),
@@ -126,6 +128,7 @@ internal fun unitaB1GenitivPraepositionen(): UnitaGrammatica = unitaGrammatica(
     minuti = 12,
     prerequisiti = listOf("b1-genitiv"),
     regola = listOf(
+        "IL SENSO: certe preposizioni (wegen, trotz, während, statt) introducono un nome al genitivo. Sono il modo formale di dire causa, contrasto, tempo o sostituzione.",
         "Alcune preposizioni reggono il genitivo: wegen (a causa di), trotz (nonostante), während (durante), (an)statt (invece di), außerhalb (fuori di), innerhalb (dentro), oberhalb (sopra), unterhalb (sotto).",
         "wegen esprime la causa: Wegen des Wetters bleibe ich zu Hause.",
         "trotz esprime la concessione (nonostante): Trotz der Kälte gehen wir spazieren.",
@@ -159,11 +162,11 @@ internal fun unitaB1GenitivPraepositionen(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Wegen des Wetters bleibe ich zu Hause.", "A causa del tempo resto a casa."),
-        esempioUnita("Trotz der Kälte gehen wir spazieren.", "Nonostante il freddo usciamo a passeggiare."),
-        esempioUnita("Während des Films schlief er ein.", "Durante il film si addormentò."),
-        esempioUnita("Anstatt zu arbeiten, spielte er.", "Invece di lavorare, giocò."),
-        esempioUnita("Außerhalb der Stadt ist es ruhig.", "Fuori città è tranquillo.")
+        esempioUnita("Wegen des Wetters bleibe ich zu Hause.", "A causa del tempo resto a casa.", "wegen/trotz/während/anstatt + genitivo del sostantivo; con pronomi personali → dativo."),
+        esempioUnita("Trotz der Kälte gehen wir spazieren.", "Nonostante il freddo usciamo a passeggiare.", "wegen/trotz/während/anstatt + genitivo del sostantivo; con pronomi personali → dativo."),
+        esempioUnita("Während des Films schlief er ein.", "Durante il film si addormentò.", "wegen/trotz/während/anstatt + genitivo del sostantivo; con pronomi personali → dativo."),
+        esempioUnita("Anstatt zu arbeiten, spielte er.", "Invece di lavorare, giocò.", "wegen/trotz/während/anstatt + genitivo del sostantivo; con pronomi personali → dativo."),
+        esempioUnita("Außerhalb der Stadt ist es ruhig.", "Fuori città è tranquillo.", "wegen/trotz/während/anstatt + genitivo del sostantivo; con pronomi personali → dativo.")
     ),
     errori = listOf(
         erroreUnita("Wegen dem Wetter bleibe ich zu Hause.", "Wegen des Wetters bleibe ich zu Hause.", "wegen + genitivo: des Wetters."),
@@ -190,6 +193,7 @@ internal fun unitaB1AdjektiveAlsNomen(): UnitaGrammatica = unitaGrammatica(
     minuti = 12,
     prerequisiti = listOf("b1-adjektivdeklination"),
     regola = listOf(
+        "IL SENSO: in tedesco un aggettivo può diventare sostantivo senza aggiungere nulla: prende la maiuscola e la stessa desinenza che avrebbe davanti a un nome.",
         "Un aggettivo può diventare sostantivo: prende la maiuscola e si declina come aggettivo (forte/debole/mista).",
         "Esempi comuni: der Alte (il vecchio), die Alte (la vecchia), das Alte (la cosa vecchia); der/die/das Gute, der/die/das Schöne.",
         "Molto frequenti con persone: der Angestellte (l'impiegato), der Beamte (il funzionario), der Deutsche (il tedesco), der Verwandte (il parente), der Bekannte (il conoscente), der Verletzte (il ferito).",
@@ -220,11 +224,11 @@ internal fun unitaB1AdjektiveAlsNomen(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Der Alte wartet an der Ecke.", "Il vecchio aspetta all'angolo."),
-        esempioUnita("Ich helfe dem Alten.", "Aiuto il vecchio."),
-        esempioUnita("Die Kranken werden behandelt.", "I malati vengono curati."),
-        esempioUnita("Das Schöne an der Reise ist das Wetter.", "La cosa bella del viaggio è il tempo."),
-        esempioUnita("Der Angestellte arbeitet im Büro.", "L'impiegato lavora in ufficio.")
+        esempioUnita("Der Alte wartet an der Ecke.", "Il vecchio aspetta all'angolo.", "wegen/trotz/während/anstatt + genitivo del sostantivo; con pronomi personali → dativo."),
+        esempioUnita("Ich helfe dem Alten.", "Aiuto il vecchio.", "wegen/trotz/während/anstatt + genitivo del sostantivo; con pronomi personali → dativo."),
+        esempioUnita("Die Kranken werden behandelt.", "I malati vengono curati.", "wegen/trotz/während/anstatt + genitivo del sostantivo; con pronomi personali → dativo."),
+        esempioUnita("Das Schöne an der Reise ist das Wetter.", "La cosa bella del viaggio è il tempo.", "wegen/trotz/während/anstatt + genitivo del sostantivo; con pronomi personali → dativo."),
+        esempioUnita("Der Angestellte arbeitet im Büro.", "L'impiegato lavora in ufficio.", "wegen/trotz/während/anstatt + genitivo del sostantivo; con pronomi personali → dativo.")
     ),
     errori = listOf(
         erroreUnita("Der alte wartet.", "Der Alte wartet.", "Aggettivo sostantivato = maiuscola."),
@@ -251,6 +255,7 @@ internal fun unitaB1Praepositionaladverbien(): UnitaGrammatica = unitaGrammatica
     minuti = 12,
     prerequisiti = listOf("a2-subordinate"),
     regola = listOf(
+        "IL SENSO: gli avverbiali preposizionali (dafür, damit, worüber) sostituiscono «preposizione + cosa». Sono il modo tedesco di dire «per questo», «di che cosa».",
         "Il pronome avverbiale (Präpositionaladverb) = da(r)-/wo(r)- + preposizione: dafür, darauf, damit, worüber, wofür, woran.",
         "da- + preposizione per le affermazioni: Ich denke daran. (= Ich denke an das Problem.)",
         "wo- + preposizione per le domande: Worauf wartest du? (= Auf was wartest du?)",
@@ -282,10 +287,10 @@ internal fun unitaB1Praepositionaladverbien(): UnitaGrammatica = unitaGrammatica
         )
     ),
     esempi = listOf(
-        esempioUnita("Ich denke an das Problem. → Ich denke daran.", "Penso al problema. → Ci penso."),
-        esempioUnita("Er spricht über das Buch. → Er spricht darüber.", "Parla del libro. → Ne parla."),
-        esempioUnita("Worauf wartest du? — Auf den Bus.", "Cosa aspetti? — L'autobus."),
-        esempioUnita("Worüber spricht sie? — Über das Buch.", "Di cosa parla? — Del libro.")
+        esempioUnita("Ich denke an das Problem. → Ich denke daran.", "Penso al problema. → Ci penso.", "da(r)- per le affermazioni, wo(r)- per le domande; sostituiscono 'preposizione + es'."),
+        esempioUnita("Er spricht über das Buch. → Er spricht darüber.", "Parla del libro. → Ne parla.", "da(r)- per le affermazioni, wo(r)- per le domande; sostituiscono 'preposizione + es'."),
+        esempioUnita("Worauf wartest du? — Auf den Bus.", "Cosa aspetti? — L'autobus.", "da(r)- per le affermazioni, wo(r)- per le domande; sostituiscono 'preposizione + es'."),
+        esempioUnita("Worüber spricht sie? — Über das Buch.", "Di cosa parla? — Del libro.", "da(r)- per le affermazioni, wo(r)- per le domande; sostituiscono 'preposizione + es'.")
     ),
     errori = listOf(
         erroreUnita("Ich denke an es.", "Ich denke daran.", "Con preposizione + es si usa il pronome avverbiale: daran."),
@@ -312,6 +317,7 @@ internal fun unitaB1Komparativsaetze(): UnitaGrammatica = unitaGrammatica(
     minuti = 12,
     prerequisiti = listOf("a2-komparativ"),
     regola = listOf(
+        "IL SENSO: le frasi comparative esprimono proporzione: «più ... più ...». In tedesco la struttura è je + comparativo, desto + comparativo.",
         "je ... desto/umso: proporzionalità (più ... più): Je mehr ich lerne, desto besser verstehe ich.",
         "In entrambe le frasi il verbo coniugato va alla fine.",
         "als ob / als wenn: come se (ipotesi irrealizzabile): Er tut, als ob er nichts wüsste. → Konjunktiv II nell'ultima frase.",
@@ -333,11 +339,11 @@ internal fun unitaB1Komparativsaetze(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Je mehr ich übe, desto flüssiger spreche ich.", "Più mi esercito, più scorrevole parlo."),
-        esempioUnita("Er tut, als ob er krank wäre.", "Fa come se fosse malato."),
-        esempioUnita("Er ist größer, als ich dachte.", "È più grande di quanto pensassi."),
-        esempioUnita("Sie ist so klug wie ihre Schwester.", "È tanto intelligente quanto sua sorella."),
-        esempioUnita("Je nachdem, wie spät es ist, gehen wir ins Kino.", "A seconda di come è tardi, andiamo al cinema.")
+        esempioUnita("Je mehr ich übe, desto flüssiger spreche ich.", "Più mi esercito, più scorrevole parlo.", "da(r)- per le affermazioni, wo(r)- per le domande; sostituiscono 'preposizione + es'."),
+        esempioUnita("Er tut, als ob er krank wäre.", "Fa come se fosse malato.", "da(r)- per le affermazioni, wo(r)- per le domande; sostituiscono 'preposizione + es'."),
+        esempioUnita("Er ist größer, als ich dachte.", "È più grande di quanto pensassi.", "da(r)- per le affermazioni, wo(r)- per le domande; sostituiscono 'preposizione + es'."),
+        esempioUnita("Sie ist so klug wie ihre Schwester.", "È tanto intelligente quanto sua sorella.", "da(r)- per le affermazioni, wo(r)- per le domande; sostituiscono 'preposizione + es'."),
+        esempioUnita("Je nachdem, wie spät es ist, gehen wir ins Kino.", "A seconda di come è tardi, andiamo al cinema.", "da(r)- per le affermazioni, wo(r)- per le domande; sostituiscono 'preposizione + es'.")
     ),
     errori = listOf(
         erroreUnita("Je mehr ich lerne, desto besser ich verstehe.", "Je mehr ich lerne, desto besser verstehe ich.", "In entrambe le frasi il verbo va alla fine."),

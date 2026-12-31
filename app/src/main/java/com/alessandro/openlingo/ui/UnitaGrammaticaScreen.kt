@@ -109,6 +109,12 @@ fun UnitaGrammaticaScreen(
     var seme by rememberSaveable(unitaId) { mutableStateOf(System.currentTimeMillis()) }
     var tentativi by rememberSaveable(unitaId) { mutableStateOf(0) }
     var errori by rememberSaveable(unitaId) { mutableStateOf(listOf<ErroreRisposta>()) }
+    // Recupero attivo: gli esercizi sbagliati al primo tentativo tornano una
+    // volta a fine sessione, prima del risultato. Il punteggio di padronanza
+    // resta contato solo sul primo tentativo, così il ripasso non gonfia l'esito.
+    var codaRipasso by rememberSaveable(unitaId) { mutableStateOf(listOf<Int>()) }
+    var indiceRipasso by rememberSaveable(unitaId) { mutableStateOf(0) }
+    var inRipasso by rememberSaveable(unitaId) { mutableStateOf(false) }
 
     // Banco della lezione: esercizi scritti + quelli generati dall'AI.
     val rotazioni by vm.rotazioniEsercizi.collectAsStateWithLifecycle()
@@ -142,7 +148,8 @@ fun UnitaGrammaticaScreen(
         if (scheda == 1) vm.generaEserciziUnita(unita.id)
     }
 
-    val esercizio = eserciziSessione.getOrNull(indice)
+    val indiceDomanda: Int? = if (inRipasso) codaRipasso.getOrNull(indiceRipasso) else indice
+    val esercizio = indiceDomanda?.let { eserciziSessione.getOrNull(it) }
     val percentuale = if (eserciziSessione.isEmpty()) 0
     else corrette * 100 / eserciziSessione.size
     val promosso = percentuale >= GrammaticaSyllabus.SOGLIA_PADRONANZA
@@ -156,6 +163,9 @@ fun UnitaGrammaticaScreen(
         finito = false
         salvato = false
         errori = emptyList()
+        codaRipasso = emptyList()
+        indiceRipasso = 0
+        inRipasso = false
         if (nuovaSessione) {
             tentativi += 1
             seme = System.currentTimeMillis()
@@ -171,6 +181,7 @@ fun UnitaGrammaticaScreen(
 
     fun verificaRisposta() {
         val e = esercizio ?: return
+        val posizione = indiceDomanda ?: return
         val corretto = if (e.tipo == TipoEsercizioGrammatica.SCELTA_MULTIPLA) {
             GrammaticaSyllabus.rispostaSceltaCorretta(
                 e,
@@ -180,19 +191,30 @@ fun UnitaGrammaticaScreen(
             GrammaticaSyllabus.rispostaTestoCorretta(e, testo)
         }
         verificato = true
+        if (inRipasso) return
         if (corretto) {
             corrette += 1
         } else {
-            errori = errori + ErroreRisposta(indice, rispostaData(e))
+            errori = errori + ErroreRisposta(posizione, rispostaData(e))
+            if (posizione !in codaRipasso) codaRipasso = codaRipasso + posizione
         }
     }
 
     fun prossimaDomanda() {
-        if (indice < eserciziSessione.lastIndex) {
+        scelta = -1
+        testo = ""
+        verificato = false
+        if (inRipasso) {
+            if (indiceRipasso < codaRipasso.lastIndex) {
+                indiceRipasso += 1
+            } else {
+                finito = true
+            }
+        } else if (indice < eserciziSessione.lastIndex) {
             indice += 1
-            scelta = -1
-            testo = ""
-            verificato = false
+        } else if (codaRipasso.isNotEmpty()) {
+            inRipasso = true
+            indiceRipasso = 0
         } else {
             finito = true
         }
@@ -278,18 +300,20 @@ fun UnitaGrammaticaScreen(
                 vm = vm,
                 unita = unita,
                 esercizio = esercizio,
-                indice = indice,
-                totale = eserciziSessione.size,
+                indice = if (inRipasso) indiceRipasso else indice,
+                totale = if (inRipasso) codaRipasso.size else eserciziSessione.size,
                 scelta = scelta,
                 testo = testo,
                 verificato = verificato,
                 feedback = feedbackEsercizi[esercizio.id],
+                inRipasso = inRipasso,
                 onScelta = { scelta = it },
                 onTesto = { testo = it },
                 onVerifica = { verificaRisposta() },
                 onAvanti = { prossimaDomanda() },
                 onAscolta = { tts.speak(it) },
-                onFeedback = { vm.impostaFeedbackEsercizio(esercizio.id, it) }
+                onFeedback = { vm.impostaFeedbackEsercizio(esercizio.id, it) },
+                onRileggiTeoria = { scheda = 0 }
             )
         }
 
@@ -780,12 +804,14 @@ internal fun EsercizioUnitaCard(
     testo: String,
     verificato: Boolean,
     feedback: Boolean? = null,
+    inRipasso: Boolean = false,
     onScelta: (Int) -> Unit,
     onTesto: (String) -> Unit,
     onVerifica: () -> Unit,
     onAvanti: () -> Unit,
     onAscolta: (String) -> Unit,
-    onFeedback: (Boolean) -> Unit = {}
+    onFeedback: (Boolean) -> Unit = {},
+    onRileggiTeoria: (() -> Unit)? = null
 ) {
     val rispostaCorretta = when (esercizio.tipo) {
         TipoEsercizioGrammatica.SCELTA_MULTIPLA ->
@@ -821,7 +847,7 @@ internal fun EsercizioUnitaCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    t("Esercizio") + " ${indice + 1} " + t("di") + " $totale",
+                    (if (inRipasso) t("Ripasso") else t("Esercizio")) + " ${indice + 1} " + t("di") + " $totale",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f)
@@ -997,14 +1023,24 @@ internal fun EsercizioUnitaCard(
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
-                        TextButton(onClick = { onAscolta(rispostaCorretta) }) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.VolumeUp,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Spacer(Modifier.width(4.dp))
-                            Text(t("Ascolta la risposta"))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            TextButton(onClick = { onAscolta(rispostaCorretta) }) {
+                                Icon(
+                                    Icons.AutoMirrored.Filled.VolumeUp,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(Modifier.width(4.dp))
+                                Text(t("Ascolta la risposta"))
+                            }
+                            if (!corretto && onRileggiTeoria != null) {
+                                TextButton(onClick = onRileggiTeoria) {
+                                    Text(t("Rileggi la regola"))
+                                }
+                            }
                         }
                     }
                 }

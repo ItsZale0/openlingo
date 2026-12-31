@@ -270,7 +270,8 @@ class WordRepository(
                     tags = if (v.tema.isBlank()) "lessico" else "lessico,${v.tema}",
                     archived = false,
                     createdAt = now + i,
-                    source = WordSource.CUSTOM
+                    source = WordSource.CUSTOM,
+                    frequenza = LessicoLivelli.rangoFrequenza(v.tedesco)
                 )
             }
         if (nuove.isEmpty()) return@withContext 0
@@ -290,7 +291,10 @@ class WordRepository(
     fun observeWords() = wordsFlow
         // L'ordinamento di migliaia di parole e' lavoro CPU: va fatto sul
         // dispatcher di default, mai sul thread principale della UI.
-        .map { it.filter { !it.archived }.sortedWith(compareBy({ it.lesson }, { it.german })) }
+        .map {
+            it.filter { !it.archived }
+                .sortedWith(compareBy({ it.lesson }, { it.frequenza }, { it.german }))
+        }
         .flowOn(Dispatchers.Default)
 
     fun observeWordsByLesson(lesson: Int) = wordsFlow
@@ -299,7 +303,10 @@ class WordRepository(
     fun observeLessons(): Flow<List<LessonEntity>> = _lezioni
 
     fun observeWordsByLevel(level: String): Flow<List<WordEntity>> = wordsFlow
-        .map { it.filter { !it.archived && it.level == LivelloCEFR.daTesto(level).codiceBreve() }.sortedBy { it.german } }
+        .map {
+            it.filter { !it.archived && it.level == LivelloCEFR.daTesto(level).codiceBreve() }
+                .sortedWith(compareBy({ it.frequenza }, { it.german }))
+        }
 
     fun observeLevels(): Flow<List<String>> = wordsFlow
         .map { it.filter { !it.archived }.map { it.level }.distinct().sorted() }

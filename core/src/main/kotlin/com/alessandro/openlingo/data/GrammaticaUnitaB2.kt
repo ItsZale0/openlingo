@@ -18,6 +18,7 @@ internal fun unitaB2PassivModal(): UnitaGrammatica = unitaGrammatica(
     minuti = 18,
     prerequisiti = listOf("a2-passivo", "b1-futur"),
     regola = listOf(
+        "IL SENSO: il passivo con un modale dice che qualcosa deve, può o sarà fatto. In tedesco il modale resta in seconda posizione e l'infinito passivo va in fondo.",
         "Nel passivo con modale la frase ha **due infiniti in fondo**: il modale coniugato in seconda posizione e `Partizip II + werden` alla fine.",
         "Schema: **Subjekt + Modalverb + ... + Partizip II + werden**. Es: Der Antrag muss ausgefüllt werden.",
         "Il soggetto della frase passiva è ciò che subisce l'azione; l'agente, se espresso, va con **von + dativo**.",
@@ -51,11 +52,11 @@ internal fun unitaB2PassivModal(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Der Antrag muss ausgefüllt werden.", "Il modulo deve essere compilato."),
-        esempioUnita("Die Patienten müssen regelmäßig untersucht werden.", "I pazienti devono essere visitati regolarmente."),
-        esempioUnita("Hier darf nicht geraucht werden.", "Qui non è permesso fumare."),
-        esempioUnita("Der Termin konnte leider nicht verschoben werden.", "L'appuntamento purtroppo non ha potuto essere spostato."),
-        esempioUnita("Die Rechnung soll bis Freitag bezahlt werden.", "La fattura deve essere pagata entro venerdì.")
+        esempioUnita("Der Antrag muss ausgefüllt werden.", "Il modulo deve essere compilato.", "Modale + ... + Partizip II + werden. Due infiniti in fondo, modale in seconda posizione."),
+        esempioUnita("Die Patienten müssen regelmäßig untersucht werden.", "I pazienti devono essere visitati regolarmente.", "Modale + ... + Partizip II + werden. Due infiniti in fondo, modale in seconda posizione."),
+        esempioUnita("Hier darf nicht geraucht werden.", "Qui non è permesso fumare.", "Modale + ... + Partizip II + werden. Due infiniti in fondo, modale in seconda posizione."),
+        esempioUnita("Der Termin konnte leider nicht verschoben werden.", "L'appuntamento purtroppo non ha potuto essere spostato.", "Modale + ... + Partizip II + werden. Due infiniti in fondo, modale in seconda posizione."),
+        esempioUnita("Die Rechnung soll bis Freitag bezahlt werden.", "La fattura deve essere pagata entro venerdì.", "Modale + ... + Partizip II + werden. Due infiniti in fondo, modale in seconda posizione.")
     ),
     errori = listOf(
         erroreUnita(
@@ -141,6 +142,7 @@ internal fun unitaB2Konjunktiv2Vergangenheit(): UnitaGrammatica = unitaGrammatic
     minuti = 18,
     prerequisiti = listOf("b1-konjunktiv2"),
     regola = listOf(
+        "IL SENSO: il Konjunktiv II passato esprime rimpianto o ipotesi irrealizzabili nel passato: «avrei potuto...», «sarei venuto...».",
         "Il Konjunktiv II passato si forma con **hätte/wäre + Partizip II**: Ich hätte mehr gelernt.",
         "Usa **hätte** con la maggior parte dei verbi; usa **wäre** con i verbi di movimento e cambiamento di stato (gehen, fahren, kommen, bleiben, werden).",
         "Esprime un'ipotesi **irreale nel passato** o un rimpianto: Wenn ich Zeit gehabt hätte, wäre ich gekommen.",
@@ -176,11 +178,11 @@ internal fun unitaB2Konjunktiv2Vergangenheit(): UnitaGrammatica = unitaGrammatic
         )
     ),
     esempi = listOf(
-        esempioUnita("Wenn ich das gewusst hätte, wäre ich geblieben.", "Se l'avessi saputo, sarei rimasto."),
-        esempioUnita("Ich hätte mehr lernen sollen.", "Avrei dovuto studiare di più."),
-        esempioUnita("Wir wären früher gefahren, aber es hat geregnet.", "Saremmo partiti prima, ma ha piovuto."),
-        esempioUnita("Hätte ich Zeit gehabt, hätte ich dir geholfen.", "Se avessi avuto tempo, ti avrei aiutato."),
-        esempioUnita("Sie wäre gerne Ärztin geworden.", "Le sarebbe piaciuto diventare medico.")
+        esempioUnita("Wenn ich das gewusst hätte, wäre ich geblieben.", "Se l'avessi saputo, sarei rimasto.", "hätte/wäre + Partizip II. Movimento → wäre. Modali → infinito in fondo."),
+        esempioUnita("Ich hätte mehr lernen sollen.", "Avrei dovuto studiare di più.", "hätte/wäre + Partizip II. Movimento → wäre. Modali → infinito in fondo."),
+        esempioUnita("Wir wären früher gefahren, aber es hat geregnet.", "Saremmo partiti prima, ma ha piovuto.", "hätte/wäre + Partizip II. Movimento → wäre. Modali → infinito in fondo."),
+        esempioUnita("Hätte ich Zeit gehabt, hätte ich dir geholfen.", "Se avessi avuto tempo, ti avrei aiutato.", "hätte/wäre + Partizip II. Movimento → wäre. Modali → infinito in fondo."),
+        esempioUnita("Sie wäre gerne Ärztin geworden.", "Le sarebbe piaciuto diventare medico.", "hätte/wäre + Partizip II. Movimento → wäre. Modali → infinito in fondo.")
     ),
     errori = listOf(
         erroreUnita(
@@ -266,6 +268,7 @@ internal fun unitaB2Partizipialkonstruktionen(): UnitaGrammatica = unitaGrammati
     minuti = 20,
     prerequisiti = listOf("b1-adjektivdeklination", "b1-partizipien"),
     regola = listOf(
+        "IL SENSO: il tedesco formale comprime le frasi relative in participi davanti al nome, come «la merce ordinata ieri». È un modo di scrivere più denso.",
         "Una frase relativa può essere compressa in un **participio attributivo**: Die Ware, die gestern bestellt wurde → Die gestern bestellte Ware.",
         "Il participio si comporta come un aggettivo e prende la **desinenza** dell'articolo che lo precede.",
         "Participio presente (**Partizip I**): infinito + d, con valore attivo: der schlafende Patient (il paziente che dorme).",
@@ -297,11 +300,11 @@ internal fun unitaB2Partizipialkonstruktionen(): UnitaGrammatica = unitaGrammati
         )
     ),
     esempi = listOf(
-        esempioUnita("Die gestern bestellte Ware kommt morgen an.", "La merce ordinata ieri arriva domani."),
-        esempioUnita("Der schlafende Patient darf nicht gestört werden.", "Il paziente che dorme non deve essere disturbato."),
-        esempioUnita("Das von der Ärztin ausgefüllte Formular liegt auf dem Tisch.", "Il modulo compilato dalla dottoressa è sul tavolo."),
-        esempioUnita("Die eingekauften Medikamente sind teuer.", "I medicinali acquistati sono costosi."),
-        esempioUnita("Der zu operierende Patient ist vorbereitet.", "Il paziente da operare è pronto.")
+        esempioUnita("Die gestern bestellte Ware kommt morgen an.", "La merce ordinata ieri arriva domani.", "Relativa → participio + desinenza davanti al nome. Partizip I = attivo, Partizip II = passivo."),
+        esempioUnita("Der schlafende Patient darf nicht gestört werden.", "Il paziente che dorme non deve essere disturbato.", "Relativa → participio + desinenza davanti al nome. Partizip I = attivo, Partizip II = passivo."),
+        esempioUnita("Das von der Ärztin ausgefüllte Formular liegt auf dem Tisch.", "Il modulo compilato dalla dottoressa è sul tavolo.", "Relativa → participio + desinenza davanti al nome. Partizip I = attivo, Partizip II = passivo."),
+        esempioUnita("Die eingekauften Medikamente sind teuer.", "I medicinali acquistati sono costosi.", "Relativa → participio + desinenza davanti al nome. Partizip I = attivo, Partizip II = passivo."),
+        esempioUnita("Der zu operierende Patient ist vorbereitet.", "Il paziente da operare è pronto.", "Relativa → participio + desinenza davanti al nome. Partizip I = attivo, Partizip II = passivo.")
     ),
     errori = listOf(
         erroreUnita(
@@ -387,6 +390,7 @@ internal fun unitaB2VerbenPraepositionen(): UnitaGrammatica = unitaGrammatica(
     minuti = 18,
     prerequisiti = listOf("a1-akkusativ", "a2-dativo"),
     regola = listOf(
+        "IL SENSO: molti verbi tedeschi vanno con una preposizione fissa e un caso fisso. Va imparato il blocco intero: verbo + preposizione + caso.",
         "Molti verbi tedeschi reggono una **preposizione fissa** che non si traduce parola per parola: warten **auf** + accusativo, helfen **bei** + dativo.",
         "La preposizione può essere **accusativa** (warten auf, sich freuen auf, denken an, sich interessieren für) o **dativa** (helfen bei, sich beschäftigen mit, danken für + accusativo).",
         "Con le persone si usano spesso i **pronomi preposizionali**: darauf, daran, damit, davon, womit, worauf.",
@@ -423,12 +427,12 @@ internal fun unitaB2VerbenPraepositionen(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Ich warte auf den Arzt.", "Aspetto il medico."),
-        esempioUnita("Sie freut sich auf das Wochenende.", "Non vede l'ora che arrivi il fine settimana."),
-        esempioUnita("Er interessiert sich für Physiotherapie.", "Si interessa di fisioterapia."),
-        esempioUnita("Ich danke dir für die Hilfe.", "Ti ringrazio per l'aiuto."),
-        esempioUnita("Worauf wartest du? — Ich warte auf den Bus.", "Cosa aspetti? — Aspetto l'autobus."),
-        esempioUnita("Denkst du oft an deine Familie?", "Pensi spesso alla tua famiglia?")
+        esempioUnita("Ich warte auf den Arzt.", "Aspetto il medico.", "Ogni verbo ha la sua preposizione. Cose → da-/wo- + preposizione; persone → preposizione + pronome."),
+        esempioUnita("Sie freut sich auf das Wochenende.", "Non vede l'ora che arrivi il fine settimana.", "Ogni verbo ha la sua preposizione. Cose → da-/wo- + preposizione; persone → preposizione + pronome."),
+        esempioUnita("Er interessiert sich für Physiotherapie.", "Si interessa di fisioterapia.", "Ogni verbo ha la sua preposizione. Cose → da-/wo- + preposizione; persone → preposizione + pronome."),
+        esempioUnita("Ich danke dir für die Hilfe.", "Ti ringrazio per l'aiuto.", "Ogni verbo ha la sua preposizione. Cose → da-/wo- + preposizione; persone → preposizione + pronome."),
+        esempioUnita("Worauf wartest du? — Ich warte auf den Bus.", "Cosa aspetti? — Aspetto l'autobus.", "Ogni verbo ha la sua preposizione. Cose → da-/wo- + preposizione; persone → preposizione + pronome."),
+        esempioUnita("Denkst du oft an deine Familie?", "Pensi spesso alla tua famiglia?", "Ogni verbo ha la sua preposizione. Cose → da-/wo- + preposizione; persone → preposizione + pronome.")
     ),
     errori = listOf(
         erroreUnita(
@@ -514,6 +518,7 @@ internal fun unitaB2RelativeWasWo(): UnitaGrammatica = unitaGrammatica(
     minuti = 17,
     prerequisiti = listOf("a2-relative", "b1-genitiv"),
     regola = listOf(
+        "IL SENSO: oltre a der/die/das, la frase relativa può usare was e wo quando il riferimento è vago oppure è un'intera frase.",
         "**was** si usa dopo i pronomi indefiniti (alles, etwas, nichts, vieles), dopo i superlativi (das Beste) e dopo un'intera frase: Das ist alles, was ich weiß.",
         "**wo** sostituisce un complemento di luogo: Die Stadt, wo ich lebe. È comune nel parlato; nello scritto si preferisce in der ich lebe.",
         "**wer** introduce una relativa senza antecedente con valore di 'chi': Wer viel lernt, versteht mehr.",
@@ -537,11 +542,11 @@ internal fun unitaB2RelativeWasWo(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Das ist alles, was ich darüber weiß.", "È tutto quello che so a riguardo."),
-        esempioUnita("Die Stadt, wo ich aufgewachsen bin, ist klein.", "La città dove sono cresciuto è piccola."),
-        esempioUnita("Wer fleißig übt, wird besser.", "Chi si esercita con impegno migliora."),
-        esempioUnita("Er hat die Prüfung bestanden, was alle freut.", "Ha superato l'esame, cosa che rallegra tutti."),
-        esempioUnita("Das Einzige, was mir fehlt, ist Zeit.", "L'unica cosa che mi manca è il tempo.")
+        esempioUnita("Das ist alles, was ich darüber weiß.", "È tutto quello che so a riguardo.", "Ogni verbo ha la sua preposizione. Cose → da-/wo- + preposizione; persone → preposizione + pronome."),
+        esempioUnita("Die Stadt, wo ich aufgewachsen bin, ist klein.", "La città dove sono cresciuto è piccola.", "Ogni verbo ha la sua preposizione. Cose → da-/wo- + preposizione; persone → preposizione + pronome."),
+        esempioUnita("Wer fleißig übt, wird besser.", "Chi si esercita con impegno migliora.", "Ogni verbo ha la sua preposizione. Cose → da-/wo- + preposizione; persone → preposizione + pronome."),
+        esempioUnita("Er hat die Prüfung bestanden, was alle freut.", "Ha superato l'esame, cosa che rallegra tutti.", "Ogni verbo ha la sua preposizione. Cose → da-/wo- + preposizione; persone → preposizione + pronome."),
+        esempioUnita("Das Einzige, was mir fehlt, ist Zeit.", "L'unica cosa che mi manca è il tempo.", "Ogni verbo ha la sua preposizione. Cose → da-/wo- + preposizione; persone → preposizione + pronome.")
     ),
     errori = listOf(
         erroreUnita(
@@ -627,6 +632,7 @@ internal fun unitaB2Nominalstil(): UnitaGrammatica = unitaGrammatica(
     minuti = 20,
     prerequisiti = listOf("b1-nominalisierung"),
     regola = listOf(
+        "IL SENSO: lo stile nominale sostituisce verbi con nomi, tipico del tedesco formale e della scrittura burocratica. Colpisce il linguaggio, ma va riconosciuto per capire i testi.",
         "Lo stile nominale sostituisce un verbo con un **nome**: entscheiden → die Entscheidung, lesen → das Lesen.",
         "I nomi in **-ung** derivano da verbi e sono femminili: die Verbesserung, die Behandlung, die Entscheidung.",
         "L'infinito sostantivato è neutro: **das Lesen**, **das Sprechen**, **das Warten**.",
@@ -660,11 +666,11 @@ internal fun unitaB2Nominalstil(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Die Behandlung des Patienten dauert zwei Wochen.", "Il trattamento del paziente dura due settimane."),
-        esempioUnita("Wegen seiner Krankheit konnte er nicht kommen.", "A causa della sua malattia non ha potuto venire."),
-        esempioUnita("Trotz des Regens gehen wir spazieren.", "Nonostante la pioggia andiamo a passeggio."),
-        esempioUnita("Das Lesen hilft beim Lernen.", "La lettura aiuta nell'apprendimento."),
-        esempioUnita("Die Verbesserung der Qualität ist notwendig.", "Il miglioramento della qualità è necessario.")
+        esempioUnita("Die Behandlung des Patienten dauert zwei Wochen.", "Il trattamento del paziente dura due settimane.", "was dopo alles/etwas/nichts e frasi intere; wo per il luogo; wer per 'chi' senza antecedente."),
+        esempioUnita("Wegen seiner Krankheit konnte er nicht kommen.", "A causa della sua malattia non ha potuto venire.", "was dopo alles/etwas/nichts e frasi intere; wo per il luogo; wer per 'chi' senza antecedente."),
+        esempioUnita("Trotz des Regens gehen wir spazieren.", "Nonostante la pioggia andiamo a passeggio.", "was dopo alles/etwas/nichts e frasi intere; wo per il luogo; wer per 'chi' senza antecedente."),
+        esempioUnita("Das Lesen hilft beim Lernen.", "La lettura aiuta nell'apprendimento.", "was dopo alles/etwas/nichts e frasi intere; wo per il luogo; wer per 'chi' senza antecedente."),
+        esempioUnita("Die Verbesserung der Qualität ist notwendig.", "Il miglioramento della qualità è necessario.", "was dopo alles/etwas/nichts e frasi intere; wo per il luogo; wer per 'chi' senza antecedente.")
     ),
     errori = listOf(
         erroreUnita(

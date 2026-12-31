@@ -13,6 +13,7 @@ internal fun unitaB2PassivErsatz(): UnitaGrammatica = unitaGrammatica(
     minuti = 12,
     prerequisiti = listOf("a2-passivo"),
     regola = listOf(
+        "IL SENSO: il tedesco evita il passivo quando può. Forme come man + verbo, -bar/-lich o sein + infinito dicono la stessa cosa con più naturalezza.",
         "Il tedesco usa forme sostitutive del passivo per evitare il passivo vero e proprio.",
         "sich lassen + Infinitiv: esprime possibilità. Die Tür lässt sich öffnen. (= Die Tür kann geöffnet werden.)",
         "sein + zu + Infinitiv: esprime necessità o possibilità. Das ist zu machen. (= Das muss/kann gemacht werden.)",
@@ -33,10 +34,10 @@ internal fun unitaB2PassivErsatz(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Die Tür lässt sich leicht öffnen.", "La porta si apre facilmente."),
-        esempioUnita("Das Problem ist schwer zu lösen.", "Il problema è difficile da risolvere."),
-        esempioUnita("Das ist nicht zu machen.", "Questo non si può fare."),
-        esempioUnita("Der Text lässt sich gut lesen.", "Il testo si legge bene.")
+        esempioUnita("Die Tür lässt sich leicht öffnen.", "La porta si apre facilmente.", "sich lassen = può essere fatto; sein + zu = deve/può essere fatto."),
+        esempioUnita("Das Problem ist schwer zu lösen.", "Il problema è difficile da risolvere.", "sich lassen = può essere fatto; sein + zu = deve/può essere fatto."),
+        esempioUnita("Das ist nicht zu machen.", "Questo non si può fare.", "sich lassen = può essere fatto; sein + zu = deve/può essere fatto."),
+        esempioUnita("Der Text lässt sich gut lesen.", "Il testo si legge bene.", "sich lassen = può essere fatto; sein + zu = deve/può essere fatto.")
     ),
     errori = listOf(
         erroreUnita("Die Tür kann sich öffnen lassen.", "Die Tür lässt sich öffnen.", "Struttura sbagliata: sich lassen + Infinitiv."),
@@ -63,6 +64,7 @@ internal fun unitaB2Zustandspassiv(): UnitaGrammatica = unitaGrammatica(
     minuti = 12,
     prerequisiti = listOf("a2-passivo"),
     regola = listOf(
+        "IL SENSO: il passivo stativo descrive il risultato di un'azione, non l'azione in corso. Si forma con sein + participio passato.",
         "Vorgangspassiv (azione in corso): werden + Partizip II. Die Tür wird geöffnet. (la porta viene aperta)",
         "Zustandspassiv (stato risultante): sein + Partizip II. Die Tür ist geöffnet. (la porta è aperta — stato)",
         "Il Zustandspassiv descrive lo stato che resta dopo l'azione, spesso con aggettivi di stato.",
@@ -82,10 +84,10 @@ internal fun unitaB2Zustandspassiv(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Die Tür wird geöffnet. (Vorgang)", "La porta viene aperta."),
-        esempioUnita("Die Tür ist geöffnet. (Zustand)", "La porta è aperta."),
-        esempioUnita("Die Tür ist geschlossen.", "La porta è chiusa."),
-        esempioUnita("Das Auto ist repariert.", "L'auto è riparata.")
+        esempioUnita("Die Tür wird geöffnet. (Vorgang)", "La porta viene aperta.", "werden + Partizip II = azione; sein + Partizip II = stato risultante."),
+        esempioUnita("Die Tür ist geöffnet. (Zustand)", "La porta è aperta.", "werden + Partizip II = azione; sein + Partizip II = stato risultante."),
+        esempioUnita("Die Tür ist geschlossen.", "La porta è chiusa.", "werden + Partizip II = azione; sein + Partizip II = stato risultante."),
+        esempioUnita("Das Auto ist repariert.", "L'auto è riparata.", "werden + Partizip II = azione; sein + Partizip II = stato risultante.")
     ),
     errori = listOf(
         erroreUnita("Die Tür ist geöffnet worden.", "Die Tür ist geöffnet.", "Per lo stato risultante si usa sein + Partizip II, non il passivo perfetto."),
@@ -112,6 +114,7 @@ internal fun unitaB2Modalpartikeln(): UnitaGrammatica = unitaGrammatica(
     minuti = 14,
     prerequisiti = listOf("b1-konnektoren"),
     regola = listOf(
+        "IL SENSO: le particelle modali non dicono cosa succede, ma il tono con cui lo dici: doch, mal, ja, eben possono ammorbidire o rendere più ferma una frase.",
         "Le particelle modali (doch, mal, ja, halt, eben, schon, noch, eigentlich, etwa, wohl, denn) non cambiano il significato letterale ma l'atteggiamento del parlante.",
         "doch: sorpresa, insistenza, esortazione. Komm doch! (Vieni su!)",
         "mal: attenuazione, richiesta cortese. Komm mal her! (Vieni un po' qui.)",
@@ -140,11 +143,11 @@ internal fun unitaB2Modalpartikeln(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Komm doch!", "Vieni su! (insistenza)"),
-        esempioUnita("Schau mal!", "Guarda un po'! (attenuazione)"),
-        esempioUnita("Das ist ja toll!", "È fantastico! (ovvio)"),
-        esempioUnita("Das ist halt so.", "È così. (rassegnazione)"),
-        esempioUnita("Was machst du denn?", "Cosa fai? (curiosità)")
+        esempioUnita("Komm doch!", "Vieni su! (insistenza)", "Le particelle modali non si traducono: si sentono. Cambiano il tono, non il contenuto."),
+        esempioUnita("Schau mal!", "Guarda un po'! (attenuazione)", "Le particelle modali non si traducono: si sentono. Cambiano il tono, non il contenuto."),
+        esempioUnita("Das ist ja toll!", "È fantastico! (ovvio)", "Le particelle modali non si traducono: si sentono. Cambiano il tono, non il contenuto."),
+        esempioUnita("Das ist halt so.", "È così. (rassegnazione)", "Le particelle modali non si traducono: si sentono. Cambiano il tono, non il contenuto."),
+        esempioUnita("Was machst du denn?", "Cosa fai? (curiosità)", "Le particelle modali non si traducono: si sentono. Cambiano il tono, non il contenuto.")
     ),
     errori = listOf(
         erroreUnita("Komm!", "Komm doch!", "Senza particella il tono è più secco; doch aggiunge insistenza."),
@@ -171,6 +174,7 @@ internal fun unitaB2Referenzwoerter(): UnitaGrammatica = unitaGrammatica(
     minuti = 12,
     prerequisiti = listOf("b1-praepositionaladverbien"),
     regola = listOf(
+        "IL SENSO: le parole di riferimento evitano di ripetere lo stesso nome e tengono il filo del testo. Sono come frecce che puntano indietro o avanti.",
         "Nei testi lunghi si usano parole di riferimento per evitare ripetizioni: diese/jene, dabei, dadurch, hierfür, dies, das, es.",
         "diese/jene: riferimento a un sostantivo precedente (questo/quello). Die Stadt ist schön. Diese Stadt liegt am Meer.",
         "dabei, dadurch, hierfür, dafür: riferimento a un'intera frase o situazione precedente.",
@@ -195,10 +199,10 @@ internal fun unitaB2Referenzwoerter(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Die Stadt ist schön. Diese Stadt liegt am Meer.", "La città è bella. Questa città si trova al mare."),
-        esempioUnita("Er lernte viel. Dadurch bestand er die Prüfung.", "Studiò molto. Grazie a ciò superò l'esame."),
-        esempioUnita("Er kam zu spät. Das war ein Problem.", "Arrivò in ritardo. Questo fu un problema."),
-        esempioUnita("Der Mann, der dort steht, ist mein Chef.", "L'uomo che sta là è il mio capo.")
+        esempioUnita("Die Stadt ist schön. Diese Stadt liegt am Meer.", "La città è bella. Questa città si trova al mare.", "Le particelle modali non si traducono: si sentono. Cambiano il tono, non il contenuto."),
+        esempioUnita("Er lernte viel. Dadurch bestand er die Prüfung.", "Studiò molto. Grazie a ciò superò l'esame.", "Le particelle modali non si traducono: si sentono. Cambiano il tono, non il contenuto."),
+        esempioUnita("Er kam zu spät. Das war ein Problem.", "Arrivò in ritardo. Questo fu un problema.", "Le particelle modali non si traducono: si sentono. Cambiano il tono, non il contenuto."),
+        esempioUnita("Der Mann, der dort steht, ist mein Chef.", "L'uomo che sta là è il mio capo.", "Le particelle modali non si traducono: si sentono. Cambiano il tono, non il contenuto.")
     ),
     errori = listOf(
         erroreUnita("Die Stadt ist schön. Dieses ist am Meer.", "Die Stadt ist schön. Diese Stadt liegt am Meer. / Diese liegt am Meer.", "dieses + sostantivo, oppure dies + verbo (senza sostantivo)."),

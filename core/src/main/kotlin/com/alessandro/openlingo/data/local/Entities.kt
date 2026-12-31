@@ -20,7 +20,13 @@ data class WordEntity(
     val tags: String = "",
     val archived: Boolean = false,
     val createdAt: Long = 0L,
-    val source: WordSource = WordSource.SYNCED
+    val source: WordSource = WordSource.SYNCED,
+    /**
+     * Rango di frequenza d'uso (1 = più frequente in tedesco).
+     * [FrequenzaTedesca.NON_CLASSIFICATA] per le parole non in tabella o i
+     * profili salvati prima di questo campo. Ordina esercizi e verifiche.
+     */
+    val frequenza: Int = Int.MAX_VALUE
 )
 
 enum class WordSource {

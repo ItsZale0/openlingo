@@ -128,7 +128,8 @@ class OpenLingoViewModel(application: Application) : AndroidViewModel(applicatio
         val livello = repo.profiloAttivoId
             ?.let { repo.profili[it]?.stato?.progresso?.livelloCorrente?.codiceBreve() }
             ?: "A0"
-        words.filter { !it.archived && it.level == livello }.sortedBy { it.german }
+        words.filter { !it.archived && it.level == livello }
+            .sortedWith(compareBy({ it.frequenza }, { it.german }))
         // Filtro + sort fuori dal main thread; pigro perché serve solo alla
         // schermata Parole e non a ogni avvio.
     }.flowOn(Dispatchers.Default)

@@ -387,6 +387,7 @@ object GrammaticaSyllabus {
         prerequisiti = listOf("a1-praesens"),
         teoria = TeoriaGrammatica(
             regola = listOf(
+                "IL SENSO: l'accusativo è il caso di «chi? cosa?» (Wen? Was?): indica la persona o la cosa che subisce l'azione. In tedesco cambia solo il maschile singolare.",
                 "L'accusativo è il caso del complemento oggetto: risponde a **Wen?** (chi?) o **Was?** (cosa?).",
                 "Per gli articoli e i possessivi cambia solo il **maschile singolare**: der -> den, ein -> einen, mein -> meinen, kein -> keinen.",
                 "Femminile, neutro e plurale restano uguali al nominativo: die, das, die; eine, ein, eine.",
@@ -455,12 +456,12 @@ object GrammaticaSyllabus {
                 )
             ),
             esempi = listOf(
-                EsempioGrammatica("Ich sehe den Mann.", "Vedo l'uomo."),
-                EsempioGrammatica("Sie kauft einen Apfel.", "Lei compra una mela."),
-                EsempioGrammatica("Wir haben das Buch.", "Abbiamo il libro."),
-                EsempioGrammatica("Er besucht seine Mutter.", "Lui visita sua madre."),
-                EsempioGrammatica("Ich brauche keine Hilfe.", "Non ho bisogno di aiuto."),
-                EsempioGrammatica("Kennst du ihn?", "Lo conosci?")
+                EsempioGrammatica("Ich sehe den Mann.", "Vedo l'uomo.", "Maschile all'accusativo: der -> den, ein -> einen, mein -> meinen, kein -> keinen. Possessivi e kein seguono ein; femminile, neutro e plurale non cambiano."),
+                EsempioGrammatica("Sie kauft einen Apfel.", "Lei compra una mela.", "Maschile all'accusativo: der -> den, ein -> einen, mein -> meinen, kein -> keinen. Possessivi e kein seguono ein; femminile, neutro e plurale non cambiano."),
+                EsempioGrammatica("Wir haben das Buch.", "Abbiamo il libro.", "Maschile all'accusativo: der -> den, ein -> einen, mein -> meinen, kein -> keinen. Possessivi e kein seguono ein; femminile, neutro e plurale non cambiano."),
+                EsempioGrammatica("Er besucht seine Mutter.", "Lui visita sua madre.", "Maschile all'accusativo: der -> den, ein -> einen, mein -> meinen, kein -> keinen. Possessivi e kein seguono ein; femminile, neutro e plurale non cambiano."),
+                EsempioGrammatica("Ich brauche keine Hilfe.", "Non ho bisogno di aiuto.", "Maschile all'accusativo: der -> den, ein -> einen, mein -> meinen, kein -> keinen. Possessivi e kein seguono ein; femminile, neutro e plurale non cambiano."),
+                EsempioGrammatica("Kennst du ihn?", "Lo conosci?", "Maschile all'accusativo: der -> den, ein -> einen, mein -> meinen, kein -> keinen. Possessivi e kein seguono ein; femminile, neutro e plurale non cambiano.")
             ),
             erroriTipici = listOf(
                 ErroreTipico(
@@ -607,6 +608,7 @@ object GrammaticaSyllabus {
         prerequisiti = listOf("a0-frase"),
         teoria = TeoriaGrammatica(
             regola = listOf(
+                "IL SENSO: il presente dice cosa fai di solito o adesso. Il verbo prende una desinenza che indica chi lo fa e occupa la seconda posizione nella frase.",
                 "Il presente si forma dalla radice del verbo + desinenza: **-e, -st, -t, -en, -t, -en**.",
                 "Se la radice finisce in **-d** o **-t**, aggiungi una **-e-** prima della desinenza: du arbeitest, er arbeitet.",
                 "Se la radice finisce in **-s, -ss, -z**, la seconda persona singolare non aggiunge la **-s**: du reist, du heißt.",
@@ -654,12 +656,12 @@ object GrammaticaSyllabus {
                 )
             ),
             esempi = listOf(
-                EsempioGrammatica("Ich wohne in Brixen.", "Abito a Bressanone."),
-                EsempioGrammatica("Du arbeitest im Krankenhaus.", "Lavori in ospedale."),
-                EsempioGrammatica("Er spricht Deutsch.", "Lui parla tedesco."),
-                EsempioGrammatica("Wir fahren nach Bozen.", "Andiamo a Bolzano."),
-                EsempioGrammatica("Sie hat einen Termin.", "Lei ha un appuntamento."),
-                EsempioGrammatica("Kommst du aus Italien?", "Vieni dall'Italia?")
+                EsempioGrammatica("Ich wohne in Brixen.", "Abito a Bressanone.", "Verbo in seconda posizione; du -> -st, er/sie/es -> -t. A, e e au possono cambiare vocale."),
+                EsempioGrammatica("Du arbeitest im Krankenhaus.", "Lavori in ospedale.", "Verbo in seconda posizione; du -> -st, er/sie/es -> -t. A, e e au possono cambiare vocale."),
+                EsempioGrammatica("Er spricht Deutsch.", "Lui parla tedesco.", "Verbo in seconda posizione; du -> -st, er/sie/es -> -t. A, e e au possono cambiare vocale."),
+                EsempioGrammatica("Wir fahren nach Bozen.", "Andiamo a Bolzano.", "Verbo in seconda posizione; du -> -st, er/sie/es -> -t. A, e e au possono cambiare vocale."),
+                EsempioGrammatica("Sie hat einen Termin.", "Lei ha un appuntamento.", "Verbo in seconda posizione; du -> -st, er/sie/es -> -t. A, e e au possono cambiare vocale."),
+                EsempioGrammatica("Kommst du aus Italien?", "Vieni dall'Italia?", "Verbo in seconda posizione; du -> -st, er/sie/es -> -t. A, e e au possono cambiare vocale.")
             ),
             erroriTipici = listOf(
                 ErroreTipico(
@@ -809,6 +811,7 @@ object GrammaticaSyllabus {
         prerequisiti = listOf("a1-praesens", "a1-akkusativ"),
         teoria = TeoriaGrammatica(
             regola = listOf(
+                "IL SENSO: il Perfekt è il passato che usi parlando di fatti conclusi. Si costruisce con haben o sein al presente più il participio passato in fondo alla frase.",
                 "Il Perfekt è il passato prossimo usato nel parlato: **haben/sein al presente + Partizip II**.",
                 "La maggior parte dei verbi usa **haben**: Ich habe gearbeitet.",
                 "Usano **sein** i verbi di movimento o cambiamento di stato (gehen, fahren, kommen, fliegen, aufstehen, werden, sterben) e alcuni verbi come bleiben e passieren.",
@@ -859,12 +862,12 @@ object GrammaticaSyllabus {
                 )
             ),
             esempi = listOf(
-                EsempioGrammatica("Ich habe den Termin vergessen.", "Ho dimenticato l'appuntamento."),
-                EsempioGrammatica("Wir sind nach Bozen gefahren.", "Siamo andati a Bolzano."),
-                EsempioGrammatica("Er ist früh aufgestanden.", "Si è alzato presto."),
-                EsempioGrammatica("Sie hat im Krankenhaus gearbeitet.", "Ha lavorato in ospedale."),
-                EsempioGrammatica("Hast du die Tabletten genommen?", "Hai preso le compresse?"),
-                EsempioGrammatica("Ich bin zu Hause geblieben.", "Sono rimasto a casa.")
+                EsempioGrammatica("Ich habe den Termin vergessen.", "Ho dimenticato l'appuntamento.", "haben/sein al presente + Partizip II in fondo. Movimento o cambiamento di stato -> sein."),
+                EsempioGrammatica("Wir sind nach Bozen gefahren.", "Siamo andati a Bolzano.", "haben/sein al presente + Partizip II in fondo. Movimento o cambiamento di stato -> sein."),
+                EsempioGrammatica("Er ist früh aufgestanden.", "Si è alzato presto.", "haben/sein al presente + Partizip II in fondo. Movimento o cambiamento di stato -> sein."),
+                EsempioGrammatica("Sie hat im Krankenhaus gearbeitet.", "Ha lavorato in ospedale.", "haben/sein al presente + Partizip II in fondo. Movimento o cambiamento di stato -> sein."),
+                EsempioGrammatica("Hast du die Tabletten genommen?", "Hai preso le compresse?", "haben/sein al presente + Partizip II in fondo. Movimento o cambiamento di stato -> sein."),
+                EsempioGrammatica("Ich bin zu Hause geblieben.", "Sono rimasto a casa.", "haben/sein al presente + Partizip II in fondo. Movimento o cambiamento di stato -> sein.")
             ),
             erroriTipici = listOf(
                 ErroreTipico(

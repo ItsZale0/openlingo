@@ -15,6 +15,7 @@ internal fun unitaA1Possessivi(): UnitaGrammatica = unitaGrammatica(
     minuti = 14,
     prerequisiti = listOf("a0-articoli", "a1-akkusativ"),
     regola = listOf(
+        "IL SENSO: i possessivi dicono a chi appartiene qualcosa (mio, tuo, suo...). In tedesco hanno una radice fissa e una desinenza che segue caso e genere.",
         "I possessivi hanno una radice (mein-, dein-, sein-, ihr-, unser-, euer-, ihr-, Ihr-) e una desinenza.",
         "Al nominativo maschile e neutro non hanno desinenza: mein Vater, mein Kind. Femminile e plurale prendono -e: meine Mutter, meine Eltern.",
         "All'accusativo cambia solo il maschile: meinen Vater. Femminile, neutro e plurale restano uguali: meine Mutter, mein Kind, meine Eltern.",
@@ -49,11 +50,11 @@ internal fun unitaA1Possessivi(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Mein Vater arbeitet in Brixen.", "Mio padre lavora a Bressanone."),
-        esempioUnita("Das ist meine Schwester.", "Questa è mia sorella."),
-        esempioUnita("Ich sehe meinen Bruder.", "Vedo mio fratello."),
-        esempioUnita("Wir lieben unsere Eltern.", "Amiamo i nostri genitori."),
-        esempioUnita("Ich habe keine Zeit.", "Non ho tempo.")
+        esempioUnita("Mein Vater arbeitet in Brixen.", "Mio padre lavora a Bressanone.", "mein Vater, meine Mutter, mein Kind, meine Eltern. Accusativo maschile: meinen Vater. Negazione del nome: kein/keine/keinen."),
+        esempioUnita("Das ist meine Schwester.", "Questa è mia sorella.", "mein Vater, meine Mutter, mein Kind, meine Eltern. Accusativo maschile: meinen Vater. Negazione del nome: kein/keine/keinen."),
+        esempioUnita("Ich sehe meinen Bruder.", "Vedo mio fratello.", "mein Vater, meine Mutter, mein Kind, meine Eltern. Accusativo maschile: meinen Vater. Negazione del nome: kein/keine/keinen."),
+        esempioUnita("Wir lieben unsere Eltern.", "Amiamo i nostri genitori.", "mein Vater, meine Mutter, mein Kind, meine Eltern. Accusativo maschile: meinen Vater. Negazione del nome: kein/keine/keinen."),
+        esempioUnita("Ich habe keine Zeit.", "Non ho tempo.", "mein Vater, meine Mutter, mein Kind, meine Eltern. Accusativo maschile: meinen Vater. Negazione del nome: kein/keine/keinen.")
     ),
     errori = listOf(
         erroreUnita(
@@ -164,7 +165,7 @@ internal fun unitaA2Wechselpraepositionen(): UnitaGrammatica = unitaGrammatica(
     minuti = 16,
     prerequisiti = listOf("a1-preposizioni-luogo", "a2-dativo"),
     regola = listOf(
-        "PERCHE' SI CHIAMANO 'MISTE': perche' le stesse nove preposizioni (an, auf, in, über, unter, vor, hinter, neben, zwischen) possono volere dativo O accusativo. Non c'e' una preposizione 'giusta' in assoluto: dipende da cosa vuoi dire.",
+        "IL SENSO — PERCHE' SI CHIAMANO 'MISTE': perche' le stesse nove preposizioni (an, auf, in, über, unter, vor, hinter, neben, zwischen) possono volere dativo O accusativo. Non c'e' una preposizione 'giusta' in assoluto: dipende da cosa vuoi dire.",
         "IL SENSO E' LA CHIAVE: se descrivi DOVE QUALCOSA STA (posizione, fermo) usi il dativo; se descrivi DOVE QUALCOSA VA (movimento, direzione) usi l'accusativo.",
         "WO? (dove sta?) -> dativo: Das Buch liegt auf dem Sofa = 'Il libro e' sul divano' (e' gia' li, fermo).",
         "WOHIN? (dove va?) -> accusativo: Ich lege das Buch auf den Tisch = 'Metto il libro sul tavolo' (lo sposto).",
@@ -319,6 +320,7 @@ internal fun unitaA2Komparativ(): UnitaGrammatica = unitaGrammatica(
     minuti = 15,
     prerequisiti = listOf("a1-praesens", "a2-dativo"),
     regola = listOf(
+        "IL SENSO: il comparativo dice «più ... di» (aggettivo + -er + als); il superlativo dice «il più ...» (am + -sten).",
         "Il comparativo si forma con aggettivo + -er + als: schnell -> schneller als, alt -> älter als.",
         "Il superlativo si forma con am + aggettivo + -sten, oppure con l'articolo definito + aggettivo + -ste: am schnellsten, der schnellste Zug.",
         "Molti aggettivi brevi prendono l'umlaut: alt -> älter, jung -> jünger, groß -> größer, kalt -> kälter, warm -> wärmer, stark -> stärker, lang -> länger.",
@@ -351,11 +353,11 @@ internal fun unitaA2Komparativ(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Mein Bruder ist älter als ich.", "Mio fratello è più grande di me."),
-        esempioUnita("Berlin ist größer als München.", "Berlino è più grande di Monaco."),
-        esempioUnita("Das ist der beste Film.", "Questo è il film migliore."),
-        esempioUnita("Sie läuft am schnellsten.", "Lei corre più veloce di tutti."),
-        esempioUnita("Er ist so groß wie sein Vater.", "È alto come suo padre.")
+        esempioUnita("Mein Bruder ist älter als ich.", "Mio fratello è più grande di me.", "Comparativo: -er + als. Superlativo: am -sten / der -ste. Uguaglianza: so ... wie."),
+        esempioUnita("Berlin ist größer als München.", "Berlino è più grande di Monaco.", "Comparativo: -er + als. Superlativo: am -sten / der -ste. Uguaglianza: so ... wie."),
+        esempioUnita("Das ist der beste Film.", "Questo è il film migliore.", "Comparativo: -er + als. Superlativo: am -sten / der -ste. Uguaglianza: so ... wie."),
+        esempioUnita("Sie läuft am schnellsten.", "Lei corre più veloce di tutti.", "Comparativo: -er + als. Superlativo: am -sten / der -ste. Uguaglianza: so ... wie."),
+        esempioUnita("Er ist so groß wie sein Vater.", "È alto come suo padre.", "Comparativo: -er + als. Superlativo: am -sten / der -ste. Uguaglianza: so ... wie.")
     ),
     errori = listOf(
         erroreUnita(
@@ -467,6 +469,7 @@ internal fun unitaB1Futur(): UnitaGrammatica = unitaGrammatica(
     minuti = 16,
     prerequisiti = listOf("a1-praesens", "a1-modali"),
     regola = listOf(
+        "IL SENSO: il futuro si esprime con werden + infinito quando serve chiarezza (promesse, previsioni, piani). Spesso il presente basta già.",
         "Il Futur I si forma con werden + infinito in fondo alla frase: Ich werde morgen lernen.",
         "Coniugazione di werden: ich werde, du wirst, er/sie/es wird, wir werden, ihr werdet, sie/Sie werden.",
         "Il futuro si usa per piani, previsioni e promesse. Spesso il presente con un'espressione di tempo è più naturale: Morgen lerne ich Deutsch.",
@@ -500,11 +503,11 @@ internal fun unitaB1Futur(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Ich werde morgen nach Bozen fahren.", "Domani andrò a Bolzano."),
-        esempioUnita("Wir werden unsere Freunde besuchen.", "Visiteremo i nostri genitori."),
-        esempioUnita("Ich versuche, pünktlich zu kommen.", "Cerco di arrivare puntuale."),
-        esempioUnita("Ich habe vor, Deutsch zu lernen.", "Ho intenzione di imparare il tedesco."),
-        esempioUnita("Ich muss heute arbeiten.", "Oggi devo lavorare.")
+        esempioUnita("Ich werde morgen nach Bozen fahren.", "Domani andrò a Bolzano.", "Futur I: werden + infinito in fondo. Infinito con zu: versuchen/vergessen/vorhaben + zu + infinito."),
+        esempioUnita("Wir werden unsere Freunde besuchen.", "Visiteremo i nostri genitori.", "Futur I: werden + infinito in fondo. Infinito con zu: versuchen/vergessen/vorhaben + zu + infinito."),
+        esempioUnita("Ich versuche, pünktlich zu kommen.", "Cerco di arrivare puntuale.", "Futur I: werden + infinito in fondo. Infinito con zu: versuchen/vergessen/vorhaben + zu + infinito."),
+        esempioUnita("Ich habe vor, Deutsch zu lernen.", "Ho intenzione di imparare il tedesco.", "Futur I: werden + infinito in fondo. Infinito con zu: versuchen/vergessen/vorhaben + zu + infinito."),
+        esempioUnita("Ich muss heute arbeiten.", "Oggi devo lavorare.", "Futur I: werden + infinito in fondo. Infinito con zu: versuchen/vergessen/vorhaben + zu + infinito.")
     ),
     errori = listOf(
         erroreUnita(
@@ -615,6 +618,7 @@ internal fun unitaB1Doppelkonnektoren(): UnitaGrammatica = unitaGrammatica(
     minuti = 16,
     prerequisiti = listOf("b1-konnektoren"),
     regola = listOf(
+        "IL SENSO: i connettori doppi sono coppie fisse (entweder ... oder, nicht nur ... sondern auch) che incorniciano due alternative o due aggiunte.",
         "entweder ... oder = o ... o: Entweder komme ich heute oder am Freitag.",
         "weder ... noch = né ... né: Ich habe weder Zeit noch Geld.",
         "sowohl ... als auch = sia ... sia: Sie spricht sowohl Deutsch als auch Französisch.",
@@ -648,11 +652,11 @@ internal fun unitaB1Doppelkonnektoren(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Entweder komme ich heute oder am Freitag.", "O vengo oggi o domani."),
-        esempioUnita("Ich habe weder Zeit noch Geld.", "Non ho né tempo né soldi."),
-        esempioUnita("Sie spricht sowohl Deutsch als auch Französisch.", "Parla sia tedesco sia inglese."),
-        esempioUnita("Je mehr ich lerne, desto besser verstehe ich.", "Più imparo, meglio capisco."),
-        esempioUnita("Er ist zwar jung, aber sehr erfahren.", "È giovane, ma molto esperto.")
+        esempioUnita("Entweder komme ich heute oder am Freitag.", "O vengo oggi o domani.", "entweder ... oder; weder ... noch; sowohl ... als auch; nicht nur ... sondern auch; je ... desto; zwar ... aber."),
+        esempioUnita("Ich habe weder Zeit noch Geld.", "Non ho né tempo né soldi.", "entweder ... oder; weder ... noch; sowohl ... als auch; nicht nur ... sondern auch; je ... desto; zwar ... aber."),
+        esempioUnita("Sie spricht sowohl Deutsch als auch Französisch.", "Parla sia tedesco sia inglese.", "entweder ... oder; weder ... noch; sowohl ... als auch; nicht nur ... sondern auch; je ... desto; zwar ... aber."),
+        esempioUnita("Je mehr ich lerne, desto besser verstehe ich.", "Più imparo, meglio capisco.", "entweder ... oder; weder ... noch; sowohl ... als auch; nicht nur ... sondern auch; je ... desto; zwar ... aber."),
+        esempioUnita("Er ist zwar jung, aber sehr erfahren.", "È giovane, ma molto esperto.", "entweder ... oder; weder ... noch; sowohl ... als auch; nicht nur ... sondern auch; je ... desto; zwar ... aber.")
     ),
     errori = listOf(
         erroreUnita(
@@ -766,6 +770,7 @@ internal fun unitaB1Partizipien(): UnitaGrammatica = unitaGrammatica(
     minuti = 17,
     prerequisiti = listOf("a2-passivo", "b1-adjektivdeklination"),
     regola = listOf(
+        "IL SENSO: il Partizip I (lachend, laufend) dice cosa qualcuno sta facendo mentre accade altro; il Partizip II serve per tempi composti, passivo e attributi.",
         "Il Partizip I si forma con l'infinito + d: lachen -> lachend, laufen -> laufend. Esprime un'azione contemporanea e attiva.",
         "Il Partizip II dei verbi regolari è ge- + radice + -t: machen -> gemacht. Nei verbi forti è spesso ge-...-en: lesen -> gelesen.",
         "Come aggettivo, il participio prende la desinenza dell'aggettivo: der lachende Mann, das gelesene Buch, die geöffnete Tür.",
@@ -797,11 +802,11 @@ internal fun unitaB1Partizipien(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Der lachende Mann ist mein Lehrer.", "L'uomo che ride è il mio insegnante."),
-        esempioUnita("Das gelesene Buch liegt auf dem Tisch.", "Il libro letto è sul tavolo."),
-        esempioUnita("Die gekochte Suppe schmeckt gut.", "La zuppa cotta è buona."),
-        esempioUnita("Die in Berlin lebenden Studenten kommen aus Italien.", "Gli studenti che vivono a Berlino vengono dall'Italia."),
-        esempioUnita("Das geöffnete Fenster ist kaputt.", "La porta aperta è rotta.")
+        esempioUnita("Der lachende Mann ist mein Lehrer.", "L'uomo che ride è il mio insegnante.", "Partizip I = infinito + d (lachend). Partizip II = ge-...-t/en (gelesen). Come aggettivo prendono la desinenza."),
+        esempioUnita("Das gelesene Buch liegt auf dem Tisch.", "Il libro letto è sul tavolo.", "Partizip I = infinito + d (lachend). Partizip II = ge-...-t/en (gelesen). Come aggettivo prendono la desinenza."),
+        esempioUnita("Die gekochte Suppe schmeckt gut.", "La zuppa cotta è buona.", "Partizip I = infinito + d (lachend). Partizip II = ge-...-t/en (gelesen). Come aggettivo prendono la desinenza."),
+        esempioUnita("Die in Berlin lebenden Studenten kommen aus Italien.", "Gli studenti che vivono a Berlino vengono dall'Italia.", "Partizip I = infinito + d (lachend). Partizip II = ge-...-t/en (gelesen). Come aggettivo prendono la desinenza."),
+        esempioUnita("Das geöffnete Fenster ist kaputt.", "La porta aperta è rotta.", "Partizip I = infinito + d (lachend). Partizip II = ge-...-t/en (gelesen). Come aggettivo prendono la desinenza.")
     ),
     errori = listOf(
         erroreUnita(

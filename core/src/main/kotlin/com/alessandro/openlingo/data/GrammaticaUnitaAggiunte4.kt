@@ -13,6 +13,7 @@ internal fun unitaA2VerbenAkkDativ(): UnitaGrammatica = unitaGrammatica(
     minuti = 12,
     prerequisiti = listOf("a1-akkusativ", "a2-dativo"),
     regola = listOf(
+        "IL SENSO: alcuni verbi prendono due oggetti: la persona al dativo e la cosa all'accusativo. La cosa è quella che cambia più facilmente.",
         "Alcuni verbi tedeschi reggono due oggetti: un accusativo (cosa) e un dativo (persona).",
         "Verbi tipici: sagen (dire), zeigen (mostrare), erklären (spiegare), schicken (mandare), wünschen (augurare), geben (dare), bringen (portare), empfehlen (raccomandare), erzählen (raccontare), versprechen (promettere).",
         "Ordine tipico: verbo + dativo (persona) + accusativo (cosa): Ich sage dir die Wahrheit.",
@@ -61,11 +62,11 @@ internal fun unitaA2VerbenAkkDativ(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Ich sage dir die Wahrheit.", "Ti dico la verità."),
-        esempioUnita("Ich zeige dir das Buch.", "Ti mostro il libro."),
-        esempioUnita("Ich schicke dir einen Brief.", "Ti mando una lettera."),
-        esempioUnita("Ich wünsche dir viel Glück.", "Ti auguro molta fortuna."),
-        esempioUnita("Ich sage es dir.", "Te lo dico.")
+        esempioUnita("Ich sage dir die Wahrheit.", "Ti dico la verità.", "Verbi con due oggetti: dativo (persona) + accusativo (cosa); se l'accusativo è un pronome, viene prima."),
+        esempioUnita("Ich zeige dir das Buch.", "Ti mostro il libro.", "Verbi con due oggetti: dativo (persona) + accusativo (cosa); se l'accusativo è un pronome, viene prima."),
+        esempioUnita("Ich schicke dir einen Brief.", "Ti mando una lettera.", "Verbi con due oggetti: dativo (persona) + accusativo (cosa); se l'accusativo è un pronome, viene prima."),
+        esempioUnita("Ich wünsche dir viel Glück.", "Ti auguro molta fortuna.", "Verbi con due oggetti: dativo (persona) + accusativo (cosa); se l'accusativo è un pronome, viene prima."),
+        esempioUnita("Ich sage es dir.", "Te lo dico.", "Verbi con due oggetti: dativo (persona) + accusativo (cosa); se l'accusativo è un pronome, viene prima.")
     ),
     errori = listOf(
         erroreUnita("Ich sage die Wahrheit dir.", "Ich sage dir die Wahrheit.", "Dativo (persona) prima, accusativo (cosa) dopo."),
@@ -94,6 +95,7 @@ internal fun unitaB1PassivVergangenheit(): UnitaGrammatica = unitaGrammatica(
     minuti = 12,
     prerequisiti = listOf("a2-passivo"),
     regola = listOf(
+        "IL SENSO: il passivo al Perfekt racconta un'azione passata vista dal punto di vista di chi la subisce. Si forma con sein + participio passato + worden.",
         "Passivo al Perfekt: sein + Partizip II + worden. Das Haus ist gebaut worden. (la casa è stata costruita)",
         "Passivo al Präteritum: wurde + Partizip II. Das Haus wurde gebaut. (la casa fu costruita / venne costruita)",
         "Ausiliare del Perfekt passivo: sein (non haben).",
@@ -113,10 +115,10 @@ internal fun unitaB1PassivVergangenheit(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Das Haus wurde gebaut.", "La casa fu costruita."),
-        esempioUnita("Das Haus ist gebaut worden.", "La casa è stata costruita."),
-        esempioUnita("Der Brief wurde geschrieben.", "La lettera fu scritta."),
-        esempioUnita("Der Brief ist geschrieben worden.", "La lettera è stata scritta.")
+        esempioUnita("Das Haus wurde gebaut.", "La casa fu costruita.", "Präteritum passivo: wurde + Partizip II. Perfekt passivo: ist + Partizip II + worden."),
+        esempioUnita("Das Haus ist gebaut worden.", "La casa è stata costruita.", "Präteritum passivo: wurde + Partizip II. Perfekt passivo: ist + Partizip II + worden."),
+        esempioUnita("Der Brief wurde geschrieben.", "La lettera fu scritta.", "Präteritum passivo: wurde + Partizip II. Perfekt passivo: ist + Partizip II + worden."),
+        esempioUnita("Der Brief ist geschrieben worden.", "La lettera è stata scritta.", "Präteritum passivo: wurde + Partizip II. Perfekt passivo: ist + Partizip II + worden.")
     ),
     errori = listOf(
         erroreUnita("Das Haus ist gebaut geworden.", "Das Haus ist gebaut worden.", "Perfekt passivo: worden (non geworden)."),
@@ -145,6 +147,7 @@ internal fun unitaB1TemporaleNebensaetze(): UnitaGrammatica = unitaGrammatica(
     minuti = 14,
     prerequisiti = listOf("a2-subordinate"),
     regola = listOf(
+        "IL SENSO: le subordinate temporali dicono quando, da quando o fino a quando accade qualcosa. In tedesco iniziano con una congiunzione e mandano il verbo in fondo.",
         "Le congiunzioni temporali introducono una subordinata con il verbo alla fine.",
         "wenn: per presente, futuro o eventi ripetuti. Wenn ich Zeit habe, gehe ich ins Kino.",
         "als: per un singolo evento nel passato. Als ich klein war, spielte ich im Garten.",
@@ -170,12 +173,12 @@ internal fun unitaB1TemporaleNebensaetze(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Wenn ich Zeit habe, gehe ich ins Kino.", "Se ho tempo, vado al cinema."),
-        esempioUnita("Als ich klein war, spielte ich im Garten.", "Quando ero piccolo, giocavo in giardino."),
-        esempioUnita("Während ich arbeite, hört er Musik.", "Mentre lavoro, lui ascolta musica."),
-        esempioUnita("Bevor ich gehe, räume ich auf.", "Prima di andare, faccio ordine."),
-        esempioUnita("Nachdem er gegessen hatte, ging er.", "Dopo che aveva mangiato, se ne andò."),
-        esempioUnita("Seitdem er hier wohnt, ist er glücklicher.", "Da quando abita qui, è più felice.")
+        esempioUnita("Wenn ich Zeit habe, gehe ich ins Kino.", "Se ho tempo, vado al cinema.", "wenn = presente/futuro/ripetuto; als = singolo evento passato; nachdem + Plusquamperfekt."),
+        esempioUnita("Als ich klein war, spielte ich im Garten.", "Quando ero piccolo, giocavo in giardino.", "wenn = presente/futuro/ripetuto; als = singolo evento passato; nachdem + Plusquamperfekt."),
+        esempioUnita("Während ich arbeite, hört er Musik.", "Mentre lavoro, lui ascolta musica.", "wenn = presente/futuro/ripetuto; als = singolo evento passato; nachdem + Plusquamperfekt."),
+        esempioUnita("Bevor ich gehe, räume ich auf.", "Prima di andare, faccio ordine.", "wenn = presente/futuro/ripetuto; als = singolo evento passato; nachdem + Plusquamperfekt."),
+        esempioUnita("Nachdem er gegessen hatte, ging er.", "Dopo che aveva mangiato, se ne andò.", "wenn = presente/futuro/ripetuto; als = singolo evento passato; nachdem + Plusquamperfekt."),
+        esempioUnita("Seitdem er hier wohnt, ist er glücklicher.", "Da quando abita qui, è più felice.", "wenn = presente/futuro/ripetuto; als = singolo evento passato; nachdem + Plusquamperfekt.")
     ),
     errori = listOf(
         erroreUnita("Als ich Zeit habe, gehe ich ins Kino.", "Wenn ich Zeit habe, gehe ich ins Kino.", "Evento ripetuto/presente: wenn, non als."),

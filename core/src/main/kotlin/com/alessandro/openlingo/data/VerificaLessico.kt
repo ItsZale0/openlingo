@@ -154,7 +154,10 @@ object VerificaLessico {
         val erroriPerParola = log.filter { it.verifica && !it.corretta }.groupingBy { it.wordId }.eachCount()
         return parole
             .filter { !it.archived && verifiche[it.id] != true }
-            .sortedByDescending { erroriPerParola[it.id] ?: 0 }
+            .sortedWith(
+                compareByDescending<WordEntity> { erroriPerParola[it.id] ?: 0 }
+                    .thenBy { it.frequenza }
+            )
             .take(limite)
     }
 }

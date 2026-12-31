@@ -156,9 +156,13 @@ object EserciziLessico {
         casuale: kotlin.random.Random = kotlin.random.Random.Default,
         soloTipo: TipoEsercizioLessico? = null
     ): List<EsercizioLessico> {
+        // Frequenza prima: la sessione pesca dal gruppo più utile (le parole
+        // più frequenti del livello), poi mescola per non renderla prevedibile.
         val base = parole
             .filter { ParolaTedesca.utilizzabile(it) }
             .distinctBy { it.id }
+            .sortedBy { it.frequenza }
+            .take((quante * 2).coerceAtLeast(12))
             .shuffled(casuale)
         if (base.isEmpty() || quante <= 0) return emptyList()
 

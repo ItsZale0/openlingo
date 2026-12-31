@@ -16,6 +16,7 @@ internal fun unitaA2Adjektivdeklination(): UnitaGrammatica = unitaGrammatica(
     minuti = 16,
     prerequisiti = listOf("a1-akkusativ", "a2-dativo"),
     regola = listOf(
+        "IL SENSO: la desinenza dell'aggettivo serve a dire che genere, numero e caso del sostantivo sono già chiari. Se l'articolo non lo dice, lo dice l'aggettivo.",
         "La desinenza dell'aggettivo dipende da tre fattori: genere/numero del sostantivo, caso, e tipo di articolo che lo precede.",
         "Dopo articolo determinativo (der/die/das) l'aggettivo è 'debole': desinenza -e (nom/akk plurale) o -en (tutti gli altri casi).",
         "Dopo articolo indeterminativo (ein/eine) o kein/possessivi l'aggettivo è 'forte' dove l'articolo non porta la marca del caso: nominativo maschile -er, neutro -es, accusativo maschile -en; negli altri casi -e/-en.",
@@ -55,12 +56,12 @@ internal fun unitaA2Adjektivdeklination(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Der kleine Hund spielt im Garten.", "Il cagnolino gioca in giardino."),
-        esempioUnita("Ich sehe einen kleinen Hund.", "Vedo un cagnolino."),
-        esempioUnita("Das ist ein kleines Kind.", "È un bambino piccolo."),
-        esempioUnita("Mit dem kleinen Hund spazieren gehen.", "Passeggiare con il cagnolino."),
-        esempioUnita("Frischer Kaffee und frische Milch.", "Caffè fresco e latte fresco."),
-        esempioUnita("Kleine Hunde sind oft laut.", "I cagnolini sono spesso rumorosi.")
+        esempioUnita("Der kleine Hund spielt im Garten.", "Il cagnolino gioca in giardino.", "Articolo forte = aggettivo debole (-e/-en). Articolo debole = aggettivo forte (-er/-es/-en). Nessun articolo = aggettivo forte."),
+        esempioUnita("Ich sehe einen kleinen Hund.", "Vedo un cagnolino.", "Articolo forte = aggettivo debole (-e/-en). Articolo debole = aggettivo forte (-er/-es/-en). Nessun articolo = aggettivo forte."),
+        esempioUnita("Das ist ein kleines Kind.", "È un bambino piccolo.", "Articolo forte = aggettivo debole (-e/-en). Articolo debole = aggettivo forte (-er/-es/-en). Nessun articolo = aggettivo forte."),
+        esempioUnita("Mit dem kleinen Hund spazieren gehen.", "Passeggiare con il cagnolino.", "Articolo forte = aggettivo debole (-e/-en). Articolo debole = aggettivo forte (-er/-es/-en). Nessun articolo = aggettivo forte."),
+        esempioUnita("Frischer Kaffee und frische Milch.", "Caffè fresco e latte fresco.", "Articolo forte = aggettivo debole (-e/-en). Articolo debole = aggettivo forte (-er/-es/-en). Nessun articolo = aggettivo forte."),
+        esempioUnita("Kleine Hunde sind oft laut.", "I cagnolini sono spesso rumorosi.", "Articolo forte = aggettivo debole (-e/-en). Articolo debole = aggettivo forte (-er/-es/-en). Nessun articolo = aggettivo forte.")
     ),
     errori = listOf(
         erroreUnita("Der klein Hund spielt.", "Der kleine Hund spielt.", "Dopo articolo determinativo l'aggettivo è debole: -e."),
@@ -88,6 +89,7 @@ internal fun unitaA2Konjunktiv2Basis(): UnitaGrammatica = unitaGrammatica(
     minuti = 14,
     prerequisiti = listOf("a1-modali"),
     regola = listOf(
+        "IL SENSO: il Konjunktiv II serve per ciò che non è reale: desideri, ipotesi, richieste di cortesia. La forma più usata è würde + infinito.",
         "Il Konjunktiv II esprime desideri irrealizzabili, richieste cortesi e possibilità ipotetiche.",
         "Forma più comune: würde + Infinitiv (per la maggior parte dei verbi): Ich würde gern kommen.",
         "Per sein, haben, können, müssen, sollen, dürfen, wissen si usano le forme proprie: wäre, hätte, könnte, müsste, sollte, dürfte, wüsste.",
@@ -120,11 +122,11 @@ internal fun unitaA2Konjunktiv2Basis(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Ich hätte gern einen Kaffee.", "Vorrei un caffè."),
-        esempioUnita("Könnten Sie mir bitte helfen?", "Potrebbe aiutarmi, per favore?"),
-        esempioUnita("Wenn ich reich wäre, würde ich um die Welt reisen.", "Se fossi ricco, viaggerei per il mondo."),
-        esempioUnita("Du solltest mehr Wasser trinken.", "Dovresti bere più acqua."),
-        esempioUnita("Ich würde gern nach Italien fahren.", "Vorrei andare in Italia.")
+        esempioUnita("Ich hätte gern einen Kaffee.", "Vorrei un caffè.", "würde + Infinitiv per i verbi normali; hätte/wäre/könnte/müsste per sein/haben/können/müssen."),
+        esempioUnita("Könnten Sie mir bitte helfen?", "Potrebbe aiutarmi, per favore?", "würde + Infinitiv per i verbi normali; hätte/wäre/könnte/müsste per sein/haben/können/müssen."),
+        esempioUnita("Wenn ich reich wäre, würde ich um die Welt reisen.", "Se fossi ricco, viaggerei per il mondo.", "würde + Infinitiv per i verbi normali; hätte/wäre/könnte/müsste per sein/haben/können/müssen."),
+        esempioUnita("Du solltest mehr Wasser trinken.", "Dovresti bere più acqua.", "würde + Infinitiv per i verbi normali; hätte/wäre/könnte/müsste per sein/haben/können/müssen."),
+        esempioUnita("Ich würde gern nach Italien fahren.", "Vorrei andare in Italia.", "würde + Infinitiv per i verbi normali; hätte/wäre/könnte/müsste per sein/haben/können/müssen.")
     ),
     errori = listOf(
         erroreUnita("Ich würde gern einen Kaffee haben.", "Ich hätte gern einen Kaffee.", "Per 'vorrei' si usa hätte, non würde haben."),
@@ -151,6 +153,7 @@ internal fun unitaA2VerbenPraepositionen(): UnitaGrammatica = unitaGrammatica(
     minuti = 14,
     prerequisiti = listOf("a2-dativo"),
     regola = listOf(
+        "IL SENSO: alcuni verbi tedeschi vanno sempre con una preposizione fissa che ne precisa il significato. È un pacchetto unico: verbo + preposizione + caso.",
         "Alcuni verbi tedeschi richiedono una preposizione fissa, con un caso fisso (accusativo o dativo) che non dipende dalla posizione nel tedesco.",
         "La preposizione si impara insieme al verbo come un blocco: warten auf (+Akk), denken an (+Akk), sich interessieren für (+Akk).",
         "Verbi con preposizione + accusativo: warten auf, denken an, sich interessieren für, sich freuen auf/über, sprechen über, bitten um, danken für, sich kümmern um, teilnehmen an (+Dat).",
@@ -176,11 +179,11 @@ internal fun unitaA2VerbenPraepositionen(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Ich warte auf den Zug.", "Aspetto il treno."),
-        esempioUnita("Er denkt an seine Familie.", "Pensa alla sua famiglia."),
-        esempioUnita("Sie interessiert sich für Musik.", "Si interessa di musica."),
-        esempioUnita("Wir freuen uns auf das Wochenende.", "Non vediamo l'ora del weekend."),
-        esempioUnita("Sie spricht über das Buch.", "Parla del libro.")
+        esempioUnita("Ich warte auf den Zug.", "Aspetto il treno.", "würde + Infinitiv per i verbi normali; hätte/wäre/könnte/müsste per sein/haben/können/müssen."),
+        esempioUnita("Er denkt an seine Familie.", "Pensa alla sua famiglia.", "würde + Infinitiv per i verbi normali; hätte/wäre/könnte/müsste per sein/haben/können/müssen."),
+        esempioUnita("Sie interessiert sich für Musik.", "Si interessa di musica.", "würde + Infinitiv per i verbi normali; hätte/wäre/könnte/müsste per sein/haben/können/müssen."),
+        esempioUnita("Wir freuen uns auf das Wochenende.", "Non vediamo l'ora del weekend.", "würde + Infinitiv per i verbi normali; hätte/wäre/könnte/müsste per sein/haben/können/müssen."),
+        esempioUnita("Sie spricht über das Buch.", "Parla del libro.", "würde + Infinitiv per i verbi normali; hätte/wäre/könnte/müsste per sein/haben/können/müssen.")
     ),
     errori = listOf(
         erroreUnita("Ich warte für den Bus.", "Ich warte auf den Zug.", "warten richiede auf, non für."),
@@ -208,6 +211,7 @@ internal fun unitaA2Indefinitpronomen(): UnitaGrammatica = unitaGrammatica(
     minuti = 12,
     prerequisiti = listOf("a1-akkusativ"),
     regola = listOf(
+        "IL SENSO: i pronomi indefiniti dicono «qualcosa», «qualcuno», «nessuno» senza precisare chi. Servono quando soggetto o oggetto restano vaghi.",
         "man = soggetto impersonale (si): Man sagt das so. (si dice così). man è sempre nominativo singolare.",
         "jemand = qualcuno, niemand = nessuno. Si declinano come aggettivi senza articolo.",
         "etwas = qualcosa, nichts = niente. Sono invariabili (non si declinano).",
@@ -244,12 +248,12 @@ internal fun unitaA2Indefinitpronomen(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Man kann hier nicht parken.", "Qui non si può parcheggiare."),
-        esempioUnita("Jemand hat angerufen.", "Ha telefonato qualcuno."),
-        esempioUnita("Ich habe nichts verstanden.", "Non ho capito niente."),
-        esempioUnita("Alle sind gekommen.", "Sono venuti tutti."),
-        esempioUnita("Ich habe jemanden gesehen.", "Ho visto qualcuno."),
-        esempioUnita("Ein paar Studenten sind da.", "Ci sono alcuni studenti.")
+        esempioUnita("Man kann hier nicht parken.", "Qui non si può parcheggiare.", "Il verbo sceglie la preposizione e il caso: imparali insieme come un blocco unico."),
+        esempioUnita("Jemand hat angerufen.", "Ha telefonato qualcuno.", "Il verbo sceglie la preposizione e il caso: imparali insieme come un blocco unico."),
+        esempioUnita("Ich habe nichts verstanden.", "Non ho capito niente.", "man = si impersonale; jemand/niemand + qualcuno/nessuno; etwas/nichts = qualcosa/niente (invariabili)."),
+        esempioUnita("Alle sind gekommen.", "Sono venuti tutti.", "man = si impersonale; jemand/niemand + qualcuno/nessuno; etwas/nichts = qualcosa/niente (invariabili)."),
+        esempioUnita("Ich habe jemanden gesehen.", "Ho visto qualcuno.", "man = si impersonale; jemand/niemand + qualcuno/nessuno; etwas/nichts = qualcosa/niente (invariabili)."),
+        esempioUnita("Ein paar Studenten sind da.", "Ci sono alcuni studenti.", "man = si impersonale; jemand/niemand + qualcuno/nessuno; etwas/nichts = qualcosa/niente (invariabili).")
     ),
     errori = listOf(
         erroreUnita("Jemand hat angerufen, aber ich habe ihn nicht gehört.", "Jemand hat angerufen, aber ich habe ihn nicht gehört.", "jemand è nominativo; se è oggetto: jemanden."),
@@ -276,6 +280,7 @@ internal fun unitaA2IndirekteFragen(): UnitaGrammatica = unitaGrammatica(
     minuti = 12,
     prerequisiti = listOf("a2-subordinate"),
     regola = listOf(
+        "IL SENSO: una domanda indiretta è una domanda raccontata dentro un'altra frase. In tedesco perde il punto di domanda e il verbo va in fondo.",
         "La domanda indiretta riferisce una domanda senza punto interrogativo; il verbo coniugato va alla fine della frase indiretta.",
         "Domanda sì/no indiretta: ob + verbo alla fine. (Ich weiß nicht, ob er kommt.)",
         "Domanda con W-Wort indiretta: W-Wort + verbo alla fine. (Ich frage, wann er kommt.)",
@@ -296,10 +301,10 @@ internal fun unitaA2IndirekteFragen(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Ich weiß nicht, ob er kommt.", "Non so se viene."),
-        esempioUnita("Ich frage, wann du kommst.", "Chiedo quando vieni."),
-        esempioUnita("Ich möchte wissen, wie viel das kostet.", "Vorrei sapere quanto costa."),
-        esempioUnita("Weißt du, ob er Zeit hat?", "Sai se ha tempo?")
+        esempioUnita("Ich weiß nicht, ob er kommt.", "Non so se viene.", "Domanda indiretta = verbo alla fine; ob per sì/no, W-Wort per le altre."),
+        esempioUnita("Ich frage, wann du kommst.", "Chiedo quando vieni.", "Domanda indiretta = verbo alla fine; ob per sì/no, W-Wort per le altre."),
+        esempioUnita("Ich möchte wissen, wie viel das kostet.", "Vorrei sapere quanto costa.", "Domanda indiretta = verbo alla fine; ob per sì/no, W-Wort per le altre."),
+        esempioUnita("Weißt du, ob er Zeit hat?", "Sai se ha tempo?", "Domanda indiretta = verbo alla fine; ob per sì/no, W-Wort per le altre.")
     ),
     errori = listOf(
         erroreUnita("Ich weiß nicht, ob kommt er.", "Ich weiß nicht, ob er kommt.", "Dopo ob il verbo va alla fine."),
@@ -326,6 +331,7 @@ internal fun unitaA1Fragewoerter(): UnitaGrammatica = unitaGrammatica(
     minuti = 10,
     prerequisiti = listOf("a0-frase"),
     regola = listOf(
+        "IL SENSO: i Fragewörter aprono una domanda che chiede un'informazione precisa: chi, cosa, dove, quando, come, perché. La parola interrogativa sta in prima posizione e il verbo in seconda.",
         "I Fragewörter (pronomi/avverbi interrogativi) introducono domande aperte: wer (chi), was (cosa), wo (dove), wann (quando), warum (perché), wie (come), wohin (dove, direzione), woher (da dove).",
         "Nelle domande con Fragewort il verbo coniugato va in seconda posizione (dopo il Fragewort): Wo arbeitest du?",
         "welcher/welche/welches (quale) si declina come l'articolo determinativo.",
@@ -350,12 +356,12 @@ internal fun unitaA1Fragewoerter(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Wer bist du?", "Chi sei?"),
-        esempioUnita("Was machst du?", "Cosa fai?"),
-        esempioUnita("Wo arbeitest du?", "Dove lavori?"),
-        esempioUnita("Wann kommst du?", "Quando vieni?"),
-        esempioUnita("Wie alt bist du?", "Quanti anni hai?"),
-        esempioUnita("Welches Buch liest du?", "Quale libro leggi?")
+        esempioUnita("Wer bist du?", "Chi sei?", "Domanda indiretta = verbo alla fine; ob per sì/no, W-Wort per le altre."),
+        esempioUnita("Was machst du?", "Cosa fai?", "Domanda indiretta = verbo alla fine; ob per sì/no, W-Wort per le altre."),
+        esempioUnita("Wo arbeitest du?", "Dove lavori?", "Domanda indiretta = verbo alla fine; ob per sì/no, W-Wort per le altre."),
+        esempioUnita("Wann kommst du?", "Quando vieni?", "Domanda indiretta = verbo alla fine; ob per sì/no, W-Wort per le altre."),
+        esempioUnita("Wie alt bist du?", "Quanti anni hai?", "Domanda indiretta = verbo alla fine; ob per sì/no, W-Wort per le altre."),
+        esempioUnita("Welches Buch liest du?", "Quale libro leggi?", "Domanda indiretta = verbo alla fine; ob per sì/no, W-Wort per le altre.")
     ),
     errori = listOf(
         erroreUnita("Wo du wohnst?", "Wo arbeitest du?", "Il verbo va in seconda posizione: Wo arbeitest du?"),

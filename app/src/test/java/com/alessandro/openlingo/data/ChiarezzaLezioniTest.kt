@@ -43,4 +43,44 @@ class ChiarezzaLezioniTest {
         assertTrue("Deve spiegare hängen nei due sensi", testo.contains("hängen", ignoreCase = true))
         assertTrue("Deve avere esempi con note", u.teoria.esempi.all { it.nota.isNotBlank() })
     }
+
+    @Test
+    fun `tutte le unita aprono con il senso prima della regola`() {
+        val unita = GrammaticaSyllabus.unita
+        assertTrue("Il syllabus deve avere almeno 50 unità", unita.size >= 50)
+        val senzaSenso = unita.filter { u ->
+            val prima = u.teoria.regola.firstOrNull().orEmpty()
+            !prima.trim().startsWith("IL SENSO", ignoreCase = true)
+        }
+        assertTrue(
+            "Ogni unità deve iniziare con una riga 'IL SENSO:' che spieghi l'idea prima della regola. Mancano: " +
+                senzaSenso.joinToString { it.id },
+            senzaSenso.isEmpty()
+        )
+    }
+
+    @Test
+    fun `ogni unita ha regola completa esempi annotati errori e merksatz`() {
+        val problemi = mutableListOf<String>()
+        GrammaticaSyllabus.unita.forEach { u ->
+            if (u.teoria.regola.size < 5) problemi += "${u.id}: regole=${u.teoria.regola.size}"
+            if (u.teoria.esempi.isEmpty()) problemi += "${u.id}: nessun esempio"
+            if (u.teoria.esempi.any { it.nota.isBlank() }) problemi += "${u.id}: esempio senza nota"
+            if (u.teoria.erroriTipici.isEmpty()) problemi += "${u.id}: nessun errore tipico"
+            if (u.teoria.merksatz.isBlank()) problemi += "${u.id}: merksatz vuoto"
+        }
+        assertTrue("Unità incomplete: " + problemi.joinToString(" | "), problemi.isEmpty())
+    }
+
+    @Test
+    fun `ogni esercizio ha la spiegazione del perche`() {
+        val problemi = mutableListOf<String>()
+        GrammaticaSyllabus.unita.forEach { u ->
+            if (u.esercizi.isEmpty()) problemi += "${u.id}: nessun esercizio"
+            u.esercizi.filter { it.spiegazione.isBlank() }.forEach { e ->
+                problemi += "${u.id}/${e.id}: senza spiegazione"
+            }
+        }
+        assertTrue("Esercizi senza spiegazione: " + problemi.joinToString(" | "), problemi.isEmpty())
+    }
 }

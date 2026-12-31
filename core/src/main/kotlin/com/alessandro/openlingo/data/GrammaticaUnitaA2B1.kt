@@ -14,6 +14,7 @@ internal fun unitaA2Dativo(): UnitaGrammatica = unitaGrammatica(
     minuti = 15,
     prerequisiti = listOf("a1-akkusativ"),
     regola = listOf(
+        "IL SENSO: il dativo è il caso di «a chi?» (Wem?): la persona che riceve qualcosa o a cui qualcosa fa piacere. Cambiano articoli, possessivi e pronomi.",
         "Il dativo è il caso del complemento di termine: risponde a Wem? (a chi?).",
         "Gli articoli cambiano: der -> dem, die -> der, das -> dem; al plurale den + -n sul sostantivo.",
         "Gli articoli indeterminativi e i possessivi prendono le desinenze del dativo: einem/einer/einem, meinem/meiner/meinem, deinem/deiner/deinem, seinem/seiner/seinem.",
@@ -75,11 +76,11 @@ internal fun unitaA2Dativo(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Ich helfe dem Mann.", "Aiuto l'uomo."),
-        esempioUnita("Das Buch gehört der Frau.", "Il libro appartiene alla donna."),
-        esempioUnita("Wir danken den Kindern.", "Ringraziamo i bambini."),
-        esempioUnita("Das gefällt mir.", "Questo mi piace."),
-        esempioUnita("Ich fahre mit dem Bus.", "Vado in autobus.")
+        esempioUnita("Ich helfe dem Mann.", "Aiuto l'uomo.", "Dativo: dem, der, dem, den + -n. Possessivi: meinem, meiner, meinem, meinen. Pronomi: mir, dir, ihm, ihr, ihm, uns, euch, ihnen."),
+        esempioUnita("Das Buch gehört der Frau.", "Il libro appartiene alla donna.", "Dativo: dem, der, dem, den + -n. Possessivi: meinem, meiner, meinem, meinen. Pronomi: mir, dir, ihm, ihr, ihm, uns, euch, ihnen."),
+        esempioUnita("Wir danken den Kindern.", "Ringraziamo i bambini.", "Dativo: dem, der, dem, den + -n. Possessivi: meinem, meiner, meinem, meinen. Pronomi: mir, dir, ihm, ihr, ihm, uns, euch, ihnen."),
+        esempioUnita("Das gefällt mir.", "Questo mi piace.", "Dativo: dem, der, dem, den + -n. Possessivi: meinem, meiner, meinem, meinen. Pronomi: mir, dir, ihm, ihr, ihm, uns, euch, ihnen."),
+        esempioUnita("Ich fahre mit dem Bus.", "Vado in autobus.", "Dativo: dem, der, dem, den + -n. Possessivi: meinem, meiner, meinem, meinen. Pronomi: mir, dir, ihm, ihr, ihm, uns, euch, ihnen.")
     ),
     errori = listOf(
         erroreUnita(
@@ -190,6 +191,7 @@ internal fun unitaA2Praeteritum(): UnitaGrammatica = unitaGrammatica(
     minuti = 16,
     prerequisiti = listOf("a2-perfekt"),
     regola = listOf(
+        "IL SENSO: il Präteritum è il passato raccontato per iscritto. Nel parlato usi il Perfekt, ma leggendo libri, lettere e notizie lo incontri continuamente.",
         "Il Präteritum è il passato semplice; si usa soprattutto nello scritto, nei racconti e nelle notizie. Nel parlato prevale spesso il Perfekt.",
         "I verbi regolari aggiungono -te alla radice: machen -> machte, arbeiten -> arbeitete.",
         "I verbi irregolari cambiano la radice e prendono le desinenze senza -te: gehen -> ging, lesen -> las, kommen -> kam.",
@@ -223,11 +225,11 @@ internal fun unitaA2Praeteritum(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Ich war gestern im Kino.", "Ieri ero al cinema."),
-        esempioUnita("Wir hatten keine Zeit.", "Non avevamo tempo."),
-        esempioUnita("Er ging nach Berlin.", "Andò a Berlino."),
-        esempioUnita("Sie las das Buch.", "Lei lesse il libro."),
-        esempioUnita("Ich konnte nicht kommen.", "Non potevo venire.")
+        esempioUnita("Ich war gestern im Kino.", "Ieri ero al cinema.", "Regolari: radice + te. Irregolari: nuova radice + desinenze. sein: war, haben: hatte."),
+        esempioUnita("Wir hatten keine Zeit.", "Non avevamo tempo.", "Regolari: radice + te. Irregolari: nuova radice + desinenze. sein: war, haben: hatte."),
+        esempioUnita("Er ging nach Berlin.", "Andò a Berlino.", "Regolari: radice + te. Irregolari: nuova radice + desinenze. sein: war, haben: hatte."),
+        esempioUnita("Sie las das Buch.", "Lei lesse il libro.", "Regolari: radice + te. Irregolari: nuova radice + desinenze. sein: war, haben: hatte."),
+        esempioUnita("Ich konnte nicht kommen.", "Non potevo venire.", "Regolari: radice + te. Irregolari: nuova radice + desinenze. sein: war, haben: hatte.")
     ),
     errori = listOf(
         erroreUnita(
@@ -340,6 +342,7 @@ internal fun unitaA2Riflessivi(): UnitaGrammatica = unitaGrammatica(
     minuti = 14,
     prerequisiti = listOf("a1-akkusativ"),
     regola = listOf(
+        "IL SENSO: nei verbi riflessivi l'azione ricade su chi la fa. In italiano dici «mi lavo», in tedesco aggiungi il pronome mich, dich, sich.",
         "I verbi riflessivi hanno un pronome che rimanda al soggetto: mich, dich, sich, uns, euch, sich.",
         "La maggior parte dei riflessivi usa il pronome all'accusativo; alcuni verbi vogliono il dativo: Ich wasche mir die Hände.",
         "Verbi frequenti: sich freuen, sich interessieren für, sich waschen, sich treffen, sich beeilen, sich erholen, sich setzen, sich fühlen.",
@@ -374,11 +377,11 @@ internal fun unitaA2Riflessivi(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Ich freue mich auf den Urlaub.", "Non vedo l'ora che arrivino le vacanze."),
-        esempioUnita("Du interessierst dich für Musik.", "Ti interessi di musica."),
-        esempioUnita("Wir treffen uns um 8 Uhr.", "Ci incontriamo alle 8."),
-        esempioUnita("Sie erholt sich im Garten.", "Si riposa in giardino."),
-        esempioUnita("Ich wasche mir die Hände.", "Mi lavo le mani.")
+        esempioUnita("Ich freue mich auf den Urlaub.", "Non vedo l'ora che arrivino le vacanze.", "Riflessivi: mich, dich, sich, uns, euch, sich. Con parti del corpo spesso il dativo: mir."),
+        esempioUnita("Du interessierst dich für Musik.", "Ti interessi di musica.", "Riflessivi: mich, dich, sich, uns, euch, sich. Con parti del corpo spesso il dativo: mir."),
+        esempioUnita("Wir treffen uns um 8 Uhr.", "Ci incontriamo alle 8.", "Riflessivi: mich, dich, sich, uns, euch, sich. Con parti del corpo spesso il dativo: mir."),
+        esempioUnita("Sie erholt sich im Garten.", "Si riposa in giardino.", "Riflessivi: mich, dich, sich, uns, euch, sich. Con parti del corpo spesso il dativo: mir."),
+        esempioUnita("Ich wasche mir die Hände.", "Mi lavo le mani.", "Riflessivi: mich, dich, sich, uns, euch, sich. Con parti del corpo spesso il dativo: mir.")
     ),
     errori = listOf(
         erroreUnita(
@@ -489,6 +492,7 @@ internal fun unitaA2Subordinate(): UnitaGrammatica = unitaGrammatica(
     minuti = 16,
     prerequisiti = listOf("a1-praesens"),
     regola = listOf(
+        "IL SENSO: la frase subordinata dipende da una principale e in tedesco si capovolge: il verbo coniugato va in fondo, dopo tutto il resto.",
         "Nella frase subordinata il verbo coniugato va alla fine: Ich bleibe zu Hause, weil ich krank bin.",
         "Le congiunzioni più comuni sono weil (perché), dass (che), wenn (se/quando), obwohl (sebbene), als (quando, per un evento passato), während (mentre), bevor (prima che), nachdem (dopo che), damit (affinché), ob (se, nelle domande indirette).",
         "Se la subordinata viene prima, la principale comincia dopo la virgola con il verbo: Weil ich krank bin, bleibe ich zu Hause.",
@@ -525,11 +529,11 @@ internal fun unitaA2Subordinate(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Ich bleibe zu Hause, weil ich krank bin.", "Resto a casa perché sono malato."),
-        esempioUnita("Er sagt, dass er keine Zeit hat.", "Dice che non ha tempo."),
-        esempioUnita("Als ich klein war, wohnte ich in Rom.", "Quando ero piccolo, abitavo a Roma."),
-        esempioUnita("Obwohl es regnet, gehen wir spazieren.", "Sebbene piova, andiamo a passeggiare."),
-        esempioUnita("Ich weiß nicht, ob er kommt.", "Non so se viene.")
+        esempioUnita("Ich bleibe zu Hause, weil ich krank bin.", "Resto a casa perché sono malato.", "Subordinata: verbo alla fine. weil, dass, wenn, obwohl, als, während, bevor, nachdem, ob."),
+        esempioUnita("Er sagt, dass er keine Zeit hat.", "Dice che non ha tempo.", "Subordinata: verbo alla fine. weil, dass, wenn, obwohl, als, während, bevor, nachdem, ob."),
+        esempioUnita("Als ich klein war, wohnte ich in Rom.", "Quando ero piccolo, abitavo a Roma.", "Subordinata: verbo alla fine. weil, dass, wenn, obwohl, als, während, bevor, nachdem, ob."),
+        esempioUnita("Obwohl es regnet, gehen wir spazieren.", "Sebbene piova, andiamo a passeggiare.", "Subordinata: verbo alla fine. weil, dass, wenn, obwohl, als, während, bevor, nachdem, ob."),
+        esempioUnita("Ich weiß nicht, ob er kommt.", "Non so se viene.", "Subordinata: verbo alla fine. weil, dass, wenn, obwohl, als, während, bevor, nachdem, ob.")
     ),
     errori = listOf(
         erroreUnita(
@@ -645,6 +649,7 @@ internal fun unitaA2Relative(): UnitaGrammatica = unitaGrammatica(
     minuti = 16,
     prerequisiti = listOf("a2-subordinate"),
     regola = listOf(
+        "IL SENSO: la frase relativa aggiunge un'informazione su un sostantivo («l'uomo che...»). In tedesco si apre con un pronome relativo e il verbo va in fondo.",
         "La frase relativa descrive un sostantivo e si mette tra virgole; il verbo coniugato va alla fine.",
         "Il pronome relativo prende genere e numero dall'antecedente, ma il caso dalla sua funzione nella frase relativa.",
         "Nominativo: der/die/das/die; accusativo: den/die/das/die; dativo: dem/der/dem/denen; genitivo: dessen (maschile/neutro) e deren (femminile/plurale).",
@@ -677,11 +682,11 @@ internal fun unitaA2Relative(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Der Mann, der dort steht, ist mein Chef.", "L'uomo che sta là è il mio capo."),
-        esempioUnita("Das Buch, das ich lese, ist spannend.", "Il libro che leggo è avvincente."),
-        esempioUnita("Die Frau, der ich helfe, ist meine Nachbarin.", "La donna a cui aiuto è la mia vicina."),
-        esempioUnita("Die Kinder, mit denen ich spiele, sind nett.", "I bambini con cui gioco sono simpatici."),
-        esempioUnita("Alles, was er sagt, ist wahr.", "Tutto ciò che dice è vero.")
+        esempioUnita("Der Mann, der dort steht, ist mein Chef.", "L'uomo che sta là è il mio capo.", "Genere e numero dall'antecedente, caso dalla funzione. Verbo alla fine della relativa."),
+        esempioUnita("Das Buch, das ich lese, ist spannend.", "Il libro che leggo è avvincente.", "Genere e numero dall'antecedente, caso dalla funzione. Verbo alla fine della relativa."),
+        esempioUnita("Die Frau, der ich helfe, ist meine Nachbarin.", "La donna a cui aiuto è la mia vicina.", "Genere e numero dall'antecedente, caso dalla funzione. Verbo alla fine della relativa."),
+        esempioUnita("Die Kinder, mit denen ich spiele, sind nett.", "I bambini con cui gioco sono simpatici.", "Genere e numero dall'antecedente, caso dalla funzione. Verbo alla fine della relativa."),
+        esempioUnita("Alles, was er sagt, ist wahr.", "Tutto ciò che dice è vero.", "Genere e numero dall'antecedente, caso dalla funzione. Verbo alla fine della relativa.")
     ),
     errori = listOf(
         erroreUnita(
@@ -797,6 +802,7 @@ internal fun unitaA2Passivo(): UnitaGrammatica = unitaGrammatica(
     minuti = 16,
     prerequisiti = listOf("a2-perfekt"),
     regola = listOf(
+        "IL SENSO: il passivo mette al centro ciò che accade e chi lo subisce, non chi lo fa. In tedesco si forma con werden + participio passato.",
         "Il passivo si forma con werden + Partizip II: Das Haus wird gebaut.",
         "Al Präteritum: Das Haus wurde gebaut. Al Perfekt: Das Haus ist gebaut worden.",
         "L'agente si introduce con von + dativo; lo strumento con mit + dativo: Das Bild wird von dem Künstler gemalt.",
@@ -826,11 +832,11 @@ internal fun unitaA2Passivo(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Das Brot wird jeden Tag gebacken.", "Il pane viene cotto ogni giorno."),
-        esempioUnita("Die Briefe wurden gestern geschrieben.", "Le lettere furono scritte ieri."),
-        esempioUnita("Das Auto ist repariert worden.", "L'auto è stata riparata."),
-        esempioUnita("Hier wird nicht geraucht.", "Qui non si fuma."),
-        esempioUnita("Die Arbeit muss gemacht werden.", "Il lavoro deve essere fatto.")
+        esempioUnita("Das Brot wird jeden Tag gebacken.", "Il pane viene cotto ogni giorno.", "Passivo: werden + Partizip II. Agente: von + dativo. Con modale: ... gemacht werden."),
+        esempioUnita("Die Briefe wurden gestern geschrieben.", "Le lettere furono scritte ieri.", "Passivo: werden + Partizip II. Agente: von + dativo. Con modale: ... gemacht werden."),
+        esempioUnita("Das Auto ist repariert worden.", "L'auto è stata riparata.", "Passivo: werden + Partizip II. Agente: von + dativo. Con modale: ... gemacht werden."),
+        esempioUnita("Hier wird nicht geraucht.", "Qui non si fuma.", "Passivo: werden + Partizip II. Agente: von + dativo. Con modale: ... gemacht werden."),
+        esempioUnita("Die Arbeit muss gemacht werden.", "Il lavoro deve essere fatto.", "Passivo: werden + Partizip II. Agente: von + dativo. Con modale: ... gemacht werden.")
     ),
     errori = listOf(
         erroreUnita(
@@ -944,6 +950,7 @@ internal fun unitaB1Adjektivdeklination(): UnitaGrammatica = unitaGrammatica(
     minuti = 18,
     prerequisiti = listOf("a2-dativo"),
     regola = listOf(
+        "IL SENSO: l'aggettivo davanti al sostantivo prende una desinenza che dice quanto il sostantivo è già determinato; dopo il verbo resta invariato.",
         "L'aggettivo davanti al sostantivo prende una desinenza; dopo il verbo (predicativo) resta invariato: Das Auto ist neu.",
         "Dopo l'articolo determinativo (der/die/das) si usa la declinazione debole: al nominativo singolare -e, negli altri casi spesso -en.",
         "Dopo l'articolo indeterminativo (ein/eine/ein), kein e i possessivi si usa la declinazione mista: il maschile e il neutro al nominativo prendono -er/-es, gli altri casi spesso -en.",
@@ -983,11 +990,11 @@ internal fun unitaB1Adjektivdeklination(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Der alte Mann liest eine Zeitung.", "L'uomo anziano legge un giornale."),
-        esempioUnita("Ich sehe den kleinen Jungen.", "Vedo il cane piccolo."),
-        esempioUnita("Das ist ein guter Roman.", "Questo è un buon film."),
-        esempioUnita("Mit dem neuen Auto fahre ich nach Berlin.", "Con la nuova auto vado a Berlino."),
-        esempioUnita("Kaltes Wasser ist gesund.", "L'acqua fredda è sana.")
+        esempioUnita("Der alte Mann liest eine Zeitung.", "L'uomo anziano legge un giornale.", "Dopo der/die/das: -e/-en. Dopo ein/kein: -er/-e/-es. Senza articolo: desinenza forte."),
+        esempioUnita("Ich sehe den kleinen Jungen.", "Vedo il cane piccolo.", "Dopo der/die/das: -e/-en. Dopo ein/kein: -er/-e/-es. Senza articolo: desinenza forte."),
+        esempioUnita("Das ist ein guter Roman.", "Questo è un buon film.", "Dopo der/die/das: -e/-en. Dopo ein/kein: -er/-e/-es. Senza articolo: desinenza forte."),
+        esempioUnita("Mit dem neuen Auto fahre ich nach Berlin.", "Con la nuova auto vado a Berlino.", "Dopo der/die/das: -e/-en. Dopo ein/kein: -er/-e/-es. Senza articolo: desinenza forte."),
+        esempioUnita("Kaltes Wasser ist gesund.", "L'acqua fredda è sana.", "Dopo der/die/das: -e/-en. Dopo ein/kein: -er/-e/-es. Senza articolo: desinenza forte.")
     ),
     errori = listOf(
         erroreUnita(
@@ -1098,6 +1105,7 @@ internal fun unitaB1Konnektoren(): UnitaGrammatica = unitaGrammatica(
     minuti = 18,
     prerequisiti = listOf("a2-subordinate"),
     regola = listOf(
+        "IL SENSO: i connettori collegano due idee: und aggiunge, aber contrappone, denn spiega. Quelli coordinanti non spostano il verbo dalla seconda posizione.",
         "I connettori coordinanti (und, aber, oder, denn, sondern) non cambiano l'ordine della frase: Ich bleibe zu Hause, denn ich bin krank.",
         "I connettori subordinanti (weil, obwohl, wenn, dass, damit, während, bevor, nachdem) mandano il verbo coniugato alla fine.",
         "I connettivi avverbiali (deshalb, darum, trotzdem, außerdem, sonst, dann) occupano la prima posizione e richiedono il verbo in seconda: Ich bin krank, deshalb bleibe ich im Bett.",
@@ -1128,11 +1136,11 @@ internal fun unitaB1Konnektoren(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Ich bleibe zu Hause, weil ich krank bin.", "Resto a casa perché sono malato."),
-        esempioUnita("Ich bin krank, deshalb bleibe ich im Bett.", "Sono malato, perciò resto a casa."),
-        esempioUnita("Er ist nicht groß, sondern klein.", "Non è alto, ma basso."),
-        esempioUnita("Obwohl es regnet, gehen wir ins Kino.", "Sebbene piova, andiamo al cinema."),
-        esempioUnita("Ich lerne nicht nur Deutsch, sondern auch Spanisch.", "Non imparo solo il tedesco, ma anche lo spagnolo.")
+        esempioUnita("Ich bleibe zu Hause, weil ich krank bin.", "Resto a casa perché sono malato.", "Coordinanti: ordine normale. Subordinanti: verbo alla fine. Avverbiali: verbo in seconda."),
+        esempioUnita("Ich bin krank, deshalb bleibe ich im Bett.", "Sono malato, perciò resto a casa.", "Coordinanti: ordine normale. Subordinanti: verbo alla fine. Avverbiali: verbo in seconda."),
+        esempioUnita("Er ist nicht groß, sondern klein.", "Non è alto, ma basso.", "Coordinanti: ordine normale. Subordinanti: verbo alla fine. Avverbiali: verbo in seconda."),
+        esempioUnita("Obwohl es regnet, gehen wir ins Kino.", "Sebbene piova, andiamo al cinema.", "Coordinanti: ordine normale. Subordinanti: verbo alla fine. Avverbiali: verbo in seconda."),
+        esempioUnita("Ich lerne nicht nur Deutsch, sondern auch Spanisch.", "Non imparo solo il tedesco, ma anche lo spagnolo.", "Coordinanti: ordine normale. Subordinanti: verbo alla fine. Avverbiali: verbo in seconda.")
     ),
     errori = listOf(
         erroreUnita(
@@ -1246,6 +1254,7 @@ internal fun unitaB1Konjunktiv2(): UnitaGrammatica = unitaGrammatica(
     minuti = 18,
     prerequisiti = listOf("a2-praeteritum"),
     regola = listOf(
+        "IL SENSO: il Konjunktiv II è il modo del «come se»: desideri impossibili, ipotesi irreali, richieste di cortesia. Dice che non stai parlando di un fatto reale.",
         "Il Konjunktiv II si usa per ipotesi irreali, desideri e richieste cortesi: Wenn ich Zeit hätte, würde ich kommen.",
         "Per molti verbi si usa würde + infinito: ich würde kommen, du würdest lernen.",
         "I verbi più frequenti hanno forme proprie: sein -> wäre, haben -> hätte, werden -> würde, können -> könnte, müssen -> müsste, dürfen -> dürfte, wissen -> wüsste.",
@@ -1278,11 +1287,11 @@ internal fun unitaB1Konjunktiv2(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Wenn ich Zeit hätte, würde ich kommen.", "Se avessi tempo, verrei."),
-        esempioUnita("Wenn ich reich wäre, würde ich reisen.", "Se fossi ricco, viaggerei."),
-        esempioUnita("Könnten Sie mir bitte helfen?", "Potrebbe aiutarmi, per favore?"),
-        esempioUnita("Ich hätte gerne einen Kaffee.", "Vorrei un caffè."),
-        esempioUnita("Wenn ich das gewusst hätte, wäre ich gekommen.", "Se l'avessi saputo, sarei venuto.")
+        esempioUnita("Wenn ich Zeit hätte, würde ich kommen.", "Se avessi tempo, verrei.", "Coordinanti: ordine normale. Subordinanti: verbo alla fine. Avverbiali: verbo in seconda."),
+        esempioUnita("Wenn ich reich wäre, würde ich reisen.", "Se fossi ricco, viaggerei.", "Coordinanti: ordine normale. Subordinanti: verbo alla fine. Avverbiali: verbo in seconda."),
+        esempioUnita("Könnten Sie mir bitte helfen?", "Potrebbe aiutarmi, per favore?", "Coordinanti: ordine normale. Subordinanti: verbo alla fine. Avverbiali: verbo in seconda."),
+        esempioUnita("Ich hätte gerne einen Kaffee.", "Vorrei un caffè.", "wäre, hätte, würde, könnte, müsste. Periodo ipotetico: Wenn ..., würde ..."),
+        esempioUnita("Wenn ich das gewusst hätte, wäre ich gekommen.", "Se l'avessi saputo, sarei venuto.", "wäre, hätte, würde, könnte, müsste. Periodo ipotetico: Wenn ..., würde ...")
     ),
     errori = listOf(
         erroreUnita(
@@ -1393,6 +1402,7 @@ internal fun unitaB1IndirekteRede(): UnitaGrammatica = unitaGrammatica(
     minuti = 18,
     prerequisiti = listOf("b1-konjunktiv2"),
     regola = listOf(
+        "IL SENSO: il discorso indiretto riferisce le parole di qualcun altro senza citarle. Spesso il verbo prende il Konjunktiv I per dire «questo lo dice lui, non io».",
         "Nel discorso indiretto si riferisce ciò che ha detto qualcun altro senza virgolette; spesso si usa il Konjunktiv I per prendere le distanze dalla notizia.",
         "Konjunktiv I di sein è sei, di haben è habe, di werden è werde, di können è könne, di müssen è müsse.",
         "Per i verbi regolari il Konjunktiv I si forma con la radice + -e: er komme, sie gehe, sie habe.",
@@ -1426,11 +1436,11 @@ internal fun unitaB1IndirekteRede(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Er sagt, er sei müde.", "Dice che è stanco."),
-        esempioUnita("Sie sagt, sie sei beschäftigt.", "Dice che è occupata."),
-        esempioUnita("Der Lehrer sagt, wir müssten mehr lernen.", "L'insegnante dice che dovremmo studiare di più."),
-        esempioUnita("Er fragt, ob ich Zeit habe.", "Chiede se ho tempo."),
-        esempioUnita("Sie fragte, wo ich wohne.", "Chiese dove abito.")
+        esempioUnita("Er sagt, er sei müde.", "Dice che è stanco.", "wäre, hätte, würde, könnte, müsste. Periodo ipotetico: Wenn ..., würde ..."),
+        esempioUnita("Sie sagt, sie sei beschäftigt.", "Dice che è occupata.", "Discorso indiretto: Konjunktiv I. Domande: ob/W-Wort + verbo alla fine."),
+        esempioUnita("Der Lehrer sagt, wir müssten mehr lernen.", "L'insegnante dice che dovremmo studiare di più.", "Discorso indiretto: Konjunktiv I. Domande: ob/W-Wort + verbo alla fine."),
+        esempioUnita("Er fragt, ob ich Zeit habe.", "Chiede se ho tempo.", "Discorso indiretto: Konjunktiv I. Domande: ob/W-Wort + verbo alla fine."),
+        esempioUnita("Sie fragte, wo ich wohne.", "Chiese dove abito.", "Discorso indiretto: Konjunktiv I. Domande: ob/W-Wort + verbo alla fine.")
     ),
     errori = listOf(
         erroreUnita(
@@ -1541,6 +1551,7 @@ internal fun unitaB1Nominalisierung(): UnitaGrammatica = unitaGrammatica(
     minuti = 16,
     prerequisiti = listOf("b1-adjektivdeklination"),
     regola = listOf(
+        "IL SENSO: il tedesco trasforma volentieri verbi e aggettivi in sostantivi (lesen -> das Lesen). Così la frase diventa più densa e più formale.",
         "In tedesco molti verbi e aggettivi diventano nomi; i nomi si scrivono sempre con la maiuscola.",
         "L'infinito sostantivato è sempre neutro: das Essen, das Lernen, das Lesen, das Schlafen.",
         "I suffissi più comuni sono -ung (die Prüfung), -heit (die Freiheit), -keit (die Möglichkeit), -schaft (die Freundschaft), -nis (das Ergebnis), -tum (das Wachstum).",
@@ -1574,11 +1585,11 @@ internal fun unitaB1Nominalisierung(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Das Lernen macht Spaß.", "Imparare è divertente."),
-        esempioUnita("Ich gehe zum Essen.", "Vado a mangiare."),
-        esempioUnita("Beim Lesen höre ich Musik.", "Mentre leggo ascolto musica."),
-        esempioUnita("Die Prüfung war schwierig.", "L'esame è stato difficile."),
-        esempioUnita("Die Entscheidung ist gut.", "La possibilità è buona.")
+        esempioUnita("Das Lernen macht Spaß.", "Imparare è divertente.", "Nomi sempre con la maiuscola. Infinito sostantivato: neutro (das Lernen). Suffissi: -ung, -heit, -keit."),
+        esempioUnita("Ich gehe zum Essen.", "Vado a mangiare.", "Nomi sempre con la maiuscola. Infinito sostantivato: neutro (das Lernen). Suffissi: -ung, -heit, -keit."),
+        esempioUnita("Beim Lesen höre ich Musik.", "Mentre leggo ascolto musica.", "Nomi sempre con la maiuscola. Infinito sostantivato: neutro (das Lernen). Suffissi: -ung, -heit, -keit."),
+        esempioUnita("Die Prüfung war schwierig.", "L'esame è stato difficile.", "Nomi sempre con la maiuscola. Infinito sostantivato: neutro (das Lernen). Suffissi: -ung, -heit, -keit."),
+        esempioUnita("Die Entscheidung ist gut.", "La possibilità è buona.", "Nomi sempre con la maiuscola. Infinito sostantivato: neutro (das Lernen). Suffissi: -ung, -heit, -keit.")
     ),
     errori = listOf(
         erroreUnita(
@@ -1689,6 +1700,7 @@ internal fun unitaB1Genitiv(): UnitaGrammatica = unitaGrammatica(
     minuti = 16,
     prerequisiti = listOf("a2-dativo"),
     regola = listOf(
+        "IL SENSO: il genitivo risponde a «di chi?» (Wessen?) e indica possesso o appartenenza. In pratica è il caso che lega due nomi con «di».",
         "Il genitivo risponde a Wessen? (di chi?) e indica possesso o appartenenza.",
         "Maschile e neutro prendono des + -s/-es: des Mannes, des Kindes; femminile e plurale usano der: der Frau, der Kinder.",
         "Gli articoli indeterminativi e i possessivi diventano eines/einer/eines e meines, deines, seines, ihres, unseres, eures, ihres.",
@@ -1720,11 +1732,11 @@ internal fun unitaB1Genitiv(): UnitaGrammatica = unitaGrammatica(
         )
     ),
     esempi = listOf(
-        esempioUnita("Das ist das Fahrrad meines Bruders.", "Questa è la bicicletta di mio fratello."),
-        esempioUnita("Die Tasche der Lehrerin ist rot.", "La borsa della professoressa è rossa."),
-        esempioUnita("Die Bücher der Kinder sind neu.", "I libri dei bambini sono nuovi."),
-        esempioUnita("Wegen des Wetters bleiben wir zu Hause.", "A causa del tempo restiamo a casa."),
-        esempioUnita("Trotz des Regens gehen wir spazieren.", "Nonostante la pioggia andiamo a passeggiare.")
+        esempioUnita("Das ist das Fahrrad meines Bruders.", "Questa è la bicicletta di mio fratello.", "Nomi sempre con la maiuscola. Infinito sostantivato: neutro (das Lernen). Suffissi: -ung, -heit, -keit."),
+        esempioUnita("Die Tasche der Lehrerin ist rot.", "La borsa della professoressa è rossa.", "Nomi sempre con la maiuscola. Infinito sostantivato: neutro (das Lernen). Suffissi: -ung, -heit, -keit."),
+        esempioUnita("Die Bücher der Kinder sind neu.", "I libri dei bambini sono nuovi.", "Nomi sempre con la maiuscola. Infinito sostantivato: neutro (das Lernen). Suffissi: -ung, -heit, -keit."),
+        esempioUnita("Wegen des Wetters bleiben wir zu Hause.", "A causa del tempo restiamo a casa.", "Nomi sempre con la maiuscola. Infinito sostantivato: neutro (das Lernen). Suffissi: -ung, -heit, -keit."),
+        esempioUnita("Trotz des Regens gehen wir spazieren.", "Nonostante la pioggia andiamo a passeggiare.", "Nomi sempre con la maiuscola. Infinito sostantivato: neutro (das Lernen). Suffissi: -ung, -heit, -keit.")
     ),
     errori = listOf(
         erroreUnita(

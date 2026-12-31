@@ -119,8 +119,17 @@ object LessicoLivelli {
         return (if (sostantivo) "n:" else "w:") + lemma(t)
     }
 
+    /**
+     * Voci del livello ordinate per FREQUENZA d'uso: prima le parole che
+     * tornano in ogni frase, poi le più specifiche. Con [FrequenzaTedesca]
+     * sconosciuta si mantiene l'ordine dell'elenco curato (ordinamento stabile).
+     */
     fun perLivello(livello: String): List<Voce> =
         tutte.filter { it.livello.equals(livello, ignoreCase = true) }
+            .sortedBy { rangoFrequenza(it.tedesco) }
+
+    /** Rango di frequenza della voce (1 = più frequente; [FrequenzaTedesca.NON_CLASSIFICATA] se ignota). */
+    fun rangoFrequenza(tedesco: String): Int = FrequenzaTedesca.rango(tedesco)
 
     fun temi(livello: String? = null): List<String> =
         (if (livello == null) tutte else perLivello(livello))
