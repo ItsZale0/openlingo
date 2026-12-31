@@ -1,8 +1,8 @@
 {
-    "changelog":  "Compiti orali task-based in Esercizi di conversazione: nove situazioni A1/A2/B1 con obiettivo, punti guida, modello audio, registrazione e correzione del tutor; gli errori finiscono nel Quaderno. Misura dei progressi: salva una fotografia delle quattro competenze e confronta prima/dopo in Progressi. Linguaggio più neutro: notifiche e schermate senza pressione da serie, KPI rinominato Giorni attivi.",
+    "changelog":  "Verifica con voce nello shadowing: dopo aver ripetuto la frase, l'app ascolta e confronta le parole riconosciute con il modello, mostrando percentuale di parole centrate e parole da rivedere. In Progressi arriva la ritenzione a 30 giorni calcolata dai log di verifica, con numero di parole verificate: dati solo locali, nessuna telemetria.",
     "minVersionCode":  0,
-    "versionName":  "1.51.37",
-    "versionCode":  360,
-    "apkSha256":  "15702b0cbe0e7417dddea1bbb575bc0668c144585b6de0f957fc71f34902232e",
-    "apkUrl":  "https://github.com/ItsZale0/openlingo/releases/download/v1.51.37/OpenLingo-v1.51.37.apk"
+    "versionName":  "1.51.38",
+    "versionCode":  361,
+    "apkSha256":  "7fcdc5d533889996d0d316c85c7c5ae5fe6ce2c9155b2b20b05eb8d58317466b",
+    "apkUrl":  "https://github.com/ItsZale0/openlingo/releases/download/v1.51.38/OpenLingo-v1.51.38.apk"
 }

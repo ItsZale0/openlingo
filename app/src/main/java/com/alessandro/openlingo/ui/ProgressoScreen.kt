@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -48,6 +49,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.CalcoloProgresso
 import com.alessandro.openlingo.data.CertificazioniUfficiali
 import com.alessandro.openlingo.data.ErroreEntity
+import com.alessandro.openlingo.data.MetricheValidazione
 import com.alessandro.openlingo.data.MisuraProgressi.EsitoMisura
 import com.alessandro.openlingo.data.MisuraProgressi
 import com.alessandro.openlingo.data.ReportInsegnante
@@ -76,6 +78,9 @@ fun ProgressoScreen(vm: OpenLingoViewModel, onIndietro: (() -> Unit)? = null) {
     val errori by vm.errori.collectAsStateWithLifecycle(emptyList())
     val reviews by vm.reviews.collectAsStateWithLifecycle(emptyMap())
     val ritenzione = remember(reviews) { SchedulerRitenzione.ritenzioneMedia(reviews.values) }
+    val log = profilo?.stato?.ripassiLog.orEmpty()
+    val ritenzione30 = remember(log) { MetricheValidazione.ritenzione30Giorni(log) }
+    val coppie30 = remember(log) { MetricheValidazione.numeroCoppie30Giorni(log) }
 
     ScreenScaffold(t("Progresso"), onBack = onIndietro) {
         val pr = p
@@ -123,6 +128,8 @@ fun ProgressoScreen(vm: OpenLingoViewModel, onIndietro: (() -> Unit)? = null) {
             CardMisuraProgressi(
                 pr = pr,
                 misure = profilo?.stato?.misureProgressi.orEmpty(),
+                ritenzione30 = ritenzione30,
+                coppie30 = coppie30,
                 onSalva = { vm.salvaMisuraProgressi() }
             )
 
@@ -348,6 +355,8 @@ private fun CardNumeriChiave(
 private fun CardMisuraProgressi(
     pr: CalcoloProgresso.ProgressoReale?,
     misure: List<EsitoMisura>,
+    ritenzione30: Float?,
+    coppie30: Int,
     onSalva: () -> Unit
 ) {
     Card(
@@ -416,6 +425,30 @@ private fun CardMisuraProgressi(
                 Spacer(Modifier.height(6.dp))
                 Text(
                     t("Una misura salvata: salva un'altra misura più avanti per vedere il confronto."),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            // Ritenzione a 30 giorni (Fase 5): stima locale dai soli log di verifica.
+            Spacer(Modifier.height(10.dp))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Spacer(Modifier.height(8.dp))
+            Text(
+                t("Ritenzione a 30 giorni"),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold
+            )
+            if (ritenzione30 != null) {
+                Text(
+                    "${(ritenzione30 * 100).toInt()}% · $coppie30 " + t("parole verificate") + " · " + t("dati locali"),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (ritenzione30 >= 0.8f) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            } else {
+                Text(
+                    t("Servono verifiche ripetute a distanza di 30 giorni."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

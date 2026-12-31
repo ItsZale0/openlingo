@@ -56,6 +56,8 @@ riportati nella letteratura, non promesse di risultato per il singolo utente.
   copertura e pre-insegnamento delle parole chiave mancanti.
 - **HVPT (implementato in v1.51.35)**: `DiscriminazioneUdito` con 5 profili voce,
   12 prove e ripasso degli errori con voce diversa.
+- **Verifica pronuncia con voce (implementato in v1.51.38)**: confronto token tra
+  frase modello e trascrizione ASR nel passo shadowing, solo feedback formativo.
 - Interleaving delle micro-storie della stessa serie (narrow reading).
 
 ### Fase 4 — Speaking task-based e motivazione
@@ -73,6 +75,9 @@ riportati nella letteratura, non promesse di risultato per il singolo utente.
   e misura del tempo utile, non del tempo di schermo.
 - **Misura pre/post (implementato in v1.51.37)**: `MisuraProgressi`: fotografia
   4 competenze, confronto prima/dopo in Progressi.
+- **Metriche locali di validazione (implementato in v1.51.38)**: ritenzione a 30
+  giorni calcolata dai log di verifica, mostrata in Progressi; nessuna telemetria
+  di rete.
 - Estensione del motore ad altre lingue target riusando il localization layer.
 - Raccolta di dati locali anonimizzati per validare le soglie di calibrazione.
 

@@ -10851,6 +10851,17 @@ object Traduttore {
         "Chiedi l'opinione degli altri" to "Ask the others for their opinion",
         "Rispondi a un'obiezione" to "Respond to an objection",
         "Conferma gli ultimi dettagli" to "Confirm the final details",
+        // Verifica pronuncia (Fase 3) e ritenzione a 30 giorni (Fase 5)
+        "Verifica con voce" to "Check with voice",
+        "Tocca, pronuncia la frase e confronta le parole riconosciute con il modello. È un aiuto, non un voto." to "Tap, say the sentence and compare the recognised words with the model. It's a help, not a grade.",
+        "Ti ascolto…" to "Listening…",
+        "Parole centrate" to "Words matched",
+        "Ben fatto: ritmo e parole ci sono." to "Well done: rhythm and words are there.",
+        "Riascolta e riprova: la voce si scalda." to "Listen again and retry: your voice warms up.",
+        "Riconosciuto: " to "Recognised: ",
+        "Ritenzione a 30 giorni" to "30-day retention",
+        "dati locali" to "local data",
+        "Servono verifiche ripetute a distanza di 30 giorni." to "Needs repeated checks 30 days apart.",
     )
 }
 

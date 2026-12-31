@@ -2,6 +2,10 @@ package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
 
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.animateColorAsState
@@ -93,6 +97,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.Composto
 import com.alessandro.openlingo.data.CoperturaLessicale
@@ -103,6 +108,7 @@ import com.alessandro.openlingo.data.FraseShadowing
 import com.alessandro.openlingo.data.Glossa
 import com.alessandro.openlingo.data.StoriaImmersione
 import com.alessandro.openlingo.data.UnitaGrammatica
+import com.alessandro.openlingo.data.VerificaPronuncia
 import com.alessandro.openlingo.ui.theme.spaziaturaSchermo
 import kotlinx.coroutines.delay
 
@@ -1478,6 +1484,56 @@ private fun PassoShadowing(
     val frase = frasi[indice.coerceIn(0, frasi.size - 1)]
     val fatte = (ripetizioni[indice] ?: 0).coerceAtMost(3)
 
+    // Verifica pronuncia (Fase 3): ascolto locale con SpeechRecognizer,
+    // confronto tollerante delle parole e solo feedback formativo.
+    val context = LocalContext.current
+    val voiceHelper = remember { VoiceHelper(context) }
+    DisposableEffect(Unit) {
+        onDispose { voiceHelper.destroy() }
+    }
+    var inAscolto by remember { mutableStateOf(false) }
+    var esitoVoce by remember(indice) { mutableStateOf<VerificaPronuncia.EsitoPronuncia?>(null) }
+    var erroreVoce by remember(indice) { mutableStateOf<String?>(null) }
+    var trascrizione by remember(indice) { mutableStateOf("") }
+
+    val avviaAscoltoHolder = remember { mutableStateOf<() -> Unit>({}) }
+    val launcher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { concesso ->
+        if (concesso) avviaAscoltoHolder.value()
+    }
+    avviaAscoltoHolder.value = {
+        val concesso = ContextCompat.checkSelfPermission(
+            context, Manifest.permission.RECORD_AUDIO
+        ) == PackageManager.PERMISSION_GRANTED
+        if (!concesso) {
+            launcher.launch(Manifest.permission.RECORD_AUDIO)
+        } else {
+            erroreVoce = null
+            esitoVoce = null
+            inAscolto = true
+            voiceHelper.startListening(
+                onResult = { testo ->
+                    inAscolto = false
+                    trascrizione = testo
+                    esitoVoce = VerificaPronuncia.confronto(frase.tedesco, testo)
+                },
+                onStateChange = { stato ->
+                    if (stato == VoiceState.ERROR) {
+                        inAscolto = false
+                        erroreVoce = voiceHelper.errorMessage ?: t("Non ho capito, riprova")
+                    }
+                }
+            )
+        }
+    }
+
+    LaunchedEffect(indice) {
+        voiceHelper.stopListening()
+        inAscolto = false
+        erroreVoce = null
+    }
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = paddingPasso,
@@ -1635,6 +1691,89 @@ private fun PassoShadowing(
                         Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(if (fatte < 3) "Ho ripetuto (${fatte}/3)" else t("Fatto (3/3)"))
+                    }
+                }
+            }
+        }
+
+        item {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {
+                Column(Modifier.padding(16.dp)) {
+                    Text(
+                        t("Verifica con voce"),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        t("Tocca, pronuncia la frase e confronta le parole riconosciute con il modello. È un aiuto, non un voto."),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    Button(
+                        onClick = { avviaAscoltoHolder.value() },
+                        enabled = !inAscolto,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(if (inAscolto) t("Ti ascolto…") else t("Verifica con voce"))
+                    }
+                    if (inAscolto) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            t("Ti ascolto…"),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    if (erroreVoce != null) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            erroreVoce.orEmpty(),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
+                    val esito = esitoVoce
+                    if (esito != null) {
+                        Spacer(Modifier.height(10.dp))
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            t("Parole centrate") + ": ${esito.percentuale}% (${esito.paroleCentrate}/${esito.paroleTotali})",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold
+                        )
+                        if (esito.mancanti.isNotEmpty()) {
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                t("Da rivedere") + ": " + esito.mancanti.joinToString(", "),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            if (esito.percentuale >= 80) t("Ben fatto: ritmo e parole ci sono.")
+                            else t("Riascolta e riprova: la voce si scalda."),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = if (esito.percentuale >= 80) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    if (trascrizione.isNotBlank()) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            t("Riconosciuto: ") + trascrizione,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 }
             }
