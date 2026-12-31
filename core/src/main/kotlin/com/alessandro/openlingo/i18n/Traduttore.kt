@@ -10928,6 +10928,17 @@ object Traduttore {
         "Recupero" to "Retrieval",
         "Completa ripassi, ascolti o produzioni per vedere il tempo utile." to "Complete reviews, listening tasks or writing tasks to see your useful time.",
         "Descrittori «so fare» raggiunti" to "Can-do descriptors achieved",
+        // Pulizia SDT v1.51.43 — giorni di pratica totali, nessuna pressione di serie
+        "7 giorni di pratica" to "7 days of practice",
+        "30 giorni di pratica" to "30 days of practice",
+        "giorni di pratica. Continua con calma." to "days of practice. Keep going at your own pace.",
+        "giorni di pratica. Ogni giorno conta." to "days of practice. Every day counts.",
+        "giorni di pratica" to "days of practice",
+        "Oltre 500 parole dimostrate. Bel lavoro." to "Over 500 words demonstrated. Great work.",
+        "Un mese di pratica. Sei un esempio!" to "A month of practice. You're an example!",
+        "Una settimana di pratica. Continua così." to "A week of practice. Keep it up!",
+        "Inizia oggi: basta un esercizio." to "Start today: one exercise is enough.",
+        "I ripassi mantengono viva la padronanza." to "Reviews keep your mastery alive.",
     )
 }
 

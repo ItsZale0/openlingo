@@ -300,7 +300,7 @@ object CalcoloPercorsoGiornaliero {
             passi.any { it.urgente } -> t("Oggi conviene concentrarsi sulle aree con il badge Priorità.")
             daRipassare >= 20 -> t("Tante parole da ripassare. Inizia dal ripasso!")
             daRipassare >= 10 -> t("Buon ritmo! Mantieni la costanza.")
-            statistiche.streakGiorni >= 7 -> t("Streak di") + " ${statistiche.streakGiorni} " + t("giorni! Continua con calma.")
+            statistiche.streakGiorni >= 7 -> "${statistiche.streakGiorni} " + t("giorni di pratica. Continua con calma.")
             competenze.grammatica >= 60f && daRipassare == 0 -> t("Prosegui così, stai facendo ottimi progressi.")
             competenze.lessico < 30f -> t("Sei all'inizio del viaggio. Ogni parola conta!")
             else -> t("Buona sessione di studio!")

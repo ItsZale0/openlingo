@@ -69,7 +69,7 @@ import com.alessandro.openlingo.ui.theme.spaziaturaSchermo
  *
  * Struttura:
  *  1. Livello e obiettivo
- *  2. Numeri chiave (parole, verificate, ripassi, accuratezza, streak, minuti)
+ *  2. Numeri chiave (parole, verificate, ripassi, accuratezza, giorni attivi, minuti)
  *  3. Cosa fare adesso (dimensione piu' debole)
  *  4. Le 4 competenze (barre con soglia ufficiale 60%)
  *  5. Produzione scritta (testi, media, trend, evoluzione)
@@ -105,11 +105,10 @@ fun ProgressoScreen(vm: OpenLingoViewModel, onIndietro: (() -> Unit)? = null) {
         ) {
             // ---- Messaggio motivante ----
             val messaggio = when {
-                pr.streakGiorni >= 30 -> t("Un mese di costanza. Sei un esempio!")
-                pr.streakGiorni >= 14 -> t("Due settimane di fila. Il tedesco diventa naturale.")
-                pr.streakGiorni >= 7 -> t("Una settimana intera! Continua così.")
-                pr.streakGiorni >= 3 -> t("Ottimo inizio. La costanza paga.")
+                pr.paroleImparate >= 500 -> t("Oltre 500 parole dimostrate. Bel lavoro.")
                 pr.paroleImparate >= 100 -> t("Hai imparato oltre 100 parole. Bravo!")
+                pr.giorniStudioTotali >= 30 -> t("Un mese di pratica. Sei un esempio!")
+                pr.giorniStudioTotali >= 7 -> t("Una settimana di pratica. Continua così.")
                 else -> t("Ogni passo conta. Continua a studiare!")
             }
             Text(
@@ -199,10 +198,10 @@ private fun CardLivello(pr: CalcoloProgresso.ProgressoReale) {
             Spacer(Modifier.height(8.dp))
             Text(
                 when {
-                    pr.streakGiorni >= 7 -> "${pr.streakGiorni} " + t("giorni di pratica. Con calma.")
-                    pr.streakGiorni >= 3 -> "${pr.streakGiorni} " + t("giorni di pratica. Continua così!")
-                    pr.streakGiorni > 0 -> "${pr.streakGiorni} " + t("giorno di fila. Ogni giorno conta.")
-                    else -> t("Inizia oggi il tuo streak: basta un esercizio.")
+                    pr.giorniStudioTotali >= 20 -> "${pr.giorniStudioTotali} " + t("giorni di pratica. Con calma.")
+                    pr.giorniStudioTotali >= 5 -> "${pr.giorniStudioTotali} " + t("giorni di pratica. Continua così!")
+                    pr.giorniStudioTotali > 0 -> "${pr.giorniStudioTotali} " + t("giorni di pratica. Ogni giorno conta.")
+                    else -> t("Inizia oggi: basta un esercizio.")
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
@@ -335,7 +334,7 @@ private fun CardNumeriChiave(
             }
             Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Kpi(t("Giorni attivi"), "${pr.streakGiorni}g", t("record") + " ${pr.streakRecord}g",
+                Kpi(t("Giorni attivi"), "${pr.giorniStudioTotali}g", t("in totale"),
                     MaterialTheme.colorScheme.tertiary, Modifier.weight(1f))
                 Kpi(t("Studio"), "${pr.minutiStudiati}m", t("minuti stimati"),
                     MaterialTheme.colorScheme.secondary, Modifier.weight(1f))

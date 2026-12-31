@@ -1,8 +1,8 @@
 {
-    "changelog": "Autonomia: nelle impostazioni puoi scegliere il tema di studio (quotidiano, lavoro, viaggi, cultura, tecnologia, salute) e l'AI lo usa per esempi, esercizi e conversazioni. Nei Progressi arriva il tempo utile: stima locale dei minuti di recupero, ascolto e produzione da eventi reali, con i descrittori «so fare» raggiunti.",
+    "changelog": "Pulizia SDT: traguardi e messaggi di Progressi e home parlano di giorni di pratica totali invece di serie consecutive; il KPI Giorni attivi mostra il totale. I dati di serie restano salvati, senza pressione.",
     "minVersionCode": 0,
-    "versionName": "1.51.42",
-    "versionCode": 365,
-    "apkSha256": "ea9a492c30947524e3b0814e4f205adb76607082328033ab27c9b4950cdf00f3",
-    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.42/OpenLingo-v1.51.42.apk"
+    "versionName": "1.51.43",
+    "versionCode": 366,
+    "apkSha256": "c672bbd8483b91d2b562e21877b844b90914f93fdb72dcfcaba319e645b9a506",
+    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.43/OpenLingo-v1.51.43.apk"
 }

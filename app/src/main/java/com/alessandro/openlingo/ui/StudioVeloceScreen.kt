@@ -261,7 +261,7 @@ fun StudioVeloceScreen(
                         IntestazioneHome(
                             saluto = nomeProfilo?.let { t("Ciao") + ", $it" } ?: t("Ciao"),
                             data = pianoOggi?.data.orEmpty(),
-                            streakGiorni = pr?.streakGiorni ?: 0
+                            giorniStudioTotali = pr?.giorniStudioTotali ?: 0
                         )
                     }
 
@@ -451,7 +451,7 @@ fun StudioVeloceScreen(
 private fun IntestazioneHome(
     saluto: String,
     data: String,
-    streakGiorni: Int
+    giorniStudioTotali: Int
 ) {
     Column(Modifier.fillMaxWidth()) {
         Text(
@@ -464,7 +464,7 @@ private fun IntestazioneHome(
         Text(
             listOfNotNull(
                 data.takeIf { it.isNotBlank() },
-                if (streakGiorni > 0) "$streakGiorni " + t("giorni di fila") else null
+                if (giorniStudioTotali > 0) "$giorniStudioTotali " + t("giorni di pratica") else null
             ).joinToString(" · "),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant

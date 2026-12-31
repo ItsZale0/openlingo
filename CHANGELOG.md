@@ -2,6 +2,11 @@
 
 All notable changes to OpenLingo are documented here. Release tags: https://github.com/ItsZale0/openlingo/tags
 
+## v1.51.43 — 2026-12-31
+
+### Pulizia SDT
+- Pulizia SDT: i traguardi e i messaggi dei Progressi e della home parlano di giorni di pratica totali invece di serie consecutive; il KPI Giorni attivi mostra il totale. Dati di serie conservati, nessuna pressione.
+
 ## v1.51.42 — 2026-12-31
 
 ### Fase 4 e Fase 5

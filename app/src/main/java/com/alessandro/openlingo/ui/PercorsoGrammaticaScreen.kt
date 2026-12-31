@@ -207,7 +207,7 @@ fun PercorsoGrammaticaScreen(
                     Spacer(Modifier.height(Spaziature.xs))
                     Text(
                         "${GrammaticaSyllabus.unita.size} " + t("unità disponibili: dalle basi A0 alle strutture B1.") + " " +
-                            t("Continua con i ripassi per non perdere la padronanza."),
+                            t("I ripassi mantengono viva la padronanza."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

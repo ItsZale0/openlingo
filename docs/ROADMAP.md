@@ -73,7 +73,9 @@ riportati nella letteratura, non promesse di risultato per il singolo utente.
 - **Compiti orali task-based (implementato in v1.51.37)**: `CompitiOrale`: 9 compiti
   A1/A2/B1, registrazione + correzione AI, errori nel Quaderno.
 - **Audit SDT (implementato in v1.51.37)**: rimosso linguaggio di pressione da
-  notifiche e UI, streak -> giorni attivi.
+  notifiche e UI, streak -> giorni attivi; ulteriore pulizia in v1.51.43:
+  traguardi e messaggi senza serie/di fila, KPI Giorni attivi sul totale; dati
+  di streak conservati.
 - **Persistenza roleplay, voice chat e autovalutazioni (implementato in v1.51.39)**:
   conversazioni per scenario/speaking ripristinate alla riapertura, correzione
   finale della conversazione vocale e autovalutazioni orali salvate nel profilo.
