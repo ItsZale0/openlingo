@@ -1,8 +1,8 @@
 {
-  "versionCode": 356,
-  "versionName": "1.51.33",
-  "changelog": "Calibrazione 85%: la difficoltà degli esercizi di grammatica si adatta all'accuratezza recente (più sfida se vai sopra il 95%, più aiuto se scendi sotto il 70%). Nuovi traguardi A1/A2/B1 nella verifica: cosa sai fare e se l'hai superato. Le immersioni scelgono l'episodio in base alle parole che conosci già (copertura ≥95%). Aggiunta la roadmap didattica basata sulla ricerca.",
+  "versionCode": 357,
+  "versionName": "1.51.34",
+  "changelog": "Calibrazione 85% estesa anche alla lezione rapida. Nuovo traguardo di livello multi-competenza nella schermata Progressi: superato quando lessico, grammatica, comprensione e produzione sono tutti sopra il 60%. Immersione più precisa: pre-insegnamento solo delle parole non ancora note, copertura reale visibile e scelta dell'episodio basata sulle parole già dimostrate. Ripasso basato sulla ritenzione: gli intervalli crescono in base alla facilità del ricordo, dopo un errore si accorciano senza azzerare tutto, tetto a 365 giorni.",
   "minVersionCode": 0,
-  "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.33/OpenLingo-v1.51.33.apk",
-  "apkSha256": "d72abb2c63ec68e7c562c2d779510b78cffdff92f50b3ece4d609b23463ebfd2"
+  "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.34/OpenLingo-v1.51.34.apk",
+  "apkSha256": "4515a65a8fd45aa12ea37be2d71441cf95a5bece85113e8dd9eb107bca06780c"
 }

@@ -49,6 +49,7 @@ import com.alessandro.openlingo.data.CalcoloProgresso
 import com.alessandro.openlingo.data.CertificazioniUfficiali
 import com.alessandro.openlingo.data.ErroreEntity
 import com.alessandro.openlingo.data.ReportInsegnante
+import com.alessandro.openlingo.data.ValutazioneTraguardo
 import com.alessandro.openlingo.data.local.ProfiloUtente
 import com.alessandro.openlingo.ui.theme.dimensioneContenuto
 import com.alessandro.openlingo.ui.theme.spaziaturaSchermo
@@ -106,6 +107,9 @@ fun ProgressoScreen(vm: OpenLingoViewModel, onIndietro: (() -> Unit)? = null) {
 
             // ---- 1. Livello ----
             CardLivello(pr)
+
+            // ---- 1b. Traguardo didattico del livello corrente ----
+            CardTraguardoLivello(pr)
 
             // ---- 2. Numeri chiave ----
             CardNumeriChiave(pr)
@@ -217,6 +221,51 @@ private fun CardLivello(pr: CalcoloProgresso.ProgressoReale) {
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary
                 )
+            }
+        }
+    }
+}
+
+/**
+ * Traguardo interno del livello corrente: le 4 competenze della schermata,
+ * valutate contro la soglia ufficiale del 60%. Non mostra nulla per A0/B2/C1/C2.
+ */
+@Composable
+private fun CardTraguardoLivello(pr: CalcoloProgresso.ProgressoReale) {
+    ValutazioneTraguardo.valuta(pr.livello, pr.competenze)?.let { esito ->
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.medium,
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+        ) {
+            Column(Modifier.fillMaxWidth().padding(12.dp)) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        t("Traguardo") + " " + pr.livello.codiceBreve(),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Text(
+                        if (esito.superato) t("Superato") else t("Da consolidare"),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = if (esito.superato) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.error
+                    )
+                }
+                if (esito.competenzeMancanti.isNotEmpty()) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        t("Competenze mancanti") + ": " +
+                            esito.competenzeMancanti.joinToString(", ") { t(it) },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
             }
         }
     }

@@ -26,8 +26,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import java.util.concurrent.TimeUnit
-import kotlin.math.max
 import kotlin.comparisons.compareBy
 import com.alessandro.openlingo.data.local.PianoEntity
 import com.alessandro.openlingo.data.local.ProgressoFeedEntity
@@ -470,27 +468,9 @@ class WordRepository(
     suspend fun answer(wordId: String, knewIt: Boolean) = withContext(io) {
         val reviews = _reviews.value.toMutableMap()
         val r = reviews[wordId] ?: return@withContext
+        val now = System.currentTimeMillis()
 
-        val updated = if (knewIt) {
-            val next = INTERVALS.getOrElse(r.repetitions) { INTERVALS.last() }
-            r.copy(
-                repetitions = r.repetitions + 1,
-                intervalDays = next,
-                easeFactor = (r.easeFactor + 0.05f).coerceAtMost(3.0f),
-                dueAt = System.currentTimeMillis() + TimeUnit.DAYS.toMillis(next.toLong()),
-                lastReviewedAt = System.currentTimeMillis()
-            )
-        } else {
-            r.copy(
-                repetitions = 0,
-                intervalDays = 1,
-                lapses = r.lapses + 1,
-                easeFactor = max(1.3f, r.easeFactor - 0.2f),
-                dueAt = System.currentTimeMillis() + TimeUnit.DAYS.toMillis(1),
-                lastReviewedAt = System.currentTimeMillis()
-            )
-        }
-        reviews[wordId] = updated
+        reviews[wordId] = SchedulerRitenzione.prossimaRevisione(r, knewIt, now)
         _reviews.value = reviews
         registraRipasso(wordId, knewIt)
         salvaSuProfilo()
@@ -504,25 +484,8 @@ class WordRepository(
     suspend fun registraVerifica(wordId: String, corretta: Boolean) = withContext(io) {
         val reviews = _reviews.value.toMutableMap()
         val r = reviews[wordId] ?: ReviewEntity(wordId = wordId)
-        reviews[wordId] = if (corretta) {
-            val next = INTERVALS.getOrElse(r.repetitions) { INTERVALS.last() }
-            r.copy(
-                repetitions = r.repetitions + 1,
-                intervalDays = next,
-                easeFactor = (r.easeFactor + 0.05f).coerceAtMost(3.0f),
-                dueAt = System.currentTimeMillis() + TimeUnit.DAYS.toMillis(next.toLong()),
-                lastReviewedAt = System.currentTimeMillis()
-            )
-        } else {
-            r.copy(
-                repetitions = 0,
-                intervalDays = 1,
-                lapses = r.lapses + 1,
-                easeFactor = max(1.3f, r.easeFactor - 0.2f),
-                dueAt = System.currentTimeMillis() + TimeUnit.DAYS.toMillis(1),
-                lastReviewedAt = System.currentTimeMillis()
-            )
-        }
+        val now = System.currentTimeMillis()
+        reviews[wordId] = SchedulerRitenzione.prossimaRevisione(r, corretta, now)
         _reviews.value = reviews
         registraRipasso(wordId, corretta, verifica = true)
         salvaSuProfilo()
@@ -539,16 +502,10 @@ class WordRepository(
     suspend fun segnaParoleStudiate(wordIds: List<String>) = withContext(io) {
         if (wordIds.isEmpty()) return@withContext
         val reviews = _reviews.value.toMutableMap()
+        val now = System.currentTimeMillis()
         for (wordId in wordIds) {
             val r = reviews[wordId] ?: ReviewEntity(wordId = wordId)
-            val next = INTERVALS.getOrElse(r.repetitions) { INTERVALS.last() }
-            reviews[wordId] = r.copy(
-                repetitions = r.repetitions + 1,
-                intervalDays = next,
-                easeFactor = (r.easeFactor + 0.05f).coerceAtMost(3.0f),
-                dueAt = System.currentTimeMillis() + TimeUnit.DAYS.toMillis(next.toLong()),
-                lastReviewedAt = System.currentTimeMillis()
-            )
+            reviews[wordId] = SchedulerRitenzione.prossimaRevisione(r, true, now)
         }
         _reviews.value = reviews
         salvaSuProfilo()
@@ -657,7 +614,4 @@ class WordRepository(
         daRimuovere.size
     }
 
-    companion object {
-        val INTERVALS = listOf(1, 3, 7, 16, 35, 75, 150, 300)
-    }
 }

@@ -71,6 +71,39 @@ object CoperturaLessicale {
     ): Float = copertura(storia.frasi.map { it.tedesco }, paroleNote)
 
     /**
+     * Piano di pre-insegnamento dinamico: le glosse della storia ancora sconosciute,
+     * nell'ordine in cui compaiono, fino a [massimo].
+     *
+     * Una glossa è considerata già nota solo se TUTTI i suoi token sono noti:
+     * così una locuzione come "sich freuen" viene riproposta finché non si
+     * conoscono entrambe le parti, e non viene saltata perché si conosce "sich".
+     */
+    fun pianoPreInsegnamento(
+        storia: StoriaImmersione,
+        paroleNote: Collection<String>,
+        massimo: Int = 8
+    ): List<Glossa> {
+        if (massimo <= 0) return emptyList()
+        val note = paroleNote.flatMapTo(HashSet()) { tokenizza(it) }
+        return storia.paroleChiave
+            .filter { g -> !tokenizza(g.parola).all { it in note } }
+            .take(massimo)
+    }
+
+    /**
+     * Copertura della storia dopo aver pre-insegnato [pianoPreInsegnamento]:
+     * i token delle glosse nuove entrano nel lessico noto per questa lettura.
+     */
+    fun coperturaStoriaDopoPreInsegnamento(
+        storia: StoriaImmersione,
+        paroleNote: Collection<String>
+    ): Float {
+        val note = paroleNote.toMutableList()
+        pianoPreInsegnamento(storia, paroleNote).forEach { note += it.parola }
+        return coperturaStoria(storia, note)
+    }
+
+    /**
      * Sceglie l'episodio più adatto al lessico noto:
      * - senza lessico noto ruota gli episodi come [DidatticaImmersione.storiaAttiva];
      * - se almeno un episodio raggiunge [SOGLIA_MINIMA], ruota tra quelli;

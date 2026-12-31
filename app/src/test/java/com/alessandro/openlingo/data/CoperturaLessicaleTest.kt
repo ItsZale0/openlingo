@@ -108,4 +108,68 @@ class CoperturaLessicaleTest {
     fun `lista vuota restituisce null`() {
         assertNull(CoperturaLessicale.storiaAdatta(emptyList(), listOf("der")))
     }
+
+    @Test
+    fun `pianoPreInsegnamento filtra le glosse note e rispetta il massimo`() {
+        val s = storia(
+            1,
+            "Der Hund bellt.",
+            "Die Katze schläft.",
+            "Der Vogel fliegt."
+        ).copy(
+            paroleChiave = listOf(
+                Glossa("der Hund", "il cane"),
+                Glossa("die Katze", "il gatto"),
+                Glossa("der Vogel", "l'uccello"),
+                Glossa("fliegen", "volare")
+            )
+        )
+        assertEquals(
+            listOf("die Katze", "der Vogel", "fliegen"),
+            CoperturaLessicale.pianoPreInsegnamento(s, listOf("der", "hund")).map { it.parola }
+        )
+        assertEquals(
+            listOf("die Katze"),
+            CoperturaLessicale.pianoPreInsegnamento(
+                s,
+                listOf("der", "hund"),
+                massimo = 1
+            ).map { it.parola }
+        )
+        assertEquals(
+            emptyList<Glossa>(),
+            CoperturaLessicale.pianoPreInsegnamento(s, listOf("der", "hund"), massimo = 0)
+        )
+    }
+
+    @Test
+    fun `pianoPreInsegnamento non salta una locuzione se manca uno dei token`() {
+        val s = storia(1, "Er freut sich.").copy(
+            paroleChiave = listOf(Glossa("sich freuen", "rallegrarsi"))
+        )
+        assertEquals(
+            listOf("sich freuen"),
+            CoperturaLessicale.pianoPreInsegnamento(s, listOf("sich")).map { it.parola }
+        )
+        assertEquals(
+            emptyList<Glossa>(),
+            CoperturaLessicale.pianoPreInsegnamento(s, listOf("SICH", "freuen"))
+        )
+    }
+
+    @Test
+    fun `coperturaDopoPreInsegnamento non scende e sale con le glosse nuove`() {
+        val s = storia(1, "Der Hund bellt.", "Die Katze schläft.").copy(
+            paroleChiave = listOf(
+                Glossa("der Hund", "il cane"),
+                Glossa("die Katze", "il gatto"),
+                Glossa("bellt", "abbaia"),
+                Glossa("schläft", "dorme")
+            )
+        )
+        val prima = CoperturaLessicale.coperturaStoria(s, listOf("der", "hund"))
+        val dopo = CoperturaLessicale.coperturaStoriaDopoPreInsegnamento(s, listOf("der", "hund"))
+        org.junit.Assert.assertTrue(dopo >= prima)
+        org.junit.Assert.assertEquals(1f, dopo, 0.0001f)
+    }
 }

@@ -100,6 +100,7 @@ import com.alessandro.openlingo.data.DidatticaImmersione
 import com.alessandro.openlingo.data.DomandaComprensione
 import com.alessandro.openlingo.data.FraseImmersione
 import com.alessandro.openlingo.data.FraseShadowing
+import com.alessandro.openlingo.data.Glossa
 import com.alessandro.openlingo.data.StoriaImmersione
 import com.alessandro.openlingo.data.UnitaGrammatica
 import com.alessandro.openlingo.ui.theme.spaziaturaSchermo
@@ -136,13 +137,24 @@ fun DidatticaScreen(
     var giro by rememberSaveable(livello) { mutableIntStateOf(0) }
 
     val parole by vm.parole.collectAsStateWithLifecycle(emptyList())
-    val paroleNote = remember(parole) { parole.map { it.german } }
+    val reviews by vm.reviews.collectAsStateWithLifecycle(emptyMap())
+    // Parole dimostrate (almeno un ripasso riuscito): solo quelle contano
+    // davvero per la copertura e per il pre-insegnamento dinamico. Se non ci
+    // sono ancora review, si usa il vocabolario del profilo senza regressioni.
+    val paroleNote = remember(parole, reviews) {
+        parole.filter { w -> (reviews[w.id]?.repetitions ?: 0) >= 1 }
+            .map { it.german }
+            .ifEmpty { parole.map { it.german } }
+    }
     val storia = remember(livello, giro, paroleNote) {
         CoperturaLessicale.storiaAdatta(
             DidatticaImmersione.storie(livello),
             paroleNote,
             giro
         ) ?: DidatticaImmersione.storiaAttiva(livello, giro)
+    }
+    val pianoPre = remember(storia, paroleNote) {
+        CoperturaLessicale.pianoPreInsegnamento(storia, paroleNote)
     }
     val regole = remember(storia) { DidatticaImmersione.regoleDellaStoria(storia) }
     val miniera = remember(livello, giro) { DidatticaImmersione.frasiNuove(livello, giro) }
@@ -327,6 +339,9 @@ fun DidatticaScreen(
                         )
                         1 -> PassoInput(
                             storia = storia,
+                            pianoPre = pianoPre,
+                            coperturaPercentuale =
+                                (CoperturaLessicale.coperturaStoriaDopoPreInsegnamento(storia, paroleNote) * 100).toInt(),
                             regole = regole,
                             onApriRegola = onVaiAUnitaGrammatica,
                             traduzioniVisibili = traduzioniVisibili,
@@ -738,6 +753,8 @@ private fun RigaTappa(
 @Composable
 private fun PassoInput(
     storia: StoriaImmersione,
+    pianoPre: List<Glossa>,
+    coperturaPercentuale: Int,
     regole: List<UnitaGrammatica>,
     onApriRegola: (String) -> Unit,
     traduzioniVisibili: Boolean,
@@ -828,7 +845,7 @@ private fun PassoInput(
 
         item {
             Text(
-                t("Prima di leggere: tre parole"),
+                t("Prima di leggere: parole chiave"),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold
             )
@@ -838,9 +855,15 @@ private fun PassoInput(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                t("Copertura") + ": $coperturaPercentuale% " + t("di parole note"),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
 
-        itemsIndexed(storia.paroleChiave) { _, g ->
+        itemsIndexed(pianoPre) { _, g ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

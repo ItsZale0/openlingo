@@ -113,6 +113,9 @@ class OpenLingoViewModel(application: Application) : AndroidViewModel(applicatio
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val parole = repo.observeWords()
+    /** Review delle parole: usata per distinguere quelle davvero dimostrate. */
+    val reviews: StateFlow<Map<String, ReviewEntity>> = repo.reviewsFlow
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
     val lezioni = repo.observeLessons()
     val numeriLezioni: StateFlow<List<Int>> = lezioni.map { l -> l.map { it.numero } }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val ultimoSync = repo.observeLastSync()

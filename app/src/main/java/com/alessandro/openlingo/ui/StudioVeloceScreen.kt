@@ -84,6 +84,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.alessandro.openlingo.data.CalibrazioneEsercizi
 import com.alessandro.openlingo.data.CalcoloPercorsoGiornaliero
 import com.alessandro.openlingo.data.EsercizioUnita
 import com.alessandro.openlingo.data.GrammaticaSyllabus
@@ -1173,6 +1174,9 @@ private fun SezioneLezionePercorso(
     var tentativi by rememberSaveable(stato.id) { mutableIntStateOf(0) }
     var seme by rememberSaveable(stato.id) { mutableStateOf(System.currentTimeMillis()) }
     var errori by rememberSaveable(stato.id) { mutableStateOf(listOf<ErroreRisposta>()) }
+    // Esiti del primo tentativo: calibrano la difficoltà della sessione successiva
+    // sulla regola dell'85% (stessa politica di UnitaGrammaticaScreen).
+    var esitiSessione by remember(stato.id, tentativi) { mutableStateOf(listOf<Boolean>()) }
 
     val eserciziAi by vm.eserciziUnitaAi.collectAsStateWithLifecycle()
     val banco = remember(unita.id, eserciziAi[unita.id]) {
@@ -1236,6 +1240,7 @@ private fun SezioneLezionePercorso(
             else -> GrammaticaSyllabus.rispostaTestoCorretta(e, testo)
         }
         verificato = true
+        esitiSessione = esitiSessione + giusto
         FeedbackSensoriale.segna(contestoFeedback, giusto, suoniAttivi)
         if (giusto) {
             corrette += 1
@@ -1256,6 +1261,20 @@ private fun SezioneLezionePercorso(
         } else {
             indice = totale
             vm.salvaProgressoLezione(stato.id, totale, corrette, totale, completata = true)
+            val (nuovoLivello, esitiAggiornati) = CalibrazioneEsercizi.registra(
+                sessione.rotazione.livelloCalibrato,
+                sessione.rotazione.esitiRecenti,
+                esitiSessione
+            )
+            if (esitiSessione.isNotEmpty()) {
+                vm.aggiornaRotazione(
+                    unita.id,
+                    sessione.rotazione.copy(
+                        livelloCalibrato = nuovoLivello,
+                        esitiRecenti = esitiAggiornati
+                    )
+                )
+            }
             vm.salvaPadronanzaGrammatica(stato.id, corrette, totale)
             vm.completaPassoGiornaliero("grammatica")
         }
