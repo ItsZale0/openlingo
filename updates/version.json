@@ -1,8 +1,8 @@
 {
-  "versionCode": 353,
-  "versionName": "1.51.30",
-  "changelog": "Grammar lessons rewritten to be clear, simple and complete: every unit opens with the meaning first (IL SENSO), annotated examples, typical errors and a memory rule. Vocabulary is now ordered by real usage frequency, and wrong answers return at the end of a lesson with a one-tap Rileggi la regola shortcut.",
+  "versionCode": 354,
+  "versionName": "1.51.31",
+  "changelog": "Feedback di verifica rapido e non punitivo: suoni brevi sintetizzati (due note per la risposta giusta, una nota morbida per quella sbagliata), micro-animazioni sulla card di feedback e nuovo interruttore \"Suoni degli esercizi\" nelle impostazioni. Rispetta le animazioni ridotte del sistema.",
   "minVersionCode": 0,
-  "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.30/OpenLingo-v1.51.30.apk",
-  "apkSha256": "a710914e74d33ac5055f55a4f6a8b7bc098d5f01dcac69d2292ef55d31fd0188"
+  "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.31/OpenLingo-v1.51.31.apk",
+  "apkSha256": "2daca6d84d9bbdfae45d19b6ce7dee66ee149d9e1e60319575a0988148f3adda"
 }

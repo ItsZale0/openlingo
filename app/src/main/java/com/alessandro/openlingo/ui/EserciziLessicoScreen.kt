@@ -2,7 +2,9 @@ package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -64,6 +66,8 @@ fun EserciziLessicoScreen(vm: OpenLingoViewModel, onIndietro: () -> Unit) {
     val stato by vm.sessioneLessico.collectAsStateWithLifecycle(StatoSessioneLessico())
     val context = LocalContext.current
     val tts = rememberTtsHelper(context)
+    val suoniAttivi = ricordaSuoniAttivi(context)
+    val riduciMovimento = ricordaMovimentoRidotto(context)
 
     val esercizio = stato.corrente
 
@@ -71,6 +75,12 @@ fun EserciziLessicoScreen(vm: OpenLingoViewModel, onIndietro: () -> Unit) {
     LaunchedEffect(stato.indice) {
         if (esercizio?.tipo == TipoEsercizioLessico.ASCOLTO) {
             tts.speak(EserciziLessico.tedescoConArticolo(esercizio.parola))
+        }
+    }
+
+    LaunchedEffect(stato.indice, stato.mostrata) {
+        if (stato.mostrata) {
+            FeedbackSensoriale.segna(context, stato.corretta, suoniAttivi)
         }
     }
 
@@ -101,6 +111,7 @@ fun EserciziLessicoScreen(vm: OpenLingoViewModel, onIndietro: () -> Unit) {
                     vm = vm,
                     stato = stato,
                     esercizio = esercizio,
+                    riduciMovimento = riduciMovimento,
                     onAscolta = { tts.speak(EserciziLessico.tedescoConArticolo(esercizio.parola)) }
                 )
             }
@@ -192,6 +203,7 @@ private fun EsercizioCorrente(
     vm: OpenLingoViewModel,
     stato: StatoSessioneLessico,
     esercizio: com.alessandro.openlingo.data.EsercizioLessico,
+    riduciMovimento: Boolean = false,
     onAscolta: () -> Unit
 ) {
     var testo by remember(stato.indice) { mutableStateOf("") }
@@ -306,15 +318,19 @@ private fun EsercizioCorrente(
 
         if (stato.mostrata) {
             Spacer(Modifier.height(16.dp))
+            val coloreFeedback by animateColorAsState(
+                targetValue = if (stato.corretta) {
+                    MaterialTheme.colorScheme.secondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.errorContainer
+                },
+                animationSpec = tween(if (riduciMovimento) 0 else 120)
+            )
             Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = if (stato.corretta) {
-                        MaterialTheme.colorScheme.secondaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.errorContainer
-                    }
-                )
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .feedbackRisposta(stato.mostrata, stato.corretta, riduciMovimento),
+                colors = CardDefaults.cardColors(containerColor = coloreFeedback)
             ) {
                 Column(Modifier.fillMaxWidth().padding(14.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {

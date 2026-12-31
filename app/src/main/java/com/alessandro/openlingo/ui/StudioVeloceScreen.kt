@@ -1144,6 +1144,9 @@ private fun SezioneLezionePercorso(
     onVaiAPercorso: () -> Unit
 ) {
     val unita = stato.lezione.unita
+    val contestoFeedback = LocalContext.current
+    val suoniAttivi = ricordaSuoniAttivi(contestoFeedback)
+    val riduciMovimento = ricordaMovimentoRidotto(contestoFeedback)
 
     // Ogni tentativo usa una sessione DIVERSA: la prima riprende quella salvata
     // (così chiudendo l'app si continua dalla stessa domanda), le successive
@@ -1215,6 +1218,7 @@ private fun SezioneLezionePercorso(
             else -> GrammaticaSyllabus.rispostaTestoCorretta(e, testo)
         }
         verificato = true
+        FeedbackSensoriale.segna(contestoFeedback, giusto, suoniAttivi)
         if (giusto) {
             corrette += 1
         } else {
@@ -1403,6 +1407,7 @@ private fun SezioneLezionePercorso(
             if (verificato) {
                 Spacer(Modifier.height(Spaziature.sm))
                 Surface(
+                    modifier = Modifier.feedbackRisposta(verificato, rispostaGiusta, riduciMovimento),
                     shape = MaterialTheme.shapes.small,
                     color = if (rispostaGiusta) {
                         MaterialTheme.colorScheme.secondaryContainer

@@ -95,6 +95,7 @@ import com.alessandro.openlingo.sync.ImmersioneSeraleWorker
 import com.alessandro.openlingo.sync.NotificheSettings
 import com.alessandro.openlingo.sync.LinguaSettings
 import com.alessandro.openlingo.sync.TemaSettings
+import com.alessandro.openlingo.sync.FeedbackSettings
 import com.alessandro.openlingo.OpenLingoApp
 import com.alessandro.openlingo.ui.theme.dimensioneContenuto
 import com.alessandro.openlingo.ui.theme.spaziaturaSchermo
@@ -276,6 +277,8 @@ fun ImpostazioniScreen(
     val updateState by updater.state.collectAsStateWithLifecycle(UpdateState.Idle)
     val ultimoControllo by updater.ultimoControllo.collectAsStateWithLifecycle("")
     val contestoUpdate = LocalContext.current
+    val suoniVerifica = ricordaSuoniAttivi(contestoUpdate)
+    val impostazioniFeedback = remember(contestoUpdate) { FeedbackSettings(contestoUpdate) }
     val scopeUpdate = rememberCoroutineScope()
     val impostazioniUpdate = remember { UpdateSettings(contestoUpdate) }
     var autoControllo by remember { mutableStateOf(true) }
@@ -475,6 +478,33 @@ fun ImpostazioniScreen(
                         Switch(
                             checked = immersione,
                             onCheckedChange = { attivo -> vm.setDidatticaImmersione(attivo) }
+                        )
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
+
+                // --- FEEDBACK RAPIDO (suoni di verifica) ---
+                SettingsExpandableSection(
+                    title = t("Feedback rapido"),
+                    description = t("Un suono breve conferma la risposta; nessuna penalità, nessun blocco.")
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(t("Suoni degli esercizi"), style = MaterialTheme.typography.bodyMedium)
+                            Text(
+                                t("Due note se giusta, una nota dolce se da ripassare"),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Switch(
+                            checked = suoniVerifica,
+                            onCheckedChange = { attivo ->
+                                scopeUpdate.launch { impostazioniFeedback.setSuoniAttivi(attivo) }
+                            }
                         )
                     }
                 }

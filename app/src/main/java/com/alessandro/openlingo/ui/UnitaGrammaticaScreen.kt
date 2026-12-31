@@ -27,7 +27,9 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.tween
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -95,6 +97,7 @@ fun UnitaGrammaticaScreen(
 
     val context = LocalContext.current
     val tts = rememberTtsHelper(context)
+    val suoniAttivi = ricordaSuoniAttivi(context)
 
     var scheda by rememberSaveable(unitaId) { mutableStateOf(0) }
     var indice by rememberSaveable(unitaId) { mutableStateOf(0) }
@@ -191,6 +194,7 @@ fun UnitaGrammaticaScreen(
             GrammaticaSyllabus.rispostaTestoCorretta(e, testo)
         }
         verificato = true
+        FeedbackSensoriale.segna(context, corretto, suoniAttivi)
         if (inRipasso) return
         if (corretto) {
             corrette += 1
@@ -813,6 +817,8 @@ internal fun EsercizioUnitaCard(
     onFeedback: (Boolean) -> Unit = {},
     onRileggiTeoria: (() -> Unit)? = null
 ) {
+    val contestoCard = LocalContext.current
+    val riduciMovimento = ricordaMovimentoRidotto(contestoCard)
     val rispostaCorretta = when (esercizio.tipo) {
         TipoEsercizioGrammatica.SCELTA_MULTIPLA ->
             esercizio.opzioni.getOrNull(esercizio.rispostaCorretta).orEmpty()
@@ -983,17 +989,20 @@ internal fun EsercizioUnitaCard(
 
             if (verificato) {
                 Spacer(Modifier.height(Spaziature.sm))
+                val coloreFeedback by animateColorAsState(
+                    targetValue = if (corretto) {
+                        MaterialTheme.colorScheme.primaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.errorContainer
+                    },
+                    animationSpec = tween(if (riduciMovimento) 0 else 120)
+                )
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .animateContentSize(),
-                    colors = CardDefaults.cardColors(
-                        containerColor = if (corretto) {
-                            MaterialTheme.colorScheme.primaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.errorContainer
-                        }
-                    )
+                        .animateContentSize()
+                        .feedbackRisposta(verificato, corretto, riduciMovimento),
+                    colors = CardDefaults.cardColors(containerColor = coloreFeedback)
                 ) {
                     Column(Modifier.padding(Spaziature.sm)) {
                         Text(
