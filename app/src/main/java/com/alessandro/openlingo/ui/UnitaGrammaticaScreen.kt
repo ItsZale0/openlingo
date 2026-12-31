@@ -57,6 +57,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
@@ -920,7 +921,11 @@ internal fun EsercizioUnitaCard(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(vertical = 3.dp)
-                            .clickable(enabled = !verificato) { onScelta(i) },
+                            .clickable(
+                                enabled = !verificato,
+                                onClickLabel = t("Seleziona risposta"),
+                                role = Role.Button
+                            ) { onScelta(i) },
                         shape = MaterialTheme.shapes.large,
                         colors = CardDefaults.cardColors(containerColor = colore),
                         border = BorderStroke(
@@ -968,7 +973,7 @@ internal fun EsercizioUnitaCard(
                             )
                             IconButton(
                                 onClick = { onAscolta(opzione) },
-                                modifier = Modifier.size(32.dp)
+                                modifier = Modifier.size(48.dp)
                             ) {
                                 Icon(
                                     Icons.AutoMirrored.Filled.VolumeUp,

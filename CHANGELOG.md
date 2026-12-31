@@ -2,6 +2,11 @@
 
 All notable changes to OpenLingo are documented here. Release tags: https://github.com/ItsZale0/openlingo/tags
 
+## v1.51.44 — 2026-12-31
+
+### Accessibilità
+- Accessibilità: nuova preferenza Riduci animazioni nelle impostazioni (in aggiunta all'impostazione di sistema) che azzera transizioni di navigazione e animazioni di feedback; target tattili portati ad almeno 48dp per le icone di navigazione e chiusura; etichette per TalkBack sulle risposte selezionabili.
+
 ## v1.51.43 — 2026-12-31
 
 ### Pulizia SDT

@@ -26,6 +26,8 @@ architecture and observability.
 - Touch targets >= 48dp
 - TalkBack labels and focus order
 - Reduced motion support
+  - Reduced motion: preferenza in-app «Riduci animazioni» + rispetto dell'impostazione di sistema (v1.51.44)
+  - Touch targets >= 48dp e TalkBack: prima passata su icone di navigazione e opzioni selezionabili (v1.51.44)
 
 ## Tranche 5 - Observability
 - Optional external crash reporting (Sentry/Crashlytics)

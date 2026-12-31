@@ -28,8 +28,8 @@ import java.util.concurrent.Executors
  *   non lo è (nessun buzz, nessuna vibrazione, nessun blocco). Il PCM nasce da
  *   [ToniFeedback] e viene riprodotto in background, senza mai bloccare la UI.
  * - Movimento: una pulsazione minima sul successo, un piccolo scuotimento
- *   orizzontale sull'errore, entrambi < 200 ms e disattivati se il sistema ha
- *   le animazioni ridotte.
+ *   orizzontale sull'errore, entrambi < 200 ms e disattivati se le animazioni
+ *   sono ridotte (preferenza in-app o impostazione di sistema).
  */
 object FeedbackSensoriale {
 
@@ -103,19 +103,29 @@ fun ricordaSuoniAttivi(context: Context): Boolean {
     return attivi
 }
 
-/** True se il sistema ha disattivato o rallentato a zero le animazioni. */
+/**
+ * True se le animazioni vanno ridotte: preferenza in-app «Riduci animazioni»
+ * oppure impostazione di sistema che azzera la durata delle animazioni.
+ */
 @Composable
-fun ricordaMovimentoRidotto(context: Context): Boolean = remember(context.applicationContext) {
-    runCatching {
-        Settings.Global.getFloat(
-            context.contentResolver,
-            Settings.Global.ANIMATOR_DURATION_SCALE,
-            1f
-        ) == 0f
-    }.getOrDefault(false)
+fun ricordaMovimentoRidotto(context: Context): Boolean {
+    val impostazioni = remember(context.applicationContext) {
+        FeedbackSettings(context.applicationContext)
+    }
+    val ridottoInApp by impostazioni.movimentoRidotto.collectAsStateWithLifecycle(false)
+    val ridottoSistema = remember(context.applicationContext) {
+        runCatching {
+            Settings.Global.getFloat(
+                context.contentResolver,
+                Settings.Global.ANIMATOR_DURATION_SCALE,
+                1f
+            ) == 0f
+        }.getOrDefault(false)
+    }
+    return ridottoInApp || ridottoSistema
 }
 
-/** Micro-mozione sulla card di feedback: rapida, discreta, rispettosa del sistema. */
+/** Micro-mozione sulla card di feedback: rapida, discreta, rispettosa della preferenza e del sistema. */
 @Composable
 fun Modifier.feedbackRisposta(
     verificato: Boolean,

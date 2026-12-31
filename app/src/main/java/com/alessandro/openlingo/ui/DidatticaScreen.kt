@@ -9,6 +9,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -514,6 +516,7 @@ private fun IntestazioneSessione(
                         i == tappa -> MaterialTheme.colorScheme.primary
                         else -> MaterialTheme.colorScheme.outlineVariant
                     },
+                    animationSpec = if (ricordaMovimentoRidotto(LocalContext.current)) snap() else tween(),
                     label = "segmento$i"
                 )
                 Box(
@@ -1175,7 +1178,11 @@ private fun SchedaDomanda(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp))
                         .background(sfondo)
-                        .clickable(enabled = scelta == null) { onScegli(i) }
+                        .clickable(
+                            enabled = scelta == null,
+                            onClickLabel = t("Seleziona risposta"),
+                            role = Role.Button
+                        ) { onScegli(i) }
                         .padding(horizontal = 10.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {

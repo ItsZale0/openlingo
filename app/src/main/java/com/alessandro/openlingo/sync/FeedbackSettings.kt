@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.map
 
 private val Context.feedbackStore by preferencesDataStore(name = "feedback_settings")
 
-/** Preferenze del feedback rapido di verifica (suoni, senza penalità). */
+/** Preferenze del feedback rapido di verifica (suoni, preferenza movimento ridotto, senza penalità). */
 class FeedbackSettings(private val context: Context) {
 
     val suoniAttivi: Flow<Boolean> = context.feedbackStore.data
@@ -19,7 +19,16 @@ class FeedbackSettings(private val context: Context) {
         context.feedbackStore.edit { it[SUONI_ATTIVI] = attivo }
     }
 
+    /** Preferenza in-app «Riduci animazioni», in aggiunta all'impostazione di sistema. */
+    val movimentoRidotto: Flow<Boolean> = context.feedbackStore.data
+        .map { it[MOVIMENTO_RIDOTTO] ?: false }
+
+    suspend fun setMovimentoRidotto(attivo: Boolean) {
+        context.feedbackStore.edit { it[MOVIMENTO_RIDOTTO] = attivo }
+    }
+
     companion object {
         val SUONI_ATTIVI = booleanPreferencesKey("suoni_verifica_attivi")
+        val MOVIMENTO_RIDOTTO = booleanPreferencesKey("movimento_ridotto")
     }
 }

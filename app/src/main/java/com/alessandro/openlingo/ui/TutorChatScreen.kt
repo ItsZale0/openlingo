@@ -184,7 +184,7 @@ fun TutorChatScreen(vm: OpenLingoViewModel, onIndietro: (() -> Unit)? = null) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     if (onIndietro != null) {
-                        IconButton(onClick = onIndietro, modifier = Modifier.size(40.dp)) {
+                        IconButton(onClick = onIndietro, modifier = Modifier.size(48.dp)) {
                             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = t("Indietro"))
                         }
                         Spacer(Modifier.width(4.dp))

@@ -10939,6 +10939,10 @@ object Traduttore {
         "Una settimana di pratica. Continua così." to "A week of practice. Keep it up!",
         "Inizia oggi: basta un esercizio." to "Start today: one exercise is enough.",
         "I ripassi mantengono viva la padronanza." to "Reviews keep your mastery alive.",
+        // Accessibilità v1.51.44 — preferenza movimento ridotto e TalkBack
+        "Riduci animazioni" to "Reduce animations",
+        "Riduce le animazioni di navigazione e feedback, oltre all'impostazione di sistema." to "Reduces navigation and feedback animations, in addition to the system setting.",
+        "Seleziona risposta" to "Select answer",
     )
 }
 

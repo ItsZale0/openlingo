@@ -228,7 +228,7 @@ fun TutorBubble(vm: OpenLingoViewModel) {
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
-                                IconButton(onClick = { aperto = false }, modifier = Modifier.size(40.dp)) {
+                                IconButton(onClick = { aperto = false }, modifier = Modifier.size(48.dp)) {
                                     Icon(
                                         Icons.Filled.Close,
                                         contentDescription = t("Chiudi"),
@@ -295,7 +295,7 @@ fun TutorBubble(vm: OpenLingoViewModel) {
                                 IconButton(
                                     onClick = { invia(input.text) },
                                     enabled = !caricamento && input.text.isNotBlank(),
-                                    modifier = Modifier.size(44.dp)
+                                    modifier = Modifier.size(48.dp)
                                 ) {
                                     Icon(
                                         Icons.AutoMirrored.Filled.Send,

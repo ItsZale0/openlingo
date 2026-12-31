@@ -80,6 +80,8 @@ fun AppNav(
     }
 
     val nav = rememberNavController()
+    val ridotto = ricordaMovimentoRidotto(LocalContext.current)
+    val durata = if (ridotto) 0 else 200
 
     // Prima schermata: caricamento â†’ benvenuto (nessun profilo) â†’ scelta profilo
     // â†’ app. Nessun profilo viene creato automaticamente al primo avvio.
@@ -98,10 +100,10 @@ fun AppNav(
         NavHost(
             navController = nav,
             startDestination = "studio",
-            enterTransition = { fadeIn(animationSpec = tween(200)) },
-            exitTransition = { fadeOut(animationSpec = tween(200)) },
-            popEnterTransition = { fadeIn(animationSpec = tween(200)) },
-            popExitTransition = { fadeOut(animationSpec = tween(200)) }
+            enterTransition = { fadeIn(animationSpec = tween(durata)) },
+            exitTransition = { fadeOut(animationSpec = tween(durata)) },
+            popEnterTransition = { fadeIn(animationSpec = tween(durata)) },
+            popExitTransition = { fadeOut(animationSpec = tween(durata)) }
         ) {
             composable("studio") {
                 StudioVeloceScreen(

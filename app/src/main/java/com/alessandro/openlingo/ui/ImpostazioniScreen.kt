@@ -260,6 +260,30 @@ private fun SettingsButton(
     ) { content() }
 }
 
+/** Riga con interruttore per le preferenze, etichetta e descrizione sempre visibili. */
+@Composable
+private fun SettingsSwitchRow(
+    titolo: String,
+    descrizione: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(titolo, style = MaterialTheme.typography.bodyMedium)
+            Text(
+                descrizione,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        Switch(checked = checked, onCheckedChange = onCheckedChange)
+    }
+}
+
 @Composable
 internal fun GlassTopBar(title: String) {
     CompactTopBar(title)
@@ -283,6 +307,7 @@ fun ImpostazioniScreen(
     val ultimoControllo by updater.ultimoControllo.collectAsStateWithLifecycle("")
     val contestoUpdate = LocalContext.current
     val suoniVerifica = ricordaSuoniAttivi(contestoUpdate)
+    val movimentoRidotto = ricordaMovimentoRidotto(contestoUpdate)
     val impostazioniFeedback = remember(contestoUpdate) { FeedbackSettings(contestoUpdate) }
     val scopeUpdate = rememberCoroutineScope()
     val impostazioniUpdate = remember { UpdateSettings(contestoUpdate) }
@@ -488,30 +513,28 @@ fun ImpostazioniScreen(
                 }
                 Spacer(Modifier.height(12.dp))
 
-                // --- FEEDBACK RAPIDO (suoni di verifica) ---
+                // --- FEEDBACK RAPIDO (suoni di verifica e movimento ridotto) ---
                 SettingsExpandableSection(
                     title = t("Feedback rapido"),
                     description = t("Un suono breve conferma la risposta; nessuna penalità, nessun blocco.")
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(t("Suoni degli esercizi"), style = MaterialTheme.typography.bodyMedium)
-                            Text(
-                                t("Due note se giusta, una nota dolce se da ripassare"),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                    SettingsSwitchRow(
+                        titolo = t("Suoni degli esercizi"),
+                        descrizione = t("Due note se giusta, una nota dolce se da ripassare"),
+                        checked = suoniVerifica,
+                        onCheckedChange = { attivo ->
+                            scopeUpdate.launch { impostazioniFeedback.setSuoniAttivi(attivo) }
                         }
-                        Switch(
-                            checked = suoniVerifica,
-                            onCheckedChange = { attivo ->
-                                scopeUpdate.launch { impostazioniFeedback.setSuoniAttivi(attivo) }
-                            }
-                        )
-                    }
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    SettingsSwitchRow(
+                        titolo = t("Riduci animazioni"),
+                        descrizione = t("Riduce le animazioni di navigazione e feedback, oltre all'impostazione di sistema."),
+                        checked = movimentoRidotto,
+                        onCheckedChange = { attivo ->
+                            scopeUpdate.launch { impostazioniFeedback.setMovimentoRidotto(attivo) }
+                        }
+                    )
                 }
                 Spacer(Modifier.height(12.dp))
 
