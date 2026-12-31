@@ -1,7 +1,5 @@
 package com.alessandro.openlingo.data
 
-import java.util.Locale
-
 /**
  * Esercizi PRODUTTIVI: lo studente deve scrivere o ricostruire la frase, non
  * scegliere tra quattro opzioni. È il pezzo che mancava per il B1: il
@@ -52,7 +50,7 @@ object RisposteProduttive {
 
     fun normalizza(testo: String): String = testo
         .trim()
-        .lowercase(Locale.GERMAN)
+        .lowercase(LingueTarget.PREDEFINITA.locale)
         .replace("ä", "ae")
         .replace("ö", "oe")
         .replace("ü", "ue")

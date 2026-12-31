@@ -43,9 +43,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.Dialoghi
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.Dialoghi.DialogoAscolto
+import com.alessandro.openlingo.data.LingueTarget
 import com.alessandro.openlingo.data.RotoreEsercizi
 import com.alessandro.openlingo.ui.theme.Spaziature
-import java.util.Locale
 
 /**
  * Dialoghi per l'ascolto: conversazioni realistiche a due voci, con traduzione
@@ -57,7 +57,7 @@ fun DialoghiScreen(
     vm: OpenLingoViewModel? = null,
     onIndietro: () -> Unit = {}
 ) {
-    val tts = rememberTtsHelper(LocalContext.current, Locale.GERMAN)
+    val tts = rememberTtsHelper(LocalContext.current, LingueTarget.PREDEFINITA.locale)
     var aperto by remember { mutableStateOf<DialogoAscolto?>(null) }
     val mostraMedico = vm?.mostraContestoMedico?.collectAsStateWithLifecycle()?.value ?: false
     val contesto = vm?.contestoUtente?.collectAsStateWithLifecycle()?.value ?: ""

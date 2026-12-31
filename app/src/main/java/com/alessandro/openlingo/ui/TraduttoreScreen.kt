@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.alessandro.openlingo.data.LingueTarget
 import com.alessandro.openlingo.ui.theme.dimensioneContenuto
 import com.alessandro.openlingo.ui.theme.spaziaturaSchermo
 import kotlinx.coroutines.Dispatchers
@@ -41,7 +42,7 @@ fun TraduttoreScreen(vm: OpenLingoViewModel) {
     var errore by remember { mutableStateOf<String?>(null) }
 
     val context = LocalContext.current
-    val ttsHelperTedesco = rememberTtsHelper(context, Locale.GERMAN)
+    val ttsHelperTedesco = rememberTtsHelper(context, LingueTarget.PREDEFINITA.locale)
     val ttsHelperItaliano = rememberTtsHelper(context, Locale.ITALIAN)
 
     ScreenScaffold(t("Traduttore")) {

@@ -2,6 +2,13 @@
 
 All notable changes to OpenLingo are documented here. Release tags: https://github.com/ItsZale0/openlingo/tags
 
+## v1.51.41 — 2026-12-31
+
+### Fase 4
+- **Descrittori CEFR «so fare» nei compiti orali**: 3 descrittori can-do per ciascuno dei 9 compiti A1/A2/B1, con autovalutazione («Sì» / «Non ancora») persistita nel profilo senza sanzioni.
+- **Cablaggio LingueTarget completato**: tutti i call site di produzione usano `LingueTarget.PREDEFINITA.locale` al posto di `Locale.GERMAN`.
+- **Pulizia warning**: rimossi i warning di compilazione pre-esistenti (Json ridondante, `URL(String)`, costante di trim memory deprecata, `Modifier.menuAnchor()`).
+
 ## v1.51.40 — 2026-12-31
 
 ### Fase 5

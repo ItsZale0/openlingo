@@ -45,10 +45,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.BancaProduttiva
 import com.alessandro.openlingo.data.EsercizioProduttivo
+import com.alessandro.openlingo.data.LingueTarget
 import com.alessandro.openlingo.data.RisposteProduttive
 import com.alessandro.openlingo.data.TipoProduttivo
 import com.alessandro.openlingo.ui.theme.Spaziature
-import java.util.Locale
 
 /**
  * Esercizi PRODUTTIVI: lo studente scrive o ricostruisce la frase, non sceglie
@@ -61,7 +61,7 @@ fun ProduzioneAttivaScreen(
 ) {
     val profilo by vm.profiloAttivo.collectAsStateWithLifecycle(null)
     val livello = profilo?.stato?.progresso?.livelloCorrente?.codiceBreve() ?: "A1"
-    val tts = rememberTtsHelper(LocalContext.current, Locale.GERMAN)
+    val tts = rememberTtsHelper(LocalContext.current, LingueTarget.PREDEFINITA.locale)
 
     var tipo by remember { mutableStateOf(TipoProduttivo.TRADUZIONE) }
     val esercizi = remember(livello, tipo) {

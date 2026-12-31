@@ -344,7 +344,7 @@ object GrammaticaSyllabus {
     /** Normalizza una risposta libera: spazi, maiuscole, punteggiatura finale. */
     fun normalizza(testo: String): String = testo
         .trim()
-        .lowercase(Locale.GERMAN)
+        .lowercase(LingueTarget.PREDEFINITA.locale)
         .replace(Regex("\\s+"), " ")
         .trim()
         .trimEnd('.', '!', '?', ',', ';', ':')

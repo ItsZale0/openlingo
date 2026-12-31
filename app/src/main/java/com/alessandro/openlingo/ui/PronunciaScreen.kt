@@ -57,10 +57,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.alessandro.openlingo.data.DiscriminazioneUdito
+import com.alessandro.openlingo.data.LingueTarget
 import com.alessandro.openlingo.data.Pronuncia
 import com.alessandro.openlingo.ui.theme.Spaziature
 import java.io.File
-import java.util.Locale
 
 enum class SezionePronuncia(val etichetta: String) {
     COPPIE("Coppie minime"),
@@ -144,7 +144,7 @@ fun PronunciaScreen(
     onIndietro: () -> Unit = {}
 ) {
     val context = LocalContext.current
-    val tts = rememberTtsHelper(context, Locale.GERMAN)
+    val tts = rememberTtsHelper(context, LingueTarget.PREDEFINITA.locale)
     val registratore = remember { RegistratoreAudio(context) }
     var sezione by remember { mutableStateOf(SezionePronuncia.COPPIE) }
     var idAttivo by remember { mutableStateOf<String?>(null) }

@@ -3,7 +3,6 @@ package com.alessandro.openlingo.data.remote
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URI
-import java.net.URL
 
 /**
  * Lettura del feed del corso dal repository GitHub.
@@ -30,7 +29,7 @@ object FeedGithub {
     fun scarica(url: String, etag: String = "", timeoutMs: Int = 20_000): Risposta {
         if (url.isBlank()) return Risposta(0, errore = "URL del feed non configurato")
         return try {
-            val connessione = (URL(url).openConnection() as HttpURLConnection).apply {
+            val connessione = (URI(url).toURL().openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
                 connectTimeout = timeoutMs
                 readTimeout = timeoutMs

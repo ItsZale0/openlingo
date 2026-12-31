@@ -444,7 +444,12 @@ data class ProfiloStato(
     /**
      * Autovalutazione della fluidità orale, per prompt stabile.
      */
-    val autovalutazioniOrale: Map<String, Int> = emptyMap()
+    val autovalutazioniOrale: Map<String, Int> = emptyMap(),
+    /**
+     * Autovalutazione dei descrittori «so fare» dei compiti orali (Fase 4).
+     * Chiave = "idCompito|descrittore", valore = true se raggiunto, false se non ancora.
+     */
+    val descrittoriOrale: Map<String, Boolean> = emptyMap()
 )
 
 /**

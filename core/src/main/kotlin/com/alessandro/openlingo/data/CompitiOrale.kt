@@ -11,6 +11,9 @@ package com.alessandro.openlingo.data
  * visibili le lacune e a rendere efficace la correzione successiva.
  * Gli errori emersi dalla correzione confluiscono nel Quaderno errori
  * per il richiamo dilazionato, non per la sanzione immediata.
+ * I [CompitoOrale.descrittori] traducono l'obiettivo in «so fare» osservabili
+ * (CEFR / Goethe can-do): l'utente li autovaluta dopo il tentativo, senza
+ * alcuna sanzione, per rendere visibile il proprio progresso.
  */
 object CompitiOrale {
 
@@ -21,7 +24,9 @@ object CompitiOrale {
         val scenario: String,
         val obiettivo: String,
         val puntiGuida: List<String>,
-        val fraseModello: String
+        val fraseModello: String,
+        /** Descrittori «so fare» (CEFR / Goethe can-do), 3 per compito. */
+        val descrittori: List<String>
     )
 
     val tutti: List<CompitoOrale> = listOf(
@@ -38,7 +43,12 @@ object CompitiOrale {
                 "Dì cosa fai o studi",
                 "Chiedi il nome all'altro"
             ),
-            fraseModello = "Hallo, ich heiße Anna. Ich komme aus Italien und ich lerne Deutsch. Wie heißt du?"
+            fraseModello = "Hallo, ich heiße Anna. Ich komme aus Italien und ich lerne Deutsch. Wie heißt du?",
+            descrittori = listOf(
+                "So dire il mio nome e da dove vengo",
+                "So chiedere il nome a un'altra persona",
+                "So parlare di cosa faccio o studio"
+            )
         ),
         CompitoOrale(
             id = "orale-a1-2",
@@ -52,7 +62,12 @@ object CompitiOrale {
                 "Ordina qualcosa da mangiare",
                 "Chiedi il conto"
             ),
-            fraseModello = "Entschuldigung, ich hätte gern einen Kaffee und ein Stück Kuchen, bitte. Und bitte die Rechnung!"
+            fraseModello = "Entschuldigung, ich hätte gern einen Kaffee und ein Stück Kuchen, bitte. Und bitte die Rechnung!",
+            descrittori = listOf(
+                "So salutare il cameriere e attirare la sua attenzione",
+                "So ordinare una bevanda e qualcosa da mangiare con gentilezza",
+                "So chiedere il conto"
+            )
         ),
         CompitoOrale(
             id = "orale-a1-3",
@@ -65,7 +80,12 @@ object CompitiOrale {
                 "Chiedi se è lontano",
                 "Ringrazia per l'aiuto"
             ),
-            fraseModello = "Entschuldigung, wo ist der Bahnhof? Ist es weit von hier? — Nein, gehen Sie geradeaus. — Danke schön!"
+            fraseModello = "Entschuldigung, wo ist der Bahnhof? Ist es weit von hier? — Nein, gehen Sie geradeaus. — Danke schön!",
+            descrittori = listOf(
+                "So chiedere dove si trova un luogo",
+                "So chiedere se è lontano",
+                "So ringraziare per le indicazioni ricevute"
+            )
         ),
         // ---- A2: racconto semplice, proposte, problemi quotidiani ----
         CompitoOrale(
@@ -80,7 +100,12 @@ object CompitiOrale {
                 "Dì cosa hai fatto la sera",
                 "Dì com'è stata la giornata"
             ),
-            fraseModello = "Gestern bin ich um sieben Uhr aufgestanden. Dann habe ich bis fünf Uhr gearbeitet. Am Abend habe ich mit Freunden gekocht. Es war ein schöner Tag."
+            fraseModello = "Gestern bin ich um sieben Uhr aufgestanden. Dann habe ich bis fünf Uhr gearbeitet. Am Abend habe ich mit Freunden gekocht. Es war ein schöner Tag.",
+            descrittori = listOf(
+                "So dire a che ora ho fatto qualcosa ieri",
+                "So raccontare le azioni della giornata in ordine",
+                "So dire com'è stata la giornata"
+            )
         ),
         CompitoOrale(
             id = "orale-a2-2",
@@ -94,7 +119,12 @@ object CompitiOrale {
                 "Suggerisci giorno e orario",
                 "Reagisci alla sua risposta"
             ),
-            fraseModello = "Hast du am Samstag Zeit? Wir könnten zusammen wandern gehen. Ich schlage zehn Uhr vor. Passt dir das?"
+            fraseModello = "Hast du am Samstag Zeit? Wir könnten zusammen wandern gehen. Ich schlage zehn Uhr vor. Passt dir das?",
+            descrittori = listOf(
+                "So chiedere a un amico se è libero",
+                "So proporre un'attività e suggerire quando farla",
+                "So reagire a una risposta e accordarmi su un orario"
+            )
         ),
         CompitoOrale(
             id = "orale-a2-3",
@@ -108,7 +138,12 @@ object CompitiOrale {
                 "Precisa quando peggiora",
                 "Chiedi un consiglio"
             ),
-            fraseModello = "Ich habe seit zwei Wochen Rückenschmerzen, besonders morgens. Ich kann nicht lange sitzen. Können Sie mir helfen?"
+            fraseModello = "Ich habe seit zwei Wochen Rückenschmerzen, besonders morgens. Ich kann nicht lange sitzen. Können Sie mir helfen?",
+            descrittori = listOf(
+                "So spiegare che cosa mi fa male",
+                "So dire da quanto tempo ho il disturbo",
+                "So chiedere un consiglio a chi mi aiuta"
+            )
         ),
         // ---- B1: esperienze, opinioni, negoziazione ----
         CompitoOrale(
@@ -123,7 +158,12 @@ object CompitiOrale {
                 "Cos'è andato bene o male",
                 "Cosa hai imparato"
             ),
-            fraseModello = "Letztes Jahr war ich eine Woche in Berlin. Wir haben viele Museen besucht und sind viel zu Fuß gegangen. Das Beste war das Brandenburger Tor. Ich habe gelernt, dass Planung wichtig ist, aber auch spontane Momente zählen."
+            fraseModello = "Letztes Jahr war ich eine Woche in Berlin. Wir haben viele Museen besucht und sind viel zu Fuß gegangen. Das Beste war das Brandenburger Tor. Ich habe gelernt, dass Planung wichtig ist, aber auch spontane Momente zählen.",
+            descrittori = listOf(
+                "So raccontare un viaggio passato con luoghi e tempi",
+                "So descrivere cosa è andato bene o male",
+                "So dire cosa ho imparato dall'esperienza"
+            )
         ),
         CompitoOrale(
             id = "orale-b1-2",
@@ -137,7 +177,12 @@ object CompitiOrale {
                 "Porta uno svantaggio",
                 "Concludi con una proposta"
             ),
-            fraseModello = "Ich finde, dass Homeoffice viele Vorteile hat, vor allem die Flexibilität. Allerdings fehlt manchmal der direkte Austausch mit dem Team. Meiner Meinung nach ist eine Mischung aus Büro und Homeoffice am sinnvollsten."
+            fraseModello = "Ich finde, dass Homeoffice viele Vorteile hat, vor allem die Flexibilität. Allerdings fehlt manchmal der direkte Austausch mit dem Team. Meiner Meinung nach ist eine Mischung aus Büro und Homeoffice am sinnvollsten.",
+            descrittori = listOf(
+                "So enunciare la mia posizione su un tema",
+                "So presentare un vantaggio e uno svantaggio",
+                "So motivare la mia conclusione con una proposta"
+            )
         ),
         CompitoOrale(
             id = "orale-b1-3",
@@ -151,7 +196,12 @@ object CompitiOrale {
                 "Rispondi a un'obiezione",
                 "Conferma gli ultimi dettagli"
             ),
-            fraseModello = "Wir könnten am Samstagabend zusammen kochen. Was haltet ihr davon? Falls der Samstag nicht passt, können wir auf Sonntag ausweichen. Ich bringe den Salat mit — einverstanden?"
+            fraseModello = "Wir könnten am Samstagabend zusammen kochen. Was haltet ihr davon? Falls der Samstag nicht passt, können wir auf Sonntag ausweichen. Ich bringe den Salat mit — einverstanden?",
+            descrittori = listOf(
+                "So proporre data e luogo a un gruppo",
+                "So chiedere l'opinione degli altri e rispondere a un'obiezione",
+                "So confermare il piano comune e gli ultimi dettagli"
+            )
         )
     )
 

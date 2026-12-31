@@ -37,6 +37,15 @@ class CompitiOraleTest {
     }
 
     @Test
+    fun `ogni compito ha 3 descrittori so fare non vuoti e unici`() {
+        CompitiOrale.tutti.forEach { c ->
+            assertEquals("descrittori in ${c.id}", 3, c.descrittori.size)
+            assertTrue("descrittore vuoto in ${c.id}", c.descrittori.all { it.isNotBlank() })
+            assertEquals("descrittori duplicati in ${c.id}", c.descrittori.size, c.descrittori.toSet().size)
+        }
+    }
+
+    @Test
     fun `perLivello restituisce i 3 compiti del livello richiesto`() {
         assertEquals(3, CompitiOrale.perLivello("A1").size)
         assertTrue(CompitiOrale.perLivello("A1").all { it.livello == "A1" })

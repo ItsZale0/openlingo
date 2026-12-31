@@ -1,8 +1,8 @@
 {
-    "changelog": "Progressi: nuovo export locale e anonimo dei dati di calibrazione (unità calibrate, accuratezza media, fascia 80-90%, distribuzione dei livelli) condivisione via JSON, senza nomi né dati personali. Base multi-lingua: lingua target, voce TTS, riconoscimento vocale e prompt del tutor leggono da un unico punto; il tedesco resta la lingua attiva. Changelog riallineato.",
+    "changelog": "Compiti orali: per ogni compito compaiono i descrittori CEFR «so fare» e puoi segnare Sì o Non ancora dopo il tentativo, con autovalutazione salvata nel profilo. Lingua target letta da un unico punto anche nelle schermate di ascolto, traduzione e pronuncia. Pulizia dei warning di compilazione.",
     "minVersionCode": 0,
-    "versionName": "1.51.40",
-    "versionCode": 363,
-    "apkSha256": "cc6c53529144cb769cbc7dded9b9e15ac7b721d93d51049b0c0d3b76a5bb288c",
-    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.40/OpenLingo-v1.51.40.apk"
+    "versionName": "1.51.41",
+    "versionCode": 364,
+    "apkSha256": "6454c8d42cea9808df04e1ead502db75f76c7462e0fab55b8434b2b900c2bf95",
+    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.41/OpenLingo-v1.51.41.apk"
 }

@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
 
 /** Stato dell'operazione di backup, per messaggi onesti all'utente. */
 sealed interface BackupStato {
@@ -42,6 +43,8 @@ class BackupViewModel(application: Application) : AndroidViewModel(application) 
 
     private val app = application as OpenLingoApp
     private val settings = BackupSettings(application)
+    /** Istanza condivisa per leggere i pacchetti di esportazione (evita ricreazioni). */
+    private val jsonFormat = Json { ignoreUnknownKeys = true }
 
     val token: StateFlow<String> = settings.tokenFlow
         .stateIn(viewModelScope, SharingStarted.Eagerly, "")
@@ -236,8 +239,7 @@ class BackupViewModel(application: Application) : AndroidViewModel(application) 
                         val comeBackup = EsportaDati.comeBackup(jsonTesto)
                             ?: error("File di esportazione non leggibile")
                         val temaColore = runCatching {
-                            val p = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
-                                .decodeFromString(EsportaDati.Pacchetto.serializer(), jsonTesto)
+                            val p = jsonFormat.decodeFromString(EsportaDati.Pacchetto.serializer(), jsonTesto)
                             p.temaColore.takeIf { it.isNotBlank() }
                         }.getOrNull()
                         comeBackup to temaColore

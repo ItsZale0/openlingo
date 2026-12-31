@@ -49,6 +49,7 @@ import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedButton
 import com.alessandro.openlingo.ui.theme.AltezzaBottonePrincipale
 import androidx.compose.material3.OutlinedTextField
@@ -197,7 +198,7 @@ private fun <T : Any> DropdownSelector(
         modifier = modifier.fillMaxWidth()
     ) {
         OutlinedTextField(
-            modifier = Modifier.menuAnchor(),
+            modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable),
             readOnly = true,
             value = currentLabel,
             onValueChange = {},

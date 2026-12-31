@@ -66,7 +66,8 @@ riportati nella letteratura, non promesse di risultato per il singolo utente.
   discriminazione uditiva e giro delle immersioni restano nel profilo.
 
 ### Fase 4 — Speaking task-based e motivazione
-- Attività task-based (ordinare, chiedere indicazioni, raccontare un'esperienza)
+- **Compiti orali task-based (implementato in v1.51.37; descrittori CEFR e autovalutazione in v1.51.41)**:
+  attività task-based (ordinare, chiedere indicazioni, raccontare un'esperienza)
   con chatbot AI, prompt di interazione e feedback sui descrittori CEFR.
 - Motivazione SDT: autonomy (scelta del tema), competence (progresso reale),
   relatedness (tono del tutor), senza meccaniche punitive.

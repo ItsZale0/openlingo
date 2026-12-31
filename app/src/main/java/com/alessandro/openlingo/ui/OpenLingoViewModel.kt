@@ -1146,6 +1146,24 @@ class OpenLingoViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    /** Salva l'autovalutazione di un descrittore «so fare» dei compiti orali (senza sanzione). */
+    fun salvaDescrittoreOrale(chiave: String, raggiunto: Boolean) {
+        if (chiave.isBlank()) return
+        viewModelScope.launch {
+            val profilo = profileManager.profiloAttivo() ?: return@launch
+            val esistenti = profilo.stato.descrittoriOrale
+            val nuovo = esistenti + (chiave to raggiunto)
+            val aggiornati = if (nuovo.size > 400) {
+                nuovo.toList().takeLast(399).toMap() + (chiave to raggiunto)
+            } else {
+                nuovo
+            }
+            profileManager.aggiornaStatoAttivo(
+                profilo.stato.copy(descrittoriOrale = aggiornati), immediato = true
+            )
+        }
+    }
+
     /** Salva l'autovalutazione orale (1-5) per un prompt stabile. */
     fun salvaAutovalutazioneOrale(chiave: String, voto: Int) {
         if (voto !in 1..5) return

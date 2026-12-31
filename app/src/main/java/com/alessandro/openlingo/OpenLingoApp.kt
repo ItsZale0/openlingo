@@ -100,6 +100,8 @@ class OpenLingoApp : Application(), Configuration.Provider {
      * Senza questo l'app arrivava a riempire l'heap (256 MB) e moriva con
      * OutOfMemoryError anche per allocazioni da 32 byte.
      */
+    // API 34 ha deprecato TRIM_MEMORY_RUNNING_LOW, ma il valore resta valido: preserva la soglia.
+    @Suppress("DEPRECATION")
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
         if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) {

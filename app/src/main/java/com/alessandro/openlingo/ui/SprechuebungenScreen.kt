@@ -32,7 +32,7 @@ import com.alessandro.openlingo.data.local.FeedbackEntry
 import com.alessandro.openlingo.ui.theme.Spaziature
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.LocalContext
-import java.util.Locale
+import com.alessandro.openlingo.data.LingueTarget
 
 /**
  * Sprechübungen: esercizi di produzione orale. L'utente legge il prompt,
@@ -46,7 +46,7 @@ fun SprechuebungenScreen(
     onIndietro: () -> Unit = {}
 ) {
     val context = LocalContext.current
-    val tts = rememberTtsHelper(context, Locale.GERMAN)
+    val tts = rememberTtsHelper(context, LingueTarget.PREDEFINITA.locale)
     val registratore = remember { RegistratoreAudio(context) }
     val profilo by vm.profiloAttivo.collectAsStateWithLifecycle(null)
     val livello = profilo?.stato?.progresso?.livelloCorrente?.codiceBreve() ?: "A1"
@@ -178,6 +178,10 @@ fun SprechuebungenScreen(
                         risposte = risposte,
                         testoInviato = testoInviato,
                         apiKey = apiKey,
+                        descrittoriSalvati = profilo?.stato?.descrittoriOrale.orEmpty(),
+                        onDescrittore = { chiave, raggiunto ->
+                            vm.salvaDescrittoreOrale(chiave, raggiunto)
+                        },
                         onAvviaRegistrazione = ::avviaRegistrazione,
                         onFermaRegistrazione = ::fermaRegistrazione,
                         onRiproduci = { registratore.ultimoFile?.let { registratore.riproduci(it) } },
@@ -359,6 +363,8 @@ private fun CardCompitoOrale(
     risposte: List<FeedbackEntry>,
     testoInviato: String?,
     apiKey: String,
+    descrittoriSalvati: Map<String, Boolean>,
+    onDescrittore: (String, Boolean) -> Unit,
     onAvviaRegistrazione: () -> Unit,
     onFermaRegistrazione: () -> Unit,
     onRiproduci: () -> Unit,
@@ -417,6 +423,34 @@ private fun CardCompitoOrale(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
+                }
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    t("Cosa so fare"),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+                compito.descrittori.forEach { descrittore ->
+                    val chiave = "${compito.id}|$descrittore"
+                    val salvato = descrittoriSalvati[chiave]
+                    Text(
+                        "• " + t(descrittore),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        FilterChip(
+                            selected = salvato == true,
+                            onClick = { onDescrittore(chiave, true) },
+                            label = { Text(t("Sì"), style = MaterialTheme.typography.labelSmall) }
+                        )
+                        FilterChip(
+                            selected = salvato == false,
+                            onClick = { onDescrittore(chiave, false) },
+                            label = { Text(t("Non ancora"), style = MaterialTheme.typography.labelSmall) }
+                        )
+                    }
                 }
             }
         }

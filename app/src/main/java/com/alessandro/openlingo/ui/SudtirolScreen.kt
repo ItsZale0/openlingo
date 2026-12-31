@@ -32,9 +32,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.alessandro.openlingo.data.LingueTarget
 import com.alessandro.openlingo.data.Sudtirol
 import com.alessandro.openlingo.ui.theme.Spaziature
-import java.util.Locale
 
 enum class SezioneSudtirol(val etichetta: String) {
     VARIANTI("Austriaco"),
@@ -51,7 +51,7 @@ enum class SezioneSudtirol(val etichetta: String) {
 fun SudtirolScreen(
     onIndietro: () -> Unit = {}
 ) {
-    val tts = rememberTtsHelper(LocalContext.current, Locale.GERMAN)
+    val tts = rememberTtsHelper(LocalContext.current, LingueTarget.PREDEFINITA.locale)
     var sezione by remember { mutableStateOf(SezioneSudtirol.VARIANTI) }
 
     ScreenScaffold(t("Alto Adige / Austria"), onBack = onIndietro) {
