@@ -2,6 +2,12 @@
 
 All notable changes to OpenLingo are documented here. Release tags: https://github.com/ItsZale0/openlingo/tags
 
+## v1.51.48 — 2027-01-01
+
+### Test UI Compose su JVM
+- Aggiunta l'infrastruttura di test Compose su JVM con Robolectric (`ui-test-junit4`, `ui-test-manifest`, `androidx.test.ext:junit`) senza modifiche al codice di produzione.
+- Nuova suite `EsercizioUiTest` sui componenti condivisi degli esercizi: callback di click e disabilitazione di `OpzioneRisposta`, assenza di azione click senza callback, separazione tra ascolto e selezione, altezza minima 48dp, lettera e stati Corretta/Errata, intestazione con avanzamento, card domanda e pannello di esito con riduzione del movimento; 752 test verdi, 0 warning.
+
 ## v1.51.47 — 2027-01-01
 
 ### Rifinitura finale

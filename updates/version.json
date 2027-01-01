@@ -1,8 +1,8 @@
 {
-    "changelog": "Rifinitura finale: testi UI visibili con nome della lingua target derivato da LingueTarget tramite tConLingua, preservando le traduzioni inglesi curate; audit dei colori hardcoded completato e target tattile portato a 48dp nella chat vocale.",
+    "changelog": "Infrastruttura per test UI Compose su JVM con Robolectric e copertura dei componenti condivisi degli esercizi (OpzioneRisposta, IntestazioneEsercizio, CardDomandaEsercizio, PannelloEsito): click, disabilitazione, ascolto, altezza minima 48dp, lettere, stati di esito e riduzione del movimento.",
     "minVersionCode": 0,
-    "versionName": "1.51.47",
-    "versionCode": 370,
-    "apkSha256": "63eb14997f661a835f6ed5b92473da6f435e00d02fdc4a16bc620a81f0bd8fd2",
-    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.47/OpenLingo-v1.51.47.apk"
+    "versionName": "1.51.48",
+    "versionCode": 371,
+    "apkSha256": "7b00bf7b9fba71af577e8fbaf16f43b19c37fd1370cf38475f66887011d70188",
+    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.48/OpenLingo-v1.51.48.apk"
 }
