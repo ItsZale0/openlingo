@@ -5,27 +5,23 @@ import com.alessandro.openlingo.i18n.t
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -36,25 +32,34 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.alessandro.openlingo.data.local.DomandaTest
-import com.alessandro.openlingo.data.DeduplicaEsercizi
-import com.alessandro.openlingo.data.remote.EsercizioGenerato
-import com.alessandro.openlingo.ui.theme.Spaziature
-import com.alessandro.openlingo.ui.theme.dimensioneContenuto
-import com.alessandro.openlingo.ui.theme.spaziaturaSchermo
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.alessandro.openlingo.data.remote.TipoEsercizio
-import com.alessandro.openlingo.data.local.toDomandaTest
-import com.alessandro.openlingo.data.local.LivelloCEFR
-import com.alessandro.openlingo.data.local.TipoDomanda
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.launch
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import com.alessandro.openlingo.data.DeduplicaEsercizi
+import com.alessandro.openlingo.data.local.DomandaTest
+import com.alessandro.openlingo.data.local.LivelloCEFR
+import com.alessandro.openlingo.data.local.TipoDomanda
+import com.alessandro.openlingo.data.local.toDomandaTest
+import com.alessandro.openlingo.data.remote.EsercizioGenerato
+import com.alessandro.openlingo.data.remote.TipoEsercizio
+import com.alessandro.openlingo.ui.theme.Spaziature
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** Fasi mutuamente esclusive: il riepilogo non puo' coesistere con una domanda attiva. */
+internal enum class FaseProduzione { CARICAMENTO, VUOTO, DOMANDA, RIEPILOGO }
+
+internal fun faseProduzione(
+    caricato: Boolean,
+    completato: Boolean,
+    elencoSize: Int,
+    indice: Int
+): FaseProduzione = when {
+    !caricato -> FaseProduzione.CARICAMENTO
+    completato -> FaseProduzione.RIEPILOGO
+    elencoSize == 0 -> FaseProduzione.VUOTO
+    indice in 0 until elencoSize -> FaseProduzione.DOMANDA
+    else -> FaseProduzione.CARICAMENTO
+}
+
 @Composable
 fun ProduzioneScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
     val eserciziGen by vm.eserciziGenProduzione.collectAsStateWithLifecycle()
@@ -69,13 +74,14 @@ fun ProduzioneScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
     var risultato by remember { mutableStateOf<Boolean?>(null) }
     var punteggio by remember { mutableIntStateOf(0) }
     var erroreGen by remember { mutableStateOf<String?>(null) }
-    val scope = rememberCoroutineScope()
 
     // Batch SEMPRE fresco: nessun set statico riciclato. Se la generazione fallisce
     // si riusa l'ultimo batch generato dall'AI non ancora completato; se non c'e'
     // nemmeno quello, si mostra l'errore con t("Riprova").
     LaunchedEffect(tentativo) {
         caricato = false
+        completato = false
+        punteggio = 0
         erroreGen = null
         elenco = emptyList()
         vm.caricaEserciziGenerati()
@@ -115,109 +121,100 @@ fun ProduzioneScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
         caricato = true
     }
 
-    // Stato vuoto: la generazione non ha prodotto nulla. Niente fallback statico.
-    if (elenco.isEmpty() && caricato && !completato) {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.padding(12.dp)
-            ) {
-                Text(t("Nessun esercizio generato"), style = MaterialTheme.typography.titleMedium)
+    // Un solo scroll verticale a livello radice: il riepilogo finale deve
+    // scorrere sui display piccoli senza essere tagliato da un Box fillMaxSize.
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(12.dp)
+            .verticalScroll(rememberScrollState()),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        when (faseProduzione(caricato, completato, elenco.size, indice)) {
+            FaseProduzione.CARICAMENTO -> Unit
+
+            // Stato vuoto: la generazione non ha prodotto nulla. Niente fallback statico.
+            FaseProduzione.VUOTO -> {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(t("Nessun esercizio generato"), style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        erroreGen ?: t("Controlla la connessione e riprova."),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Button(onClick = { tentativo++ }) { Text(t("Riprova")) }
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedButton(onClick = onFatto) { Text(t("Torna indietro")) }
+                }
+            }
+
+            FaseProduzione.DOMANDA -> {
+                val domanda = elenco[indice]
+
+                // Spiegazione + pulsanti (solo quando la risposta e' fatta)
+                val mostraSpiegazione = risultato != null
+
+                // Prossimo: salta quelli gia' completati (in banco)
+                val idsCompletati = remember(eserciziGen, domanda.id) {
+                    eserciziGen.filter { it.completato }.map { it.id }.toSet() + domanda.id
+                }
+                val puoiPassare = remember(indice, elenco, idsCompletati) {
+                    var next = indice + 1
+                    while (next < elenco.size && elenco[next].id in idsCompletati) next++
+                    next
+                }
+
+                // Progress + livello: si vede che il quiz e' calibrato sul profilo
+                IntestazioneEsercizio(
+                    indice,
+                    elenco.size,
+                    etichettaDestra = t("Livello ") + " ${livelloUtente.codiceBreve()}"
+                )
+                Spacer(Modifier.height(14.dp))
+
+                // Domanda
+                CardDomandaEsercizio {
+                    Text(
+                        text = domanda.domanda,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                }
                 Spacer(Modifier.height(8.dp))
-                Text(
-                    erroreGen ?: t("Controlla la connessione e riprova."),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.height(12.dp))
-                Button(onClick = { tentativo++ }) { Text(t("Riprova")) }
-                Spacer(Modifier.height(8.dp))
-                OutlinedButton(onClick = onFatto) { Text(t("Torna indietro")) }
-            }
-        }
-    }
 
-    if (caricato && !completato && elenco.isNotEmpty() && indice in elenco.indices) {
-        val domanda = elenco[indice]
-        val totaleGen = eserciziGen.size
+                // Opzioni
+                domanda.opzioni.forEachIndexed { index, opzione ->
+                    val selezionato = rispostaSelezionata == index
+                    OpzioneRisposta(
+                        testo = opzione,
+                        stato = when {
+                            risultato != null && index == domanda.rispostaCorretta -> StatoOpzione.Corretta
+                            risultato != null && selezionato -> StatoOpzione.Errata
+                            else -> StatoOpzione.Normale
+                        },
+                        onClick = {
+                            if (risultato == null) {
+                                rispostaSelezionata = index
+                                risultato = index == domanda.rispostaCorretta
+                                if (risultato == true) punteggio++
+                                vm.segnaEsercizioCompletato(TipoEsercizio.PRODUZIONE, domanda.id)
+                            }
+                        },
+                        enabled = risultato == null
+                    )
+                }
 
-        // Spiegazione + pulsanti (solo quando la risposta e' fatta)
-        val mostraSpiegazione = risultato != null
-
-        // Prossimo: salta quelli gia' completati (in banco)
-        val idsCompletati = remember(eserciziGen, domanda.id) {
-            eserciziGen.filter { it.completato }.map { it.id }.toSet() + domanda.id
-        }
-        var prossimoIdx by remember { mutableIntStateOf(0) }
-        val puoiPassare = remember(indice, elenco, idsCompletati) {
-            var next = indice + 1
-            while (next < elenco.size && elenco[next].id in idsCompletati) next++
-            next
-        }
-
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(12.dp)
-                    .verticalScroll(rememberScrollState()),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-            // Progress + livello: si vede che il quiz e' calibrato sul profilo
-            IntestazioneEsercizio(
-                indice,
-                elenco.size,
-                etichettaDestra = t("Livello ") + " ${livelloUtente.codiceBreve()}"
-            )
-            Spacer(Modifier.height(14.dp))
-
-            // Domanda
-            CardDomandaEsercizio {
-                Text(
-                    text = domanda.domanda,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer
-                )
-            }
-            Spacer(Modifier.height(8.dp))
-
-            // Opzioni
-            domanda.opzioni.forEachIndexed { index, opzione ->
-                val selezionato = rispostaSelezionata == index
-                OpzioneRisposta(
-                    testo = opzione,
-                    stato = when {
-                        risultato != null && index == domanda.rispostaCorretta -> StatoOpzione.Corretta
-                        risultato != null && selezionato -> StatoOpzione.Errata
-                        else -> StatoOpzione.Normale
-                    },
-                    onClick = {
-                        if (risultato == null) {
-                            rispostaSelezionata = index
-                            risultato = index == domanda.rispostaCorretta
-                            if (risultato == true) punteggio++
-                            vm.segnaEsercizioCompletato(TipoEsercizio.PRODUZIONE, domanda.id)
-                        }
-                    },
-                    enabled = risultato == null
-                )
-            }
-
-            // Spiegazione
-            if (mostraSpiegazione) {
-                PannelloEsito(
-                    corretto = risultato == true,
-                    titolo = if (risultato == true) t("Corretto! 🎉") else t("Sbagliato"),
-                    sottotitolo = if (risultato == true) t("Ottimo!") else t("Riprova."),
-                    nota = t(domanda.spiegazione),
-                    anima = true
-                )
+                // Spiegazione
+                if (mostraSpiegazione) {
+                    PannelloEsito(
+                        corretto = risultato == true,
+                        titolo = if (risultato == true) t("Corretto! 🎉") else t("Sbagliato"),
+                        sottotitolo = if (risultato == true) t("Ottimo!") else t("Riprova."),
+                        nota = t(domanda.spiegazione),
+                        anima = true
+                    )
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -226,6 +223,7 @@ fun ProduzioneScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
                         OutlinedButton(
                             onClick = {
                                 vm.eliminaEsercizioGenerato(TipoEsercizio.PRODUZIONE, domanda.id)
+                                if (risultato == true && punteggio > 0) punteggio--
                                 elenco = elenco.filterNot { it.id == domanda.id }
                                 rispostaSelezionata = null
                                 risultato = null
@@ -251,7 +249,10 @@ fun ProduzioneScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
                         }
                     }
                 }
-                // Risultato finale
+            }
+
+            // Risultato finale: solo dopo il completamento, mai durante una domanda.
+            FaseProduzione.RIEPILOGO -> {
                 val punteggioPct = if (elenco.isNotEmpty()) (punteggio * 100 / elenco.size) else 0
                 val errori = elenco.size - punteggio
 

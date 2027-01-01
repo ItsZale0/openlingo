@@ -1,8 +1,8 @@
 {
-    "changelog": "Sopravvivenza dello stato UI alla rotazione e alla ricreazione del processo: ricerche, filtri, selezioni di livello/tipo, menu a tendina e toggle convertiti da remember a rememberSaveable solo per tipi trivialmente salvabili (String, Int, Boolean ed enum), senza cambiare logica di apprendimento, chiamate al ViewModel né testi; aggiunto test Compose di ripristino dello stato.",
+    "changelog": "Corretto il riepilogo finale mostrato durante le domande in ProduzioneScreen: punteggio, percentuale, errori e pulsante Fatto compaiono solo al termine della sessione; audit delle schermate di esercizio su punteggio, stato della risposta e ripristino; aggiunto test di regressione sulle fasi della schermata.",
     "minVersionCode": 0,
-    "versionName": "1.51.49",
-    "versionCode": 372,
-    "apkSha256": "2f38473dc7d41260cd34500798b0b8d7c7f7e56624ed161196e8c360095c488f",
-    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.49/OpenLingo-v1.51.49.apk"
+    "versionName": "1.51.50",
+    "versionCode": 373,
+    "apkSha256": "cd9184ca172479f5ebb3833a5e69423c9d88d7a51006ef75dcc2c04e30b7abd1",
+    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.50/OpenLingo-v1.51.50.apk"
 }

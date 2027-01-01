@@ -2,6 +2,13 @@
 
 All notable changes to OpenLingo are documented here. Release tags: https://github.com/ItsZale0/openlingo/tags
 
+## v1.51.50 — 2027-01-01
+
+### Correzione riepilogo in ProduzioneScreen
+- Risolto il bug per cui il riepilogo finale ("Punteggio", percentuale, "Errori" e pulsante "Fatto") veniva mostrato sotto alla domanda durante le domande attive: le fasi (caricamento, stato vuoto, domanda, riepilogo) sono ora mutuamente esclusive, con il riepilogo e il salvataggio del test solo dopo il completamento.
+- Audit di tutte le schermate di esercizio su punteggio, prima risposta, evidenziazione delle opzioni, ripristino di stato e salvataggio; rimossi stati locali morti e import inutilizzati in ProduzioneScreen, con reset del punteggio su "Riprova" e coerenza del punteggio quando si elimina una domanda già risposta correttamente.
+- Aggiunto test unitario sulle fasi di ProduzioneScreen a presidio della regressione.
+
 ## v1.51.49 — 2027-01-01
 
 ### Sopravvivenza dello stato UI
