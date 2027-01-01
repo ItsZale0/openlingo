@@ -27,9 +27,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.tween
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -38,7 +36,6 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -55,9 +52,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
@@ -861,35 +856,20 @@ internal fun EsercizioUnitaCard(
 
     Card(
         modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainer
         ),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Column(Modifier.padding(Spaziature.md)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    (if (inRipasso) t("Ripasso") else t("Esercizio")) + " ${indice + 1} " + t("di") + " $totale",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.weight(1f)
-                )
-                Text(
-                    "${unita.livello} - " + t(unita.titolo),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Spacer(Modifier.height(4.dp))
-            LinearProgressIndicator(
-                progress = { (indice + if (verificato) 1 else 0).toFloat() / totale.coerceAtLeast(1) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(5.dp)
-                    .clip(MaterialTheme.shapes.extraSmall)
+            IntestazioneEsercizio(
+                indice,
+                totale,
+                etichettaSinistra = (if (inRipasso) t("Ripasso") else t("Esercizio")) +
+                    " ${indice + 1} " + t("di") + " $totale",
+                etichettaDestra = "${unita.livello} - " + t(unita.titolo),
+                avanzamentoIncluso = verificato
             )
             Spacer(Modifier.height(Spaziature.md))
             TestoConAggiungiParola(
@@ -911,87 +891,21 @@ internal fun EsercizioUnitaCard(
                 esercizio.opzioni.forEachIndexed { i, opzione ->
                     val selezionato = scelta == i
                     val corretta = i == esercizio.rispostaCorretta
-                    val colore = when {
-                        verificato && corretta -> MaterialTheme.colorScheme.primaryContainer
-                        verificato && selezionato -> MaterialTheme.colorScheme.errorContainer
-                        selezionato -> MaterialTheme.colorScheme.secondaryContainer
-                        else -> MaterialTheme.colorScheme.surface
-                    }
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 3.dp)
-                            .clickable(
-                                enabled = !verificato,
-                                onClickLabel = t("Seleziona risposta"),
-                                role = Role.Button
-                            ) { onScelta(i) },
-                        shape = MaterialTheme.shapes.large,
-                        colors = CardDefaults.cardColors(containerColor = colore),
-                        border = BorderStroke(
-                            if (selezionato && !verificato) 2.dp else 1.dp,
-                            if (selezionato && !verificato) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.outlineVariant
-                            }
-                        )
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(Spaziature.sm),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Surface(
-                                shape = CircleShape,
-                                color = if (selezionato) {
-                                    MaterialTheme.colorScheme.primary
-                                } else {
-                                    MaterialTheme.colorScheme.surfaceContainer
-                                },
-                                modifier = Modifier.size(28.dp)
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Text(
-                                        "ABCD".getOrElse(i) { '?' }.toString(),
-                                        style = MaterialTheme.typography.labelLarge,
-                                        fontWeight = FontWeight.Bold,
-                                        color = if (selezionato) {
-                                            MaterialTheme.colorScheme.onPrimary
-                                        } else {
-                                            MaterialTheme.colorScheme.onSurfaceVariant
-                                        }
-                                    )
-                                }
-                            }
-                            Spacer(Modifier.width(Spaziature.sm))
-                            Text(
-                                t(opzione),
-                                style = MaterialTheme.typography.bodyMedium,
-                                modifier = Modifier.weight(1f)
-                            )
-                            IconButton(
-                                onClick = { onAscolta(opzione) },
-                                modifier = Modifier.size(48.dp)
-                            ) {
-                                Icon(
-                                    Icons.AutoMirrored.Filled.VolumeUp,
-                                    contentDescription = t("Ascolta l'opzione"),
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                            if (verificato && corretta) {
-                                Icon(
-                                    Icons.Filled.Check,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                        }
-                    }
+                    OpzioneRisposta(
+                        testo = t(opzione),
+                        stato = when {
+                            verificato && corretta -> StatoOpzione.Corretta
+                            verificato && selezionato -> StatoOpzione.Errata
+                            selezionato -> StatoOpzione.Selezionata
+                            else -> StatoOpzione.Normale
+                        },
+                        lettera = "ABCD".getOrElse(i) { '?' },
+                        modifier = Modifier.padding(vertical = 3.dp),
+                        enabled = !verificato,
+                        onAscolta = { onAscolta(opzione) },
+                        etichettaAzione = t("Seleziona risposta"),
+                        onClick = { onScelta(i) }
+                    )
                 }
             } else {
                 OutlinedTextField(
@@ -1012,49 +926,16 @@ internal fun EsercizioUnitaCard(
 
             if (verificato) {
                 Spacer(Modifier.height(Spaziature.sm))
-                val coloreFeedback by animateColorAsState(
-                    targetValue = if (corretto) {
-                        MaterialTheme.colorScheme.primaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.errorContainer
-                    },
-                    animationSpec = tween(if (riduciMovimento) 0 else 120)
-                )
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .animateContentSize()
-                        .feedbackRisposta(verificato, corretto, riduciMovimento),
-                    colors = CardDefaults.cardColors(containerColor = coloreFeedback)
-                ) {
-                    Column(Modifier.padding(Spaziature.sm)) {
-                        Text(
-                            if (corretto) t("Corretto!") else t("Non corretto"),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold
-                        )
-                        if (corretto) {
-                            Spacer(Modifier.height(2.dp))
-                            Text(
-                                t("Ottimo lavoro!"),
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
-                        if (!corretto) {
-                            Spacer(Modifier.height(2.dp))
-                            Text(
-                                t("Risposta corretta: $rispostaCorretta"),
-                                style = MaterialTheme.typography.bodySmall,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
-                        if (esercizio.spiegazione.isNotBlank()) {
-                            Spacer(Modifier.height(4.dp))
-                            Text(
-                                t(esercizio.spiegazione),
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
+                PannelloEsito(
+                    corretto = corretto,
+                    titolo = if (corretto) t("Corretto!") else t("Non corretto"),
+                    sottotitolo = if (corretto) t("Ottimo lavoro!") else null,
+                    dettaglio = if (!corretto) t("Risposta corretta: $rispostaCorretta") else null,
+                    nota = esercizio.spiegazione.takeIf { it.isNotBlank() }?.let { t(it) },
+                    anima = true,
+                    riduciMovimento = riduciMovimento,
+                    contenuto = {
+                        Spacer(Modifier.height(4.dp))
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically
@@ -1075,7 +956,7 @@ internal fun EsercizioUnitaCard(
                             }
                         }
                     }
-                }
+                )
             }
 
             Spacer(Modifier.height(Spaziature.md))

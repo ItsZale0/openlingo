@@ -7,6 +7,8 @@ import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.snap
@@ -139,6 +141,7 @@ fun DidatticaScreen(
     onVaiAUnitaGrammatica: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
+    val ridotto = ricordaMovimentoRidotto(context)
     val tts = rememberTtsHelper(context)
     val profilo by vm.profiloAttivo.collectAsStateWithLifecycle(null)
     val livello = profilo?.stato?.progresso?.livelloCorrente?.codiceBreve() ?: "A1"
@@ -340,7 +343,9 @@ fun DidatticaScreen(
                 AnimatedContent(
                     targetState = tappa,
                     transitionSpec = {
-                        if (targetState > initialState) {
+                        if (ridotto) {
+                            EnterTransition.None togetherWith ExitTransition.None
+                        } else if (targetState > initialState) {
                             (slideInHorizontally { it / 4 } + fadeIn()) togetherWith
                                 (slideOutHorizontally { -it / 4 } + fadeOut())
                         } else {
@@ -1148,7 +1153,7 @@ private fun SchedaDomanda(
     val rispostaGiusta = domanda.corretta(scelta)
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(18.dp),
+        shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainer
         )
@@ -1163,63 +1168,17 @@ private fun SchedaDomanda(
             domanda.opzioni.forEachIndexed { i, opzione ->
                 val selezionata = scelta == i
                 val corretta = scelta != null && i == domanda.rispostaCorretta
-                val sfondo = when {
-                    corretta -> MaterialTheme.colorScheme.primaryContainer
-                    selezionata -> MaterialTheme.colorScheme.errorContainer
-                    else -> Color.Transparent
-                }
-                val coloreTesto = when {
-                    corretta -> MaterialTheme.colorScheme.onPrimaryContainer
-                    selezionata -> MaterialTheme.colorScheme.onErrorContainer
-                    else -> MaterialTheme.colorScheme.onSurface
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(sfondo)
-                        .clickable(
-                            enabled = scelta == null,
-                            onClickLabel = t("Seleziona risposta"),
-                            role = Role.Button
-                        ) { onScegli(i) }
-                        .padding(horizontal = 10.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(22.dp)
-                            .clip(CircleShape)
-                            .background(
-                                when {
-                                    corretta -> MaterialTheme.colorScheme.primary
-                                    selezionata -> MaterialTheme.colorScheme.error
-                                    else -> MaterialTheme.colorScheme.surfaceVariant
-                                }
-                            ),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        if (corretta || selezionata) {
-                            Icon(
-                                if (corretta) Icons.Filled.Check else Icons.Filled.Close,
-                                contentDescription = null,
-                                tint = if (corretta) {
-                                    MaterialTheme.colorScheme.onPrimary
-                                } else {
-                                    MaterialTheme.colorScheme.onError
-                                },
-                                modifier = Modifier.size(14.dp)
-                            )
-                        }
-                    }
-                    Spacer(Modifier.width(10.dp))
-                    Text(t(opzione),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = coloreTesto,
-                        fontWeight = if (corretta || selezionata) FontWeight.SemiBold else FontWeight.Normal
-                    )
-                }
-                Spacer(Modifier.height(2.dp))
+                OpzioneRisposta(
+                    testo = t(opzione),
+                    stato = when {
+                        corretta -> StatoOpzione.Corretta
+                        selezionata -> StatoOpzione.Errata
+                        else -> StatoOpzione.Normale
+                    },
+                    onClick = { onScegli(i) },
+                    modifier = Modifier.padding(vertical = 2.dp),
+                    enabled = scelta == null
+                )
             }
             if (scelta != null && domanda.spiegazione.isNotBlank()) {
                 Spacer(Modifier.height(8.dp))

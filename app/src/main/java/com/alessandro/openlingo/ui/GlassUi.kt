@@ -2,8 +2,6 @@
 
 package com.alessandro.openlingo.ui
 
-import com.alessandro.openlingo.i18n.t
-
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -168,7 +166,7 @@ fun GlassExpandableSection(
                 }
                 Icon(
                     imageVector = Icons.Filled.ExpandMore,
-                    contentDescription = if (expanded) t("Chiudi") else t("Apri"),
+                    contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(28.dp)
                 )

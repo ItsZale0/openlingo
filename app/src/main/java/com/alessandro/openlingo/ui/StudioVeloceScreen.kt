@@ -195,19 +195,25 @@ fun StudioVeloceScreen(
                     }
                     // ---- Profilo ed extra: avatar tondo -> pannello dal basso ----
                     // Niente tre puntini: un solo tocco apre un pannello ordinato.
-                    Surface(
-                        onClick = { mostraMenu = true },
-                        shape = CircleShape,
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                        modifier = Modifier.size(38.dp)
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .clickable { mostraMenu = true },
+                        contentAlignment = Alignment.Center
                     ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(
-                                inizialeProfilo,
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
+                        Surface(
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            modifier = Modifier.size(38.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Text(
+                                    inizialeProfilo,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                            }
                         }
                     }
                 }
@@ -1384,29 +1390,13 @@ private fun SezioneLezionePercorso(
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Column(modifier = Modifier.padding(Spaziature.md)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    t("Esercizi"),
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Spacer(Modifier.weight(1f))
-                Text(
-                    "${indice + 1}/$totale",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Spacer(Modifier.height(6.dp))
-            LinearProgressIndicator(
-                progress = { (indice + if (verificato) 1 else 0).toFloat() / totale.coerceAtLeast(1) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(6.dp)
-                    .clip(MaterialTheme.shapes.extraSmall),
-                color = MaterialTheme.colorScheme.primary,
-                trackColor = MaterialTheme.colorScheme.outlineVariant
+            IntestazioneEsercizio(
+                indice,
+                totale,
+                etichettaSinistra = t("Esercizi"),
+                etichettaDestra = "${indice + 1}/$totale",
+                avanzamentoIncluso = verificato,
+                colori = MaterialTheme.colorScheme.primary to MaterialTheme.colorScheme.outlineVariant
             )
             Spacer(Modifier.height(Spaziature.md))
             Text(
@@ -1420,13 +1410,18 @@ private fun SezioneLezionePercorso(
                 val lettere = "ABCD"
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     esercizio.opzioni.forEachIndexed { i, opzione ->
-                        RigaOpzione(
+                        OpzioneRisposta(
                             testo = opzione,
+                            stato = when {
+                                verificato && esercizio.rispostaCorretta == i -> StatoOpzione.Corretta
+                                verificato && scelta == i -> StatoOpzione.Errata
+                                scelta == i -> StatoOpzione.Selezionata
+                                else -> StatoOpzione.Normale
+                            },
                             lettera = lettere.getOrElse(i) { '?' },
-                            selezionata = scelta == i,
-                            corretta = verificato && esercizio.rispostaCorretta == i,
-                            verificato = verificato,
-                            onClick = { if (!verificato) scelta = i }
+                            enabled = !verificato,
+                            onClick = { if (!verificato) scelta = i },
+                            etichettaAzione = t("Seleziona risposta")
                         )
                     }
                 }
@@ -1443,29 +1438,13 @@ private fun SezioneLezionePercorso(
 
             if (verificato) {
                 Spacer(Modifier.height(Spaziature.sm))
-                Surface(
-                    modifier = Modifier.feedbackRisposta(verificato, rispostaGiusta, riduciMovimento),
-                    shape = MaterialTheme.shapes.small,
-                    color = if (rispostaGiusta) {
-                        MaterialTheme.colorScheme.secondaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.errorContainer
-                    }
-                ) {
-                    Column(modifier = Modifier.padding(Spaziature.sm)) {
-                        Text(
-                            if (rispostaGiusta) t("Giusto!") else t("Non ancora"),
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.Bold
-                        )
-                        if (esercizio.spiegazione.isNotBlank()) {
-                            Text(
-                                esercizio.spiegazione,
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
-                    }
-                }
+                PannelloEsito(
+                    corretto = rispostaGiusta,
+                    titolo = if (rispostaGiusta) t("Giusto!") else t("Non ancora"),
+                    nota = esercizio.spiegazione.takeIf { it.isNotBlank() }?.let { t(it) },
+                    anima = true,
+                    riduciMovimento = riduciMovimento
+                )
             }
 
             Spacer(Modifier.height(Spaziature.md))
@@ -1484,61 +1463,6 @@ private fun SezioneLezionePercorso(
                     }
                 )
             }
-        }
-    }
-}
-
-/** Una opzione di risposta: A/B/C/D + testo, colorata dopo la verifica. */
-@Composable
-private fun RigaOpzione(
-    testo: String,
-    lettera: Char,
-    selezionata: Boolean,
-    corretta: Boolean,
-    verificato: Boolean,
-    onClick: () -> Unit
-) {
-    val colore = when {
-        corretta -> MaterialTheme.colorScheme.primaryContainer
-        verificato && selezionata -> MaterialTheme.colorScheme.errorContainer
-        selezionata -> MaterialTheme.colorScheme.secondaryContainer
-        else -> MaterialTheme.colorScheme.surface
-    }
-    Surface(
-        onClick = onClick,
-        enabled = !verificato,
-        shape = MaterialTheme.shapes.medium,
-        color = colore,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = Spaziature.sm, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(26.dp)
-                    .clip(CircleShape)
-                    .background(
-                        if (selezionata || corretta) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.surfaceContainer
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    lettera.toString(),
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = if (selezionata || corretta) {
-                        MaterialTheme.colorScheme.onPrimary
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    }
-                )
-            }
-            Spacer(Modifier.width(Spaziature.sm))
-            Text(testo, style = MaterialTheme.typography.bodyLarge)
         }
     }
 }

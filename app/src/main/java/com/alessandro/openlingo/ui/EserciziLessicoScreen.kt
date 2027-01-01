@@ -2,9 +2,7 @@ package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
 
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,21 +12,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -42,7 +33,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -86,10 +76,6 @@ fun EserciziLessicoScreen(vm: OpenLingoViewModel, onIndietro: () -> Unit) {
 
     ScreenScaffold(t("Esercizi lessico"), onBack = onIndietro, scrollable = false) {
         Column(modifier = Modifier.fillMaxSize()) {
-            LinearProgressIndicator(
-                progress = { if (stato.totale == 0) 0f else stato.progresso },
-                modifier = Modifier.fillMaxWidth().height(6.dp)
-            )
             Spacer(Modifier.height(16.dp))
 
             when {
@@ -212,56 +198,33 @@ private fun EsercizioCorrente(
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                "${stato.indice + 1} / ${stato.totale}",
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Text(
-                t("Livello ") + " ${stato.livello}",
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+        IntestazioneEsercizio(
+            stato.indice,
+            stato.totale,
+            etichettaSinistra = "${stato.indice + 1} / ${stato.totale}",
+            etichettaDestra = t("Livello ") + " ${stato.livello}"
+        )
 
         Spacer(Modifier.height(16.dp))
 
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer
-            )
-        ) {
-            Column(Modifier.fillMaxWidth().padding(18.dp)) {
-                Text(
-                    t(esercizio.tipo.etichetta),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer
+        CardDomandaEsercizio(etichetta = t(esercizio.tipo.etichetta)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TestoConAggiungiParola(
+                    testo = t(esercizio.domanda),
+                    vm = vm,
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    ),
+                    modifier = Modifier.weight(1f)
                 )
-                Spacer(Modifier.height(8.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    TestoConAggiungiParola(
-                        testo = t(esercizio.domanda),
-                        vm = vm,
-                        style = MaterialTheme.typography.titleLarge.copy(
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                        ),
-                        modifier = Modifier.weight(1f)
-                    )
-                    if (esercizio.tipo == TipoEsercizioLessico.ASCOLTO) {
-                        IconButton(onClick = onAscolta) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.VolumeUp,
-                                contentDescription = t("Ascolta di nuovo"),
-                                tint = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                        }
+                if (esercizio.tipo == TipoEsercizioLessico.ASCOLTO) {
+                    IconButton(onClick = onAscolta) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.VolumeUp,
+                            contentDescription = t("Ascolta di nuovo"),
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
                     }
                 }
             }
@@ -273,29 +236,17 @@ private fun EsercizioCorrente(
             esercizio.opzioni.forEach { opzione ->
                 val scelta = stato.mostrata && stato.rispostaData.trim() == opzione.trim()
                 val giusta = stato.mostrata && opzione.trim() == esercizio.corretta.trim()
-                val colori = when {
-                    giusta -> ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.primary
-                    )
-                    scelta -> ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.error
-                    )
-                    else -> ButtonDefaults.outlinedButtonColors()
-                }
-                if (giusta || scelta) {
-                    Button(
-                        onClick = {},
-                        enabled = false,
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                        colors = colori
-                    ) { Text(t(opzione)) }
-                } else {
-                    OutlinedButton(
-                        onClick = { vm.rispondiLessico(opzione) },
-                        enabled = !stato.mostrata,
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-                    ) { Text(t(opzione)) }
-                }
+                OpzioneRisposta(
+                    testo = t(opzione),
+                    stato = when {
+                        giusta -> StatoOpzione.Corretta
+                        scelta -> StatoOpzione.Errata
+                        else -> StatoOpzione.Normale
+                    },
+                    onClick = { vm.rispondiLessico(opzione) },
+                    modifier = Modifier.padding(vertical = 4.dp),
+                    enabled = !stato.mostrata
+                )
             }
         } else {
             OutlinedTextField(
@@ -318,49 +269,14 @@ private fun EsercizioCorrente(
 
         if (stato.mostrata) {
             Spacer(Modifier.height(16.dp))
-            val coloreFeedback by animateColorAsState(
-                targetValue = if (stato.corretta) {
-                    MaterialTheme.colorScheme.secondaryContainer
-                } else {
-                    MaterialTheme.colorScheme.errorContainer
-                },
-                animationSpec = tween(if (riduciMovimento) 0 else 120)
+            PannelloEsito(
+                corretto = stato.corretta,
+                titolo = if (stato.corretta) t("Giusto") else t("Non è questa"),
+                dettaglio = t("Risposta corretta:") + " ${esercizio.corretta}",
+                nota = esercizio.spiegazione.takeIf { it.isNotBlank() }?.let { t(it) },
+                anima = true,
+                riduciMovimento = riduciMovimento
             )
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .feedbackRisposta(stato.mostrata, stato.corretta, riduciMovimento),
-                colors = CardDefaults.cardColors(containerColor = coloreFeedback)
-            ) {
-                Column(Modifier.fillMaxWidth().padding(14.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            if (stato.corretta) Icons.Filled.Check else Icons.Filled.Close,
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(Modifier.size(8.dp))
-                        Text(
-                            if (stato.corretta) t("Giusto") else t("Non è questa"),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        t("Risposta corretta:") + " ${esercizio.corretta}",
-                        style = MaterialTheme.typography.bodyLarge
-                    )
-                    if (esercizio.spiegazione.isNotBlank()) {
-                        Spacer(Modifier.height(4.dp))
-                        Text(
-                            t(esercizio.spiegazione),
-                            style = MaterialTheme.typography.bodySmall,
-                            fontStyle = FontStyle.Italic
-                        )
-                    }
-                }
-            }
             Spacer(Modifier.height(14.dp))
             Button(
                 onClick = { vm.avantiLessico() },

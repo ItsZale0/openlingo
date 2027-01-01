@@ -2,6 +2,13 @@
 
 All notable changes to OpenLingo are documented here. Release tags: https://github.com/ItsZale0/openlingo/tags
 
+## v1.51.45 — 2027-01-01
+
+### Accessibilità e uniformità UI
+- UI esercizi unificata: componenti condivisi `OpzioneRisposta`, `IntestazioneEsercizio`, `CardDomandaEsercizio` e `PannelloEsito` adottati su tutte le schermate di esercizio, con colori e feedback coerenti.
+- Accessibilità: la transizione di Modalità Immersione rispetta «Riduci animazioni», area tocco dell'avatar portata a 48dp, chevron espandibili resi decorativi per TalkBack.
+- Pulizia codice: rimossa la classe morta `Gamification`, sostituita l'icona deprecata `OpenInNew` nella versione desktop.
+
 ## v1.51.44 — 2026-12-31
 
 ### Accessibilità

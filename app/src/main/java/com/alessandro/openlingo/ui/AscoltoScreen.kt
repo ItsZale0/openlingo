@@ -16,7 +16,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.AlertDialog
-import androidx.compose.animation.animateContentSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -222,10 +221,10 @@ fun AscoltoScreen(vm: OpenLingoViewModel, profilo: ProfiloUtente? = null, onFatt
             if (!completato && esercizi.isNotEmpty() && indice in esercizi.indices) {
                 val esercizio = esercizi[indice]
 
-                Text(
-                    text = t("Esercizio") + " ${indice + 1}/${esercizi.size}",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                IntestazioneEsercizio(
+                    indice,
+                    esercizi.size,
+                    etichettaSinistra = t("Esercizio") + " ${indice + 1}/${esercizi.size}"
                 )
 
                 Card(
@@ -277,27 +276,20 @@ fun AscoltoScreen(vm: OpenLingoViewModel, profilo: ProfiloUtente? = null, onFatt
                     }
                 }
 
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.medium
-                ) {
-                    Text(
-                        text = t(esercizio.domanda),
-                        style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.padding(Spaziature.md)
-                    )
+                CardDomandaEsercizio {
+                    Text(t(esercizio.domanda), style = MaterialTheme.typography.bodyLarge)
                 }
 
                 esercizio.opzioni.forEachIndexed { index, opzione ->
                     val selezionato = rispostaSelezionata == index
-                    val colore = when {
-                        risultato == null -> MaterialTheme.colorScheme.surface
-                        index == esercizio.rispostaCorretta -> MaterialTheme.colorScheme.primaryContainer
-                        selezionato -> MaterialTheme.colorScheme.errorContainer
-                        else -> MaterialTheme.colorScheme.surface
-                    }
-
-                    Card(
+                    OpzioneRisposta(
+                        testo = t(opzione),
+                        stato = when {
+                            risultato != null && index == esercizio.rispostaCorretta -> StatoOpzione.Corretta
+                            risultato != null && selezionato -> StatoOpzione.Errata
+                            else -> StatoOpzione.Normale
+                        },
+                        enabled = risultato == null,
                         onClick = {
                             if (risultato == null) {
                                 rispostaSelezionata = index
@@ -311,44 +303,18 @@ fun AscoltoScreen(vm: OpenLingoViewModel, profilo: ProfiloUtente? = null, onFatt
                                     vm.segnaEsercizioCompletato(TipoEsercizio.ASCOLTO, esercizio.id)
                                 }
                             }
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = colore)
-                    ) {
-                        Text(
-                            text = t(opzione),
-                            modifier = Modifier.padding(Spaziature.md)
-                        )
-                    }
+                        }
+                    )
                 }
 
                 if (risultato != null) {
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .animateContentSize(),
-                        colors = CardDefaults.cardColors(
-                            containerColor = if (risultato == true) {
-                                MaterialTheme.colorScheme.secondaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.errorContainer
-                            }
-                        )
-                    ) {
-                        Column(modifier = Modifier.padding(Spaziature.md)) {
-                            Text(
-                                text = if (risultato == true) t("Corretto! 🎉") else t("Sbagliato"),
-                                fontWeight = FontWeight.Bold
-                            )
-                            Spacer(Modifier.height(4.dp))
-                            Text(
-                                text = if (risultato == true) t("Ottimo lavoro!") else t("Riprova, puoi farcela."),
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                            Spacer(Modifier.height(4.dp))
-                            Text(text = t(esercizio.spiegazione))
-                        }
-                    }
+                    PannelloEsito(
+                        corretto = risultato == true,
+                        titolo = if (risultato == true) t("Corretto! 🎉") else t("Sbagliato"),
+                        sottotitolo = if (risultato == true) t("Ottimo lavoro!") else t("Riprova, puoi farcela."),
+                        nota = t(esercizio.spiegazione),
+                        anima = true
+                    )
 
                     Button(
                         onClick = {

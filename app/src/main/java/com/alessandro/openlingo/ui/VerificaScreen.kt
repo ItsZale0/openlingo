@@ -18,18 +18,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
-import androidx.compose.animation.animateContentSize
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -40,8 +35,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -203,8 +198,7 @@ fun VerificaScreen(vm: OpenLingoViewModel, onIndietro: () -> Unit) {
                     }
                 } else {
                     Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState())) {
-                        Text("${indice + 1} " + t(" di $totale"), style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        IntestazioneEsercizio(indice, totale)
                         Spacer(Modifier.height(10.dp))
                         Text(t("Cosa significa questa parola?"), style = MaterialTheme.typography.titleMedium)
                         Spacer(Modifier.height(14.dp))
@@ -242,76 +236,37 @@ fun VerificaScreen(vm: OpenLingoViewModel, onIndietro: () -> Unit) {
                             val rivelato = scelta != null
                             val eCorretta = opzione == d.corretta
                             val eScelta = opzione == scelta
-                            val bordo = when {
-                                rivelato && eCorretta -> MaterialTheme.colorScheme.primary
-                                rivelato && eScelta -> MaterialTheme.colorScheme.error
-                                else -> MaterialTheme.colorScheme.outlineVariant
-                            }
-                            OutlinedButton(
+                            OpzioneRisposta(
+                                testo = t(opzione),
+                                stato = when {
+                                    rivelato && eCorretta -> StatoOpzione.Corretta
+                                    rivelato && eScelta -> StatoOpzione.Errata
+                                    else -> StatoOpzione.Normale
+                                },
                                 onClick = { if (scelta == null) vm.rispondiVerifica(opzione) },
-                                modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
-                                shape = MaterialTheme.shapes.large,
-                                border = androidx.compose.foundation.BorderStroke(2.dp, bordo),
-                                colors = ButtonDefaults.outlinedButtonColors(
-                                    containerColor = when {
-                                        rivelato && eCorretta ->
-                                            MaterialTheme.colorScheme.primaryContainer
-                                        rivelato && eScelta ->
-                                            MaterialTheme.colorScheme.errorContainer
-                                        else -> Color.Transparent
-                                    }
-                                )
-                            ) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Text(t(opzione), modifier = Modifier.weight(1f),
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        textAlign = TextAlign.Start)
-                                    if (rivelato && eCorretta) {
-                                        Icon(Icons.Filled.Check, null,
-                                            tint = MaterialTheme.colorScheme.primary,
-                                            modifier = Modifier.size(20.dp))
-                                    } else if (rivelato && eScelta) {
-                                        Icon(Icons.Filled.Close, null,
-                                            tint = MaterialTheme.colorScheme.error,
-                                            modifier = Modifier.size(20.dp))
-                                    }
-                                }
-                            }
+                                modifier = Modifier.padding(vertical = 5.dp),
+                                enabled = scelta == null
+                            )
                         }
 
                         if (scelta != null) {
                             Spacer(Modifier.height(14.dp))
-                            Card(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .animateContentSize(),
-                                shape = MaterialTheme.shapes.medium,
-                                colors = CardDefaults.cardColors(
-                                    containerColor = MaterialTheme.colorScheme.surfaceContainer)
-                            ) {
-                                Column(Modifier.fillMaxWidth().padding(14.dp)) {
-                                    Text(
-                                        if (scelta == d.corretta) t("Corretto 🎉") else t("Sbagliato"),
-                                        style = MaterialTheme.typography.titleSmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = if (scelta == d.corretta) MaterialTheme.colorScheme.primary
-                                                else MaterialTheme.colorScheme.error
-                                    )
-                                    Spacer(Modifier.height(2.dp))
-                                    Text(
-                                        if (scelta == d.corretta) t("Ottimo!") else t("Riprova."),
-                                        style = MaterialTheme.typography.bodySmall
-                                    )
+                            PannelloEsito(
+                                corretto = scelta == d.corretta,
+                                titolo = if (scelta == d.corretta) t("Corretto 🎉") else t("Sbagliato"),
+                                sottotitolo = if (scelta == d.corretta) t("Ottimo!") else t("Riprova."),
+                                anima = true,
+                                contenuto = {
                                     if (d.parola.example.isNotBlank()) {
                                         Spacer(Modifier.height(4.dp))
-                                        Text(d.parola.example, style = MaterialTheme.typography.bodyMedium,
-                                            fontStyle = androidx.compose.ui.text.font.FontStyle.Italic)
+                                        Text(
+                                            d.parola.example,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontStyle = FontStyle.Italic
+                                        )
                                     }
                                 }
-                            }
+                            )
                             Spacer(Modifier.height(12.dp))
                             Button(
                                 onClick = { vm.prossimaVerifica() },

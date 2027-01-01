@@ -227,52 +227,17 @@ fun GrammaticaScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
                     // Opzioni con traduttore e TTS
                     esercizio.opzioni.forEachIndexed { index, opzione ->
                         val selezionato = rispostaSelezionata == index
-                        val colore = when {
-                            risultato == null -> MaterialTheme.colorScheme.surface
-                            index == esercizio.rispostaCorretta -> MaterialTheme.colorScheme.primary
-                            selezionato -> MaterialTheme.colorScheme.error
-                            else -> MaterialTheme.colorScheme.surface
-                        }
-
-                        Card(
-                            onClick = {
-                                if (risultato == null) {
-                                    rispostaSelezionata = index
-                                    risultato = index == esercizio.rispostaCorretta
-                                    if (risultato == true) {
-                                        punteggio++
-                                    } else {
-                                        erroriRef.add(esercizio.domanda)
-                                        vm.registraErrore(
-                                            tipo = "grammatica",
-                                            domanda = esercizio.domanda,
-                                            rispostaCorretta = esercizio.opzioni.getOrElse(esercizio.rispostaCorretta) { "" },
-                                            rispostaData = esercizio.opzioni.getOrElse(index) { "" },
-                                            spiegazione = esercizio.spiegazione,
-                                            livello = livello.substringBefore(" ").trim()
-                                        )
-                                    }
-                                    vm.segnaEsercizioCompletato(TipoEsercizio.GRAMMATICA, esercizio.id)
-                                }
+                        OpzioneRisposta(
+                            testo = opzione,
+                            stato = when {
+                                risultato != null && index == esercizio.rispostaCorretta -> StatoOpzione.Corretta
+                                risultato != null && selezionato -> StatoOpzione.Errata
+                                else -> StatoOpzione.Normale
                             },
-                            modifier = Modifier.fillMaxWidth(),
-                            colors = CardDefaults.cardColors(containerColor = colore)
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(Spaziature.md),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = opzione,
-                                    modifier = Modifier.weight(1f)
-                                )
-                                IconButton(onClick = { ttsHelper.speak(opzione) }) {
-                                    Icon(
-                                        Icons.AutoMirrored.Filled.VolumeUp,
-                                        contentDescription = t("Ascolta opzione"),
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
-                                }
+                            enabled = risultato == null,
+                            onAscolta = { ttsHelper.speak(opzione) },
+                            descrizioneAscolto = t("Ascolta opzione"),
+                            contenutoExtra = {
                                 IconButton(
                                     onClick = {
                                         testoTraduzione = opzione
@@ -296,8 +261,28 @@ fun GrammaticaScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
                                         tint = MaterialTheme.colorScheme.primary
                                     )
                                 }
+                            },
+                            onClick = {
+                                if (risultato == null) {
+                                    rispostaSelezionata = index
+                                    risultato = index == esercizio.rispostaCorretta
+                                    if (risultato == true) {
+                                        punteggio++
+                                    } else {
+                                        erroriRef.add(esercizio.domanda)
+                                        vm.registraErrore(
+                                            tipo = "grammatica",
+                                            domanda = esercizio.domanda,
+                                            rispostaCorretta = esercizio.opzioni.getOrElse(esercizio.rispostaCorretta) { "" },
+                                            rispostaData = esercizio.opzioni.getOrElse(index) { "" },
+                                            spiegazione = esercizio.spiegazione,
+                                            livello = livello.substringBefore(" ").trim()
+                                        )
+                                    }
+                                    vm.segnaEsercizioCompletato(TipoEsercizio.GRAMMATICA, esercizio.id)
+                                }
                             }
-                        }
+                        )
                     }
 
                     // Spiegazione con traduzione

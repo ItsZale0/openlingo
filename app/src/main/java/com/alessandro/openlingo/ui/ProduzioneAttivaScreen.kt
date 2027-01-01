@@ -15,10 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.animation.animateContentSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -130,24 +127,19 @@ fun ProduzioneAttivaScreen(
                 )
             }
 
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
-            ) {
+            CardDomandaEsercizio {
                 val ascolto = esercizio.daAscoltare
-                Column(Modifier.fillMaxWidth().padding(Spaziature.md)) {
-                    Text(t(esercizio.consegna), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Spacer(Modifier.height(Spaziature.sm))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            t(esercizio.prompt),
-                            style = MaterialTheme.typography.bodyLarge,
-                            modifier = Modifier.weight(1f)
-                        )
-                        if (ascolto != null) {
-                            IconButton(onClick = { tts.speak(ascolto, velocita = 0.8f) }) {
-                                Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = t("Ascolta"))
-                            }
+                Text(t(esercizio.consegna), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(Spaziature.sm))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        t(esercizio.prompt),
+                        style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (ascolto != null) {
+                        IconButton(onClick = { tts.speak(ascolto, velocita = 0.8f) }) {
+                            Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = t("Ascolta"))
                         }
                     }
                 }
@@ -238,46 +230,14 @@ fun ProduzioneAttivaScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) { Text(t("Controlla")) }
             } else {
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .animateContentSize(),
-                    colors = CardDefaults.cardColors(
-                        containerColor = if (esito == true) MaterialTheme.colorScheme.primaryContainer
-                        else MaterialTheme.colorScheme.errorContainer
-                    )
-                ) {
-                    Column(Modifier.fillMaxWidth().padding(Spaziature.md)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                if (esito == true) Icons.Filled.Check else Icons.Filled.Close,
-                                contentDescription = null,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Spacer(Modifier.width(Spaziature.sm))
-                            Text(
-                                if (esito == true) t("Corretto! 🎉") else t("Non ancora"),
-                                fontWeight = FontWeight.Bold,
-                                style = MaterialTheme.typography.titleSmall
-                            )
-                            Spacer(Modifier.height(2.dp))
-                            Text(
-                                if (esito == true) t("Ottimo!") else t("Continua a provare."),
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
-                        Spacer(Modifier.height(Spaziature.sm))
-                        Text(
-                            t("Risposta") + ": ${RisposteProduttive.rispostaMostrata(esercizio)}",
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                        if (esercizio.spiegazione.isNotBlank()) {
-                            Spacer(Modifier.height(4.dp))
-                            Text(t(esercizio.spiegazione), style = MaterialTheme.typography.bodySmall)
-                        }
-                    }
-                }
+                PannelloEsito(
+                    corretto = esito == true,
+                    titolo = if (esito == true) t("Corretto! 🎉") else t("Non ancora"),
+                    sottotitolo = if (esito == true) t("Ottimo!") else t("Continua a provare."),
+                    dettaglio = t("Risposta") + ": ${RisposteProduttive.rispostaMostrata(esercizio)}",
+                    nota = esercizio.spiegazione.takeIf { it.isNotBlank() }?.let { t(it) },
+                    anima = true
+                )
                 Button(
                     onClick = {
                         val prossimo = (indice + 1) % esercizi.size

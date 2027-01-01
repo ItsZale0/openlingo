@@ -170,7 +170,7 @@ private fun SettingsExpandableSection(
                 }
                 Icon(
                     imageVector = Icons.Filled.ArrowDropDown,
-                    contentDescription = if (expanded) t("Chiudi") else t("Apri"),
+                    contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(32.dp)
                 )

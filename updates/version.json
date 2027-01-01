@@ -1,8 +1,8 @@
 {
-    "changelog": "Accessibilità: nuova preferenza Riduci animazioni nelle impostazioni, in aggiunta all'impostazione di sistema, che azzera transizioni e animazioni di feedback; icone di navigazione e chiusura con area tattile di almeno 48dp; etichette TalkBack sulle risposte selezionabili.",
+    "changelog": "UI esercizi unificata con componenti condivisi (OpzioneRisposta, IntestazioneEsercizio, CardDomandaEsercizio, PannelloEsito) e feedback coerenti; la transizione di Modalità Immersione rispetta Riduci animazioni; area tocco dell'avatar a 48dp; chevron espandibili decorativi per TalkBack; rimossa la classe morta Gamification e sostituita l'icona deprecata OpenInNew su desktop.",
     "minVersionCode": 0,
-    "versionName": "1.51.44",
-    "versionCode": 367,
-    "apkSha256": "7c33d6a1d218d27af9802de6e41da86cc3ca3af0f8bc8b4ad62eadddbd9abd52",
-    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.44/OpenLingo-v1.51.44.apk"
+    "versionName": "1.51.45",
+    "versionCode": 368,
+    "apkSha256": "9a3885b60f7c14f79e58f2ee5f9c93fb160d37c3e8e6640addf678ca9290b4d1",
+    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.45/OpenLingo-v1.51.45.apk"
 }

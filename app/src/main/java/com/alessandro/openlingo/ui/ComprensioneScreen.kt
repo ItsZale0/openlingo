@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.animation.animateContentSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -184,10 +183,10 @@ fun ComprensioneScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
                     val domanda = elenco[indice]
 
                     // Progress
-                    Text(
-                        text = t("Domanda") + " ${indice + 1}/${elenco.size} · ${eserciziGen.size} " + t("generati"),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    IntestazioneEsercizio(
+                        indice,
+                        elenco.size,
+                        etichettaSinistra = t("Domanda") + " ${indice + 1}/${elenco.size} · ${eserciziGen.size} " + t("generati")
                     )
 
                     // Testo di lettura (Lesen): il testo tedesco su cui vertono le domande.
@@ -278,14 +277,9 @@ fun ComprensioneScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
                     }
 
                     // Domanda
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = MaterialTheme.shapes.medium
-                    ) {
+                    CardDomandaEsercizio {
                         Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(Spaziature.md),
+                            modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
@@ -306,14 +300,16 @@ fun ComprensioneScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
                     // Opzioni
                     domanda.opzioni.forEachIndexed { index, opzione ->
                         val selezionato = rispostaSelezionata == index
-                        val colore = when {
-                            risultato == null -> MaterialTheme.colorScheme.surface
-                            index == domanda.rispostaCorretta -> MaterialTheme.colorScheme.primary
-                            selezionato -> MaterialTheme.colorScheme.error
-                            else -> MaterialTheme.colorScheme.surface
-                        }
-
-                        Card(
+                        OpzioneRisposta(
+                            testo = t(opzione),
+                            stato = when {
+                                risultato != null && index == domanda.rispostaCorretta -> StatoOpzione.Corretta
+                                risultato != null && selezionato -> StatoOpzione.Errata
+                                else -> StatoOpzione.Normale
+                            },
+                            enabled = risultato == null,
+                            onAscolta = { ttsHelper.speak(opzione) },
+                            descrizioneAscolto = t("Ascolta opzione"),
                             onClick = {
                                 if (risultato == null) {
                                     rispostaSelezionata = index
@@ -323,57 +319,19 @@ fun ComprensioneScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
                                     }
                                     vm.segnaEsercizioCompletato(TipoEsercizio.COMPRENSIONE, domanda.id)
                                 }
-                            },
-                            modifier = Modifier.fillMaxWidth(),
-                            colors = CardDefaults.cardColors(containerColor = colore)
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(Spaziature.md),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = t(opzione),
-                                    modifier = Modifier.weight(1f)
-                                )
-                                IconButton(onClick = { ttsHelper.speak(opzione) }) {
-                                    Icon(
-                                        Icons.AutoMirrored.Filled.VolumeUp,
-                                        contentDescription = t("Ascolta opzione"),
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
-                                }
                             }
-                        }
+                        )
                     }
 
                     // Spiegazione
                     if (risultato != null) {
-                        Card(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .animateContentSize(),
-                            colors = CardDefaults.cardColors(
-                                containerColor = if (risultato == true)
-                                    MaterialTheme.colorScheme.primaryContainer
-                                else
-                                    MaterialTheme.colorScheme.errorContainer
-                            )
-                        ) {
-                            Column(modifier = Modifier.padding(Spaziature.md)) {
-                                Text(
-                                    text = if (risultato == true) t("Corretto! 🎉") else t("Sbagliato"),
-                                    fontWeight = FontWeight.Bold
-                                )
-                                Text(
-                                    text = if (risultato == true) t("Ottimo lavoro, continua così!") else t("Non preoccuparti, riprova."),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                                Text(text = t(domanda.spiegazione))
-                            }
-                        }
+                        PannelloEsito(
+                            corretto = risultato == true,
+                            titolo = if (risultato == true) t("Corretto! 🎉") else t("Sbagliato"),
+                            sottotitolo = if (risultato == true) t("Ottimo lavoro, continua così!") else t("Non preoccuparti, riprova."),
+                            nota = t(domanda.spiegazione),
+                            anima = true
+                        )
 
                         Button(
                             onClick = {
