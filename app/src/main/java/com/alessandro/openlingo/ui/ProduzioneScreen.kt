@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.animation.animateContentSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Card
@@ -36,7 +35,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.alessandro.openlingo.data.local.DomandaTest
 import com.alessandro.openlingo.data.DeduplicaEsercizi
@@ -49,7 +47,6 @@ import com.alessandro.openlingo.data.remote.TipoEsercizio
 import com.alessandro.openlingo.data.local.toDomandaTest
 import com.alessandro.openlingo.data.local.LivelloCEFR
 import com.alessandro.openlingo.data.local.TipoDomanda
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.rememberCoroutineScope
@@ -172,186 +169,138 @@ fun ProduzioneScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
                     .verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                if (!caricato) {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            CircularProgressIndicator()
-                            Spacer(Modifier.height(12.dp))
-                            Text(t("Genero esercizi nuovi..."))
+            // Progress + livello: si vede che il quiz e' calibrato sul profilo
+            IntestazioneEsercizio(
+                indice,
+                elenco.size,
+                etichettaDestra = t("Livello ") + " ${livelloUtente.codiceBreve()}"
+            )
+            Spacer(Modifier.height(14.dp))
+
+            // Domanda
+            CardDomandaEsercizio {
+                Text(
+                    text = domanda.domanda,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+
+            // Opzioni
+            domanda.opzioni.forEachIndexed { index, opzione ->
+                val selezionato = rispostaSelezionata == index
+                OpzioneRisposta(
+                    testo = opzione,
+                    stato = when {
+                        risultato != null && index == domanda.rispostaCorretta -> StatoOpzione.Corretta
+                        risultato != null && selezionato -> StatoOpzione.Errata
+                        else -> StatoOpzione.Normale
+                    },
+                    onClick = {
+                        if (risultato == null) {
+                            rispostaSelezionata = index
+                            risultato = index == domanda.rispostaCorretta
+                            if (risultato == true) punteggio++
+                            vm.segnaEsercizioCompletato(TipoEsercizio.PRODUZIONE, domanda.id)
                         }
-                    }
-                } else if (!completato) {
-                    // Progress + livello: si vede che il quiz e' calibrato sul profilo
+                    },
+                    enabled = risultato == null
+                )
+            }
+
+            // Spiegazione
+            if (mostraSpiegazione) {
+                PannelloEsito(
+                    corretto = risultato == true,
+                    titolo = if (risultato == true) t("Corretto! 🎉") else t("Sbagliato"),
+                    sottotitolo = if (risultato == true) t("Ottimo!") else t("Riprova."),
+                    nota = t(domanda.spiegazione),
+                    anima = true
+                )
+
                     Row(
-                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Text(
-                            text = t("Domanda") + " ${indice + 1}/${elenco.size}",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Text(
-                            text = t("Livello ") + " ${livelloUtente.codiceBreve()}",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                    Spacer(Modifier.height(14.dp))
-
-                    // Domanda
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = MaterialTheme.shapes.medium
-                    ) {
-                        Text(
-                            text = domanda.domanda,
-                            style = MaterialTheme.typography.bodyLarge,
-                            modifier = Modifier.padding(Spaziature.md)
-                        )
-                    }
-
-                    // Opzioni
-                    domanda.opzioni.forEachIndexed { index, opzione ->
-                        val selezionato = rispostaSelezionata == index
-                        val colore = when {
-                            risultato == null -> MaterialTheme.colorScheme.surface
-                            index == domanda.rispostaCorretta -> MaterialTheme.colorScheme.primary
-                            selezionato -> MaterialTheme.colorScheme.error
-                            else -> MaterialTheme.colorScheme.surface
-                        }
-
-                        Card(
+                        OutlinedButton(
                             onClick = {
-                                if (risultato == null) {
-                                    rispostaSelezionata = index
-                                    risultato = index == domanda.rispostaCorretta
-                                    if (risultato == true) punteggio++
-                                    vm.segnaEsercizioCompletato(TipoEsercizio.PRODUZIONE, domanda.id)
-                                }
+                                vm.eliminaEsercizioGenerato(TipoEsercizio.PRODUZIONE, domanda.id)
+                                elenco = elenco.filterNot { it.id == domanda.id }
+                                rispostaSelezionata = null
+                                risultato = null
+                                if (indice >= elenco.size) indice = (elenco.size - 1).coerceAtLeast(0)
                             },
-                            modifier = Modifier.fillMaxWidth(),
-                            colors = CardDefaults.cardColors(containerColor = colore)
+                            modifier = Modifier.weight(1f)
                         ) {
-                            Text(
-                                text = opzione,
-                                modifier = Modifier.padding(Spaziature.md)
-                            )
+                            Text(t("Elimina"))
                         }
-                    }
-
-                    // Spiegazione
-                    if (mostraSpiegazione) {
-                        Card(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .animateContentSize(),
-                            colors = CardDefaults.cardColors(
-                                containerColor = if (risultato == true)
-                                    MaterialTheme.colorScheme.primaryContainer
-                                else
-                                    MaterialTheme.colorScheme.errorContainer
-                            )
-                        ) {
-                            Column(modifier = Modifier.padding(Spaziature.md)) {
-                                Text(
-                                    text = if (risultato == true) "✓ " + t("Corretto! 🎉") else "✗ " + t("Sbagliato"),
-                                    fontWeight = FontWeight.Bold
-                                )
-                                Spacer(Modifier.height(4.dp))
-                                Text(
-                                    text = if (risultato == true) t("Ottimo!") else t("Riprova."),
-                                    style = MaterialTheme.typography.bodySmall
-                                )
-                                Spacer(Modifier.height(4.dp))
-                                Text(text = t(domanda.spiegazione))
-                            }
-                        }
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            OutlinedButton(
-                                onClick = {
-                                    vm.eliminaEsercizioGenerato(TipoEsercizio.PRODUZIONE, domanda.id)
-                                    elenco = elenco.filterNot { it.id == domanda.id }
+                        Button(
+                            onClick = {
+                                if (puoiPassare < elenco.size) {
+                                    indice = puoiPassare
                                     rispostaSelezionata = null
                                     risultato = null
-                                    if (indice >= elenco.size) indice = (elenco.size - 1).coerceAtLeast(0)
-                                },
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text(t("Elimina"))
-                            }
-                            Button(
-                                onClick = {
-                                    if (puoiPassare < elenco.size) {
-                                        indice = puoiPassare
-                                        rispostaSelezionata = null
-                                        risultato = null
-                                    } else {
-                                        completato = true
-                                    }
-                                },
-                                modifier = Modifier.weight(2f)
-                            ) {
-                                Text(if (puoiPassare < elenco.size) t("Prossimo") else t("Vedi risultato"))
-                            }
-                        }
-                    }
-                } else {
-                    // Risultato finale
-                    val punteggioPct = if (elenco.isNotEmpty()) (punteggio * 100 / elenco.size) else 0
-                    val errori = elenco.size - punteggio
-
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.primaryContainer
-                        )
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(Spaziature.lg),
-                            horizontalAlignment = Alignment.CenterHorizontally
+                                } else {
+                                    completato = true
+                                }
+                            },
+                            modifier = Modifier.weight(2f)
                         ) {
-                            Text(
-                                text = t("Punteggio") + ": $punteggio/${elenco.size}",
-                                style = MaterialTheme.typography.headlineMedium
-                            )
-                            Text(
-                                text = "$punteggioPct%",
-                                style = MaterialTheme.typography.displaySmall
-                            )
-                            Spacer(Modifier.height(8.dp))
-                            Text(
-                                text = t("Errori: $errori"),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.error
-                            )
+                            Text(if (puoiPassare < elenco.size) t("Prossimo") else t("Vedi risultato"))
                         }
                     }
+                }
+                // Risultato finale
+                val punteggioPct = if (elenco.isNotEmpty()) (punteggio * 100 / elenco.size) else 0
+                val errori = elenco.size - punteggio
 
-                    LaunchedEffect(completato) {
-                        if (completato) {
-                            vm.salvaTestProduzione(
-                                punteggio = punteggioPct.toFloat(),
-                                errori = errori,
-                                totale = elenco.size
-                            )
-                        }
-                    }
-
-                    Spacer(Modifier.height(12.dp))
-
-                    Button(
-                        onClick = onFatto,
-                        modifier = Modifier.fillMaxWidth()
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier.padding(Spaziature.lg),
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Icon(Icons.Filled.Check, contentDescription = null)
-                        Spacer(Modifier.width(8.dp))
-                        Text(t("Fatto"))
+                        Text(
+                            text = t("Punteggio") + ": $punteggio/${elenco.size}",
+                            style = MaterialTheme.typography.headlineMedium
+                        )
+                        Text(
+                            text = "$punteggioPct%",
+                            style = MaterialTheme.typography.displaySmall
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            text = t("Errori: $errori"),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.error
+                        )
                     }
+                }
+
+                LaunchedEffect(completato) {
+                    if (completato) {
+                        vm.salvaTestProduzione(
+                            punteggio = punteggioPct.toFloat(),
+                            errori = errori,
+                            totale = elenco.size
+                        )
+                    }
+                }
+
+                Spacer(Modifier.height(12.dp))
+
+                Button(
+                    onClick = onFatto,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(Icons.Filled.Check, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text(t("Fatto"))
                 }
             }
         }

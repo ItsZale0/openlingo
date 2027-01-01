@@ -1,8 +1,8 @@
 {
-    "changelog": "UI esercizi unificata con componenti condivisi (OpzioneRisposta, IntestazioneEsercizio, CardDomandaEsercizio, PannelloEsito) e feedback coerenti; la transizione di Modalità Immersione rispetta Riduci animazioni; area tocco dell'avatar a 48dp; chevron espandibili decorativi per TalkBack; rimossa la classe morta Gamification e sostituita l'icona deprecata OpenInNew su desktop.",
+    "changelog": "Uniformazione completa degli esercizi sui componenti condivisi in Placement Test, Produzione e Dialoghi; corretti rischi di layout/crash da fillMaxSize() dentro lo scroll di ScreenScaffold e allineati padding, clearance inferiore e target tattili da 48dp; testi UI brevi derivati da LingueTarget.PREDEFINITA con fallback inglese tedesco→German.",
     "minVersionCode": 0,
-    "versionName": "1.51.45",
-    "versionCode": 368,
-    "apkSha256": "9a3885b60f7c14f79e58f2ee5f9c93fb160d37c3e8e6640addf678ca9290b4d1",
-    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.45/OpenLingo-v1.51.45.apk"
+    "versionName": "1.51.46",
+    "versionCode": 369,
+    "apkSha256": "7deed2cf9578a3740876f23bdb30eb66185aaa2bcec5b9bec52dad9a3c349e76",
+    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.46/OpenLingo-v1.51.46.apk"
 }

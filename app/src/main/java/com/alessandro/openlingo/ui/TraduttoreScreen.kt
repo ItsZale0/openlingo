@@ -62,7 +62,7 @@ fun TraduttoreScreen(vm: OpenLingoViewModel) {
                 OutlinedTextField(
                     value = testo,
                     onValueChange = { testo = it },
-                    label = { Text(t("Testo in tedesco")) },
+                    label = { Text(t("Testo in ${LingueTarget.PREDEFINITA.nomeItaliano}")) },
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 3,
                     trailingIcon = {
@@ -70,7 +70,7 @@ fun TraduttoreScreen(vm: OpenLingoViewModel) {
                             IconButton(onClick = { ttsHelperTedesco.speak(testo) }) {
                                 Icon(
                                     Icons.AutoMirrored.Filled.VolumeUp,
-                                    contentDescription = t("Ascolta testo tedesco"),
+                                    contentDescription = t("Ascolta testo ${LingueTarget.PREDEFINITA.nomeItaliano}"),
                                     tint = MaterialTheme.colorScheme.primary
                                 )
                             }

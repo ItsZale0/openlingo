@@ -1,6 +1,7 @@
 package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
+import com.alessandro.openlingo.data.LingueTarget
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
@@ -233,7 +234,7 @@ fun LessicoScreen(
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-                placeholder = { Text(t("Cerca in tedesco o in italiano")) }
+                placeholder = { Text(t("Cerca in ${LingueTarget.PREDEFINITA.nomeItaliano} o in italiano")) }
             )
 
             Spacer(Modifier.height(8.dp))

@@ -201,7 +201,7 @@ fun ProduzioneAttivaScreen(
                     value = input,
                     onValueChange = { if (esito == null) input = it },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text(if (esercizio.tipo == TipoProduttivo.CLOZE) t("Parola mancante") else t("La tua frase in tedesco")) },
+                    label = { Text(if (esercizio.tipo == TipoProduttivo.CLOZE) t("Parola mancante") else t("La tua frase in ${LingueTarget.PREDEFINITA.nomeItaliano}")) },
                     minLines = 2,
                     enabled = esito == null,
                     keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(

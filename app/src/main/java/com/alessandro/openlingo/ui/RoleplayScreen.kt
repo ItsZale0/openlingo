@@ -1,6 +1,7 @@
 package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
+import com.alessandro.openlingo.data.LingueTarget
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.*
@@ -317,7 +318,7 @@ fun RoleplayScreen(vm: OpenLingoViewModel) {
                         OutlinedTextField(
                             value = input,
                             onValueChange = { input = it },
-                            placeholder = { Text(t("Scrivi in tedesco…")) },
+                            placeholder = { Text(t("Scrivi in ${LingueTarget.PREDEFINITA.nomeItaliano}…")) },
                             modifier = Modifier.weight(1f),
                             maxLines = 3,
                             enabled = !caricamento

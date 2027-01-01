@@ -18,8 +18,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -227,31 +225,17 @@ fun DialoghiScreen(
                         domanda.opzioni.forEachIndexed { oi, opzione ->
                             val verificato = scelta != null
                             val giusta = oi == domanda.corretta
-                            val sfondo = when {
-                                !verificato -> MaterialTheme.colorScheme.surface
-                                giusta -> MaterialTheme.colorScheme.primaryContainer
-                                scelta == oi -> MaterialTheme.colorScheme.errorContainer
-                                else -> MaterialTheme.colorScheme.surface
-                            }
-                            Card(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 2.dp)
-                                    .clickable { if (scelta == null) risposte = risposte + (qi to oi) },
-                                colors = CardDefaults.cardColors(containerColor = sfondo)
-                            ) {
-                                Row(
-                                    Modifier.fillMaxWidth().padding(10.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Text(t(opzione), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                                    if (verificato && giusta) {
-                                        Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(16.dp))
-                                    } else if (verificato && scelta == oi) {
-                                        Icon(Icons.Filled.Close, contentDescription = null, modifier = Modifier.size(16.dp))
-                                    }
-                                }
-                            }
+                            OpzioneRisposta(
+                                testo = t(opzione),
+                                stato = when {
+                                    verificato && giusta -> StatoOpzione.Corretta
+                                    verificato && scelta == oi -> StatoOpzione.Errata
+                                    else -> StatoOpzione.Normale
+                                },
+                                onClick = { if (scelta == null) risposte = risposte + (qi to oi) },
+                                enabled = scelta == null,
+                                etichettaAzione = null
+                            )
                         }
                     }
                 }

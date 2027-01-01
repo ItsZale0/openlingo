@@ -10648,6 +10648,8 @@ object Traduttore {
         Regex("^tra\\ (.+?)\\ g\$") to "in $1 d",
         Regex("^(.+?)\\ frasi\$") to "$1 sentences",
         Regex("^Apri\\ (.+?)\$") to "Open $1",
+        Regex("^(.*?)tedesco(.*)$") to "$1German$2",
+        Regex("^(.*?)Tedesco(.*)$") to "$1German$2",
     )
 
     /** Translates [testo] to English when the interface language is English. */

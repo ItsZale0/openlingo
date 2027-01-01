@@ -1,13 +1,14 @@
 ﻿package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
+import com.alessandro.openlingo.data.LingueTarget
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -48,6 +49,7 @@ import com.alessandro.openlingo.data.remote.EsercizioGenerato
 import com.alessandro.openlingo.data.remote.TipoEsercizio
 import com.alessandro.openlingo.ui.theme.AltezzaBottonePrincipale
 import com.alessandro.openlingo.ui.theme.Spaziature
+import com.alessandro.openlingo.ui.theme.spaziaturaSchermo
 import kotlinx.coroutines.launch
 
 /**
@@ -160,20 +162,20 @@ fun AscoltoScreen(vm: OpenLingoViewModel, profilo: ProfiloUtente? = null, onFatt
         // uno scroll verticale (due scroll annidati fanno crashare Compose).
         Column(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 16.dp),
+                .fillMaxWidth()
+                .padding(horizontal = spaziaturaSchermo()),
             verticalArrangement = Arrangement.spacedBy(Spaziature.md)
         ) {
             // Selettore livello: stabile, costruito dai livelli realmente disponibili.
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(Spaziature.sm)
             ) {
                 livelli.forEach { livello ->
                     val selezionato = livello == livelloSelezionato
                     Card(
                         onClick = { livelloSelezionato = livello },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).defaultMinSize(minHeight = 48.dp),
                         colors = CardDefaults.cardColors(
                             containerColor = if (selezionato) {
                                 MaterialTheme.colorScheme.primary
@@ -184,7 +186,7 @@ fun AscoltoScreen(vm: OpenLingoViewModel, profilo: ProfiloUtente? = null, onFatt
                     ) {
                         Text(
                             text = livello,
-                            modifier = Modifier.padding(12.dp),
+                            modifier = Modifier.padding(Spaziature.sm),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = if (selezionato) FontWeight.Bold else FontWeight.Normal,
                             color = if (selezionato) {
@@ -239,7 +241,7 @@ fun AscoltoScreen(vm: OpenLingoViewModel, profilo: ProfiloUtente? = null, onFatt
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = t("Ascolta la frase in tedesco:"),
+                            text = t("Ascolta la frase in ${LingueTarget.PREDEFINITA.nomeItaliano}:"),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )

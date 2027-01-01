@@ -3,6 +3,7 @@
 package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
+import com.alessandro.openlingo.data.LingueTarget
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -1067,7 +1068,7 @@ private fun DettatoUnita(
             )
             Spacer(Modifier.height(Spaziature.sm))
             Text(
-                t("Ascolta la frase e scrivila in tedesco."),
+                t("Ascolta la frase e scrivila in ${LingueTarget.PREDEFINITA.nomeItaliano}."),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold
             )

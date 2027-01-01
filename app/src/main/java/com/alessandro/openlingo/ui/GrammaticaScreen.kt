@@ -131,7 +131,7 @@ fun GrammaticaScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
                 verticalArrangement = Arrangement.spacedBy(Spaziature.md)
             ) {
                 if (!caricato) {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Box(Modifier.fillMaxWidth().heightIn(min = 240.dp), contentAlignment = Alignment.Center) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             CircularProgressIndicator()
                             Spacer(Modifier.height(12.dp))
@@ -139,7 +139,7 @@ fun GrammaticaScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
                         }
                     }
                 } else if (esercizi.isEmpty() && !completato) {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Box(Modifier.fillMaxWidth().heightIn(min = 240.dp), contentAlignment = Alignment.Center) {
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             modifier = Modifier.padding(12.dp)

@@ -1,6 +1,7 @@
 package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
+import com.alessandro.openlingo.data.LingueTarget
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.animation.animateContentSize
@@ -1432,7 +1433,7 @@ private fun SezioneLezionePercorso(
                     modifier = Modifier.fillMaxWidth(),
                     enabled = !verificato,
                     singleLine = true,
-                    placeholder = { Text(t("Scrivi la risposta in tedesco")) }
+                    placeholder = { Text(t("Scrivi la risposta in ${LingueTarget.PREDEFINITA.nomeItaliano}")) }
                 )
             }
 

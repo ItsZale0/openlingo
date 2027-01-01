@@ -1,6 +1,7 @@
 package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
+import com.alessandro.openlingo.data.LingueTarget
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.*
@@ -198,7 +199,7 @@ fun TutorChatScreen(vm: OpenLingoViewModel, onIndietro: (() -> Unit)? = null) {
                     Spacer(Modifier.width(12.dp))
                     Column {
                         Text(
-                            t("Tutor di tedesco"),
+                            t("Tutor di ${LingueTarget.PREDEFINITA.nomeItaliano}"),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold
                         )

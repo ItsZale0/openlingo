@@ -3,7 +3,6 @@ package com.alessandro.openlingo.ui
 import com.alessandro.openlingo.i18n.t
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,17 +12,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -36,8 +31,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.alessandro.openlingo.data.PlacementTest
@@ -112,100 +105,35 @@ fun PlacementTestCard(
 
             if (!finito) {
                 val domanda = domande[indice]
-                LinearProgressIndicator(
-                    progress = { (indice + 1f) / domande.size },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(6.dp)
-                        .clip(MaterialTheme.shapes.extraSmall)
+                IntestazioneEsercizio(
+                    indice,
+                    domande.size,
+                    etichettaSinistra = t("DOMANDA") + " ${indice + 1} " + t("DI") + " ${domande.size} · ${domanda.livello}",
+                    avanzamentoIncluso = true
                 )
+                CardDomandaEsercizio {
+                    Text(
+                        t(domanda.domanda),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                }
                 Spacer(Modifier.height(Spaziature.sm))
-                Text(
-                    t("DOMANDA") + " ${indice + 1} " + t("DI") + " ${domande.size} · ${domanda.livello}",
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Text(
-                    t(domanda.domanda),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(vertical = Spaziature.sm)
-                )
                 domanda.opzioni.forEachIndexed { i, opzione ->
-                    val selezionata = scelta == i
-                    val giusta = i == domanda.corretta
-                    val sfondo = when {
-                        !verificato -> MaterialTheme.colorScheme.surface
-                        giusta -> MaterialTheme.colorScheme.primaryContainer
-                        selezionata -> MaterialTheme.colorScheme.errorContainer
-                        else -> MaterialTheme.colorScheme.surface
-                    }
-                    val testo = when {
-                        verificato && giusta -> MaterialTheme.colorScheme.onPrimaryContainer
-                        verificato && selezionata -> MaterialTheme.colorScheme.onErrorContainer
-                        else -> MaterialTheme.colorScheme.onSurface
-                    }
-                    val cerchio = when {
-                        verificato && giusta -> MaterialTheme.colorScheme.primary
-                        verificato && selezionata -> MaterialTheme.colorScheme.error
-                        selezionata -> MaterialTheme.colorScheme.primary
-                        else -> MaterialTheme.colorScheme.surfaceContainer
-                    }
-                    val suCerchio = when {
-                        verificato && giusta -> MaterialTheme.colorScheme.onPrimary
-                        verificato && selezionata -> MaterialTheme.colorScheme.onError
-                        selezionata -> MaterialTheme.colorScheme.onPrimary
-                        else -> MaterialTheme.colorScheme.onSurfaceVariant
-                    }
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 3.dp)
-                            .selectable(
-                                selected = selezionata,
-                                enabled = !verificato,
-                                role = Role.RadioButton,
-                                onClick = { scelta = i }
-                            ),
-                        shape = MaterialTheme.shapes.medium,
-                        colors = CardDefaults.cardColors(
-                            containerColor = sfondo,
-                            contentColor = testo
-                        ),
-                        border = BorderStroke(
-                            1.dp,
-                            if (selezionata && !verificato) MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.outlineVariant
-                        )
-                    ) {
-                        Row(
-                            Modifier.fillMaxWidth().padding(12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(24.dp)
-                                    .clip(CircleShape)
-                                    .background(cerchio),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    ('A' + i).toString(),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = suCerchio
-                                )
-                            }
-                            Spacer(Modifier.width(Spaziature.sm))
-                            Text(t(opzione), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                            if (verificato && giusta) {
-                                Icon(Icons.Filled.Check, contentDescription = t("Corretta"), modifier = Modifier.size(18.dp))
-                            } else if (verificato && selezionata) {
-                                Icon(Icons.Filled.Close, contentDescription = t("Sbagliata"), modifier = Modifier.size(18.dp))
-                            }
-                        }
-                    }
+                    OpzioneRisposta(
+                        testo = t(opzione),
+                        lettera = ('A' + i),
+                        stato = when {
+                            verificato && i == domanda.corretta -> StatoOpzione.Corretta
+                            verificato && scelta == i -> StatoOpzione.Errata
+                            scelta == i -> StatoOpzione.Selezionata
+                            else -> StatoOpzione.Normale
+                        },
+                        onClick = { if (!verificato) scelta = i },
+                        enabled = !verificato,
+                        etichettaAzione = null
+                    )
                 }
                 Spacer(Modifier.height(Spaziature.sm))
                 if (!verificato) {

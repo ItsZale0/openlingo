@@ -1,6 +1,7 @@
 package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
+import com.alessandro.openlingo.data.LingueTarget
 
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -79,7 +80,7 @@ fun WortlisteScreen(
                 value = query,
                 onValueChange = { query = it },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text(t("Cerca in tedesco o italiano")) },
+                label = { Text(t("Cerca in ${LingueTarget.PREDEFINITA.nomeItaliano} o italiano")) },
                 singleLine = true
             )
             Spacer(Modifier.height(Spaziature.sm))

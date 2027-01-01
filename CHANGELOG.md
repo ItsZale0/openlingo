@@ -2,6 +2,13 @@
 
 All notable changes to OpenLingo are documented here. Release tags: https://github.com/ItsZale0/openlingo/tags
 
+## v1.51.46 — 2027-01-01
+
+### Uniformità UI, stabilità e lingua
+- Completata l'uniformazione degli esercizi sui componenti condivisi (`OpzioneRisposta`, `IntestazioneEsercizio`, `CardDomandaEsercizio`, `PannelloEsito`) in Placement Test, Produzione e Dialoghi, preservando stati, callback e testi.
+- Risolti rischi di layout/crash da `fillMaxSize()` dentro lo scroll verticale di `ScreenScaffold` (Comprensione, Grammatica, Progresso, Ascolto); padding responsive e target tattili da 48dp allineati, clearance inferiore aggiunta alle Impostazioni.
+- Testi brevi dell'interfaccia derivati da `LingueTarget.PREDEFINITA.nomeItaliano`, con fallback inglese «tedesco»→«German» e traduzioni esistenti invariate.
+
 ## v1.51.45 — 2027-01-01
 
 ### Accessibilità e uniformità UI

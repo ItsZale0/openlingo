@@ -1,6 +1,7 @@
 ﻿package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
+import com.alessandro.openlingo.data.LingueTarget
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -317,7 +318,7 @@ fun ProduzioneScrittaScreen(
                 OutlinedTextField(
                     value = testoUtente,
                     onValueChange = { testoUtente = it },
-                    label = { Text(t("Scrivi qui in tedesco...")) },
+                    label = { Text(t("Scrivi qui in ${LingueTarget.PREDEFINITA.nomeItaliano}...")) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(150.dp),

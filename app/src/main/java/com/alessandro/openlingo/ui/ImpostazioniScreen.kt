@@ -367,9 +367,9 @@ fun ImpostazioniScreen(
             modifier = Modifier
                 .padding(inner)
                 .fillMaxSize()
-                
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = spaziaturaSchermo())
+                .padding(bottom = 32.dp)
         ) {
             Column(Modifier.fillMaxWidth()) {
 
@@ -779,7 +779,7 @@ fun ImpostazioniScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.weight(1f)
                         )
-                        IconButton(onClick = { updater.checkForUpdate() }) {
+                        IconButton(onClick = { updater.checkForUpdate() }, modifier = Modifier.size(48.dp)) {
                             Icon(
                                 Icons.Filled.Refresh,
                                 contentDescription = t("Controlla aggiornamenti ora"),

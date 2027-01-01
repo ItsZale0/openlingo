@@ -1,6 +1,7 @@
 package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
+import com.alessandro.openlingo.data.LingueTarget
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
@@ -255,7 +256,7 @@ private fun EsercizioCorrente(
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 enabled = !stato.mostrata,
-                label = { Text(t("La tua risposta in tedesco")) }
+                label = { Text(t("La tua risposta in ${LingueTarget.PREDEFINITA.nomeItaliano}")) }
             )
             Spacer(Modifier.height(10.dp))
             if (!stato.mostrata) {
