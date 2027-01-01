@@ -2,6 +2,13 @@
 
 All notable changes to OpenLingo are documented here. Release tags: https://github.com/ItsZale0/openlingo/tags
 
+## v1.51.47 — 2027-01-01
+
+### Rifinitura finale
+- Nuovo helper `tConLingua` per adattare il nome della lingua target nei testi UI lunghi già tradotti in inglese, senza alterare le traduzioni curate né i testi italiani; applicato a messaggi vocali, saluti del tutor, descrizioni e titoli di Didattica, Podcast, Traduttore, VoiceChat, TutorChat, TutorBubble e Sudtirol.
+- Audit dei colori hardcoded nelle schermate: nessun colore fisso residuo fuori dal tema; target tattile della riproduzione audio in Voice Chat portato a 48dp e uniformata l'indentazione dei contenitori in Impostazioni.
+- Aggiunto test unitario per `tConLingua` (italiano, inglese e lingua target personalizzata); 742 test verdi, 0 warning.
+
 ## v1.51.46 — 2027-01-01
 
 ### Uniformità UI, stabilità e lingua

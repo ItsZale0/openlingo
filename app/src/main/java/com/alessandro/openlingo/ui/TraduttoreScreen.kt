@@ -1,6 +1,7 @@
 package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
+import com.alessandro.openlingo.i18n.tConLingua
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -54,7 +55,7 @@ fun TraduttoreScreen(vm: OpenLingoViewModel) {
                 Spacer(Modifier.height(8.dp))
 
                 Text(
-                    t("Traduci parole e frasi dal tedesco all'italiano. Ogni parola è un tassello!"),
+                    tConLingua("Traduci parole e frasi dal tedesco all'italiano. Ogni parola è un tassello!"),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

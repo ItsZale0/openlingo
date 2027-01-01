@@ -126,8 +126,8 @@ fun GlassCard(
     Card(
         modifier = modifier.fillMaxWidth().clip(shape),
         shape = shape,
-        colors = CardDefaults.cardColors(containerColor = settingsGlassColor()),
-            ) { Column(Modifier.padding(horizontal = 18.dp, vertical = 16.dp), content = { content() }) }
+        colors = CardDefaults.cardColors(containerColor = settingsGlassColor())
+    ) { Column(Modifier.padding(horizontal = 18.dp, vertical = 16.dp), content = { content() }) }
 }
 
 /** Sezione impostazioni a tendina: header cliccabile con chevron + contenuto espandibile. */
@@ -143,8 +143,8 @@ private fun SettingsExpandableSection(
     Card(
         modifier = modifier.fillMaxWidth().clip(GlassShape).animateContentSize(),
         shape = GlassShape,
-        colors = CardDefaults.cardColors(containerColor = settingsGlassColor()),
-            ) {
+        colors = CardDefaults.cardColors(containerColor = settingsGlassColor())
+    ) {
         Column(Modifier.padding(horizontal = 18.dp, vertical = 14.dp)) {
             Row(
                 modifier = Modifier

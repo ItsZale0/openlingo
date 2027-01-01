@@ -1,6 +1,7 @@
 package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
+import com.alessandro.openlingo.i18n.tConLingua
 import com.alessandro.openlingo.data.LingueTarget
 
 import androidx.compose.animation.animateContentSize
@@ -86,7 +87,7 @@ fun TutorChatScreen(vm: OpenLingoViewModel, onIndietro: (() -> Unit)? = null) {
             // Id unici per posizione: la stessa frase inviata due volte non deve collidere.
             messaggi = (if (storico.isNotEmpty()) storico else listOf(
                 MessaggioTutor(
-                    testo = t("Ciao! Sono il tuo tutor di tedesco. Chiedimi quello che vuoi: grammatica, esempi, esercizi, dubbi. Rispondo in italiano."),
+                    testo = tConLingua("Ciao! Sono il tuo tutor di tedesco. Chiedimi quello che vuoi: grammatica, esempi, esercizi, dubbi. Rispondo in italiano."),
                     daUtente = false
                 )
             )).mapIndexed { i, m -> m.copy(id = i.toLong()) }

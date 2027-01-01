@@ -1,6 +1,7 @@
 package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
+import com.alessandro.openlingo.i18n.tConLingua
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -464,7 +465,7 @@ private enum class Tappa(
     val minuti: Int,
     val icona: ImageVector
 ) {
-    BUSSOLA(t("Bussola"), t("Il tedesco è logico"), 2, Icons.Filled.Lightbulb),
+    BUSSOLA(t("Bussola"), tConLingua("Il tedesco è logico"), 2, Icons.Filled.Lightbulb),
     INPUT("Input", t("Leggi e ascolta"), 6, Icons.AutoMirrored.Filled.MenuBook),
     RACCOLTA(t("Raccolta"), t("Parole dentro le frasi"), 5, Icons.Filled.Bookmark),
     SHADOWING("Shadowing", t("Ripeti ad alta voce"), 4, Icons.Filled.GraphicEq),
@@ -630,7 +631,7 @@ private fun PassoBussola(
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        t("Il tedesco non è caos."),
+                        tConLingua("Il tedesco non è caos."),
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -869,7 +870,7 @@ private fun PassoInput(
                     color = MaterialTheme.colorScheme.errorContainer
                 ) {
                     Text(
-                        t("La voce tedesca non risponde: il telefono non ha un motore di sintesi con l'audio in tedesco. Controlla Impostazioni di sistema → Sintesi vocale. La sessione funziona lo stesso, ma senza audio."),
+                        tConLingua("La voce tedesca non risponde: il telefono non ha un motore di sintesi con l'audio in tedesco. Controlla Impostazioni di sistema → Sintesi vocale. La sessione funziona lo stesso, ma senza audio."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onErrorContainer,
                         modifier = Modifier.padding(12.dp)
@@ -1844,7 +1845,7 @@ private fun PassoAscolto(
                     color = MaterialTheme.colorScheme.errorContainer
                 ) {
                     Text(
-                        t("La voce tedesca non risponde: controlla Impostazioni di sistema → Sintesi vocale."),
+                        tConLingua("La voce tedesca non risponde: controlla Impostazioni di sistema → Sintesi vocale."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onErrorContainer,
                         modifier = Modifier.padding(12.dp)

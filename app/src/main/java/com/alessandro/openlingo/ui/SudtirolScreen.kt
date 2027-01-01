@@ -1,6 +1,7 @@
 package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
+import com.alessandro.openlingo.i18n.tConLingua
 
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -81,7 +82,7 @@ fun SudtirolScreen(
             when (sezione) {
                 SezioneSudtirol.VARIANTI -> {
                     Text(
-                        t("Variante austriaca → tedesco standard"),
+                        tConLingua("Variante austriaca → tedesco standard"),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold
                     )

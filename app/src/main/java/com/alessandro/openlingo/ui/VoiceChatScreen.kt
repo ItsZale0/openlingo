@@ -1,6 +1,7 @@
 package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
+import com.alessandro.openlingo.i18n.tConLingua
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.animation.animateContentSize
@@ -51,7 +52,7 @@ fun VoiceChatScreen(vm: OpenLingoViewModel, onIndietro: () -> Unit) {
         mutableStateOf(
             listOf(
                 MessaggioVoiceChat(
-                    testo = t("Ciao! Sono il tuo tutor di tedesco. Parla con me in tedesco, ti risponderò e ti correggerò alla fine. Tieni premuto il microfono per parlare."),
+                    testo = tConLingua("Ciao! Sono il tuo tutor di tedesco. Parla con me in tedesco, ti risponderò e ti correggerò alla fine. Tieni premuto il microfono per parlare."),
                     daUtente = false
                 )
             )
@@ -266,7 +267,7 @@ fun MessaggioBubble(msg: MessaggioVoiceChat, ttsHelper: TtsHelper) {
                     Spacer(Modifier.height(4.dp))
                     IconButton(
                         onClick = { ttsHelper.speak(msg.testo) },
-                        modifier = Modifier.size(24.dp)
+                        modifier = Modifier.size(48.dp)
                     ) {
                         Icon(
                             Icons.AutoMirrored.Filled.VolumeUp,

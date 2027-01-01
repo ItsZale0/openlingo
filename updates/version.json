@@ -1,8 +1,8 @@
 {
-    "changelog": "Uniformazione completa degli esercizi sui componenti condivisi in Placement Test, Produzione e Dialoghi; corretti rischi di layout/crash da fillMaxSize() dentro lo scroll di ScreenScaffold e allineati padding, clearance inferiore e target tattili da 48dp; testi UI brevi derivati da LingueTarget.PREDEFINITA con fallback inglese tedesco→German.",
+    "changelog": "Rifinitura finale: testi UI visibili con nome della lingua target derivato da LingueTarget tramite tConLingua, preservando le traduzioni inglesi curate; audit dei colori hardcoded completato e target tattile portato a 48dp nella chat vocale.",
     "minVersionCode": 0,
-    "versionName": "1.51.46",
-    "versionCode": 369,
-    "apkSha256": "7deed2cf9578a3740876f23bdb30eb66185aaa2bcec5b9bec52dad9a3c349e76",
-    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.46/OpenLingo-v1.51.46.apk"
+    "versionName": "1.51.47",
+    "versionCode": 370,
+    "apkSha256": "63eb14997f661a835f6ed5b92473da6f435e00d02fdc4a16bc620a81f0bd8fd2",
+    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.47/OpenLingo-v1.51.47.apk"
 }

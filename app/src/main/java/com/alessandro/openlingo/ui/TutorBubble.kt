@@ -1,6 +1,7 @@
 package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
+import com.alessandro.openlingo.i18n.tConLingua
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -93,7 +94,7 @@ fun TutorBubble(vm: OpenLingoViewModel) {
         // Id unici per posizione: piu' messaggi identici devono restare distinguibili.
         messaggi = (if (storico.isNotEmpty()) storico else listOf(
             MessaggioTutor(
-                testo = t("Ciao! Sono il tuo tutor di tedesco. Chiedimi grammatica, esempi o dubbi. Rispondo in italiano."),
+                testo = tConLingua("Ciao! Sono il tuo tutor di tedesco. Chiedimi grammatica, esempi o dubbi. Rispondo in italiano."),
                 daUtente = false
             )
         )).mapIndexed { i, m -> m.copy(id = i.toLong()) }

@@ -1,6 +1,7 @@
 ﻿package com.alessandro.openlingo.ui
 
 import com.alessandro.openlingo.i18n.t
+import com.alessandro.openlingo.i18n.tConLingua
 
 import android.content.Intent
 import android.net.Uri
@@ -318,7 +319,7 @@ private fun HeroPodcast() {
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                t("Il tedesco che si parla davvero"),
+                tConLingua("Il tedesco che si parla davvero"),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface

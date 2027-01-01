@@ -1,5 +1,8 @@
 package com.alessandro.openlingo.i18n
 
+import com.alessandro.openlingo.data.LinguaTarget
+import com.alessandro.openlingo.data.LingueTarget
+
 /**
  * Runtime translation layer (IT -> EN).
  *
@@ -10950,3 +10953,19 @@ object Traduttore {
 
 /** Short alias used at the call sites. */
 fun t(testo: String): String = Traduttore.traduci(testo)
+
+/**
+ * Traduce [testo] come [t] e sostituisce il nome della lingua italiana con quello
+ * della lingua target corrente (IT: "tedesco" -> target.nomeItaliano, EN: "German"
+ * -> target.nomeInglese). Preserva le traduzioni EN gia' curate.
+ */
+fun tConLingua(testo: String, target: LinguaTarget = LingueTarget.PREDEFINITA): String {
+    val tradotto = t(testo)
+    val nome = if (Traduttore.lingua == "en") {
+        target.nomeInglese.replaceFirstChar { it.uppercase() }
+    } else {
+        target.nomeItaliano
+    }
+    val da = if (Traduttore.lingua == "en") "German" else "tedesco"
+    return tradotto.replace(da, nome)
+}
