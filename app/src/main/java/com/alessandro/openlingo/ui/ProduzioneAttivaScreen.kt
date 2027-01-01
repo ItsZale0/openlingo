@@ -31,6 +31,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,12 +61,12 @@ fun ProduzioneAttivaScreen(
     val livello = profilo?.stato?.progresso?.livelloCorrente?.codiceBreve() ?: "A1"
     val tts = rememberTtsHelper(LocalContext.current, LingueTarget.PREDEFINITA.locale)
 
-    var tipo by remember { mutableStateOf(TipoProduttivo.TRADUZIONE) }
+    var tipo by rememberSaveable { mutableStateOf(TipoProduttivo.TRADUZIONE) }
     val esercizi = remember(livello, tipo) {
         BancaProduttiva.perLivello(livello, tipo).ifEmpty { BancaProduttiva.perTipo(tipo) }
     }
     var indice by remember(tipo, livello) { mutableIntStateOf(0) }
-    var input by remember(tipo, livello, indice) { mutableStateOf("") }
+    var input by rememberSaveable(tipo, livello, indice) { mutableStateOf("") }
     var esito by remember(tipo, livello, indice) { mutableStateOf<Boolean?>(null) }
     var corrette by remember(tipo, livello) { mutableIntStateOf(0) }
     var fatte by remember(tipo, livello) { mutableIntStateOf(0) }

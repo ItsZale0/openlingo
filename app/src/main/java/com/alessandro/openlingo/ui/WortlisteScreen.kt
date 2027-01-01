@@ -33,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,9 +51,9 @@ fun WortlisteScreen(
     vm: OpenLingoViewModel,
     onIndietro: () -> Unit = {}
 ) {
-    var query by remember { mutableStateOf("") }
-    var tema by remember { mutableStateOf<String?>(null) }
-    var livello by remember { mutableStateOf<String?>(null) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var tema by rememberSaveable { mutableStateOf<String?>(null) }
+    var livello by rememberSaveable { mutableStateOf<String?>(null) }
     var aggiunte by remember { mutableStateOf<Set<String>>(emptySet()) }
     val temi = remember { WortlisteB1.temi }
     val livelli = remember { WortlisteB1.livelli }

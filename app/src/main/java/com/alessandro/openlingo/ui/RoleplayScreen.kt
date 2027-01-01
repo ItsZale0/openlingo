@@ -16,6 +16,7 @@ import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.*
 import androidx.compose.material3.CardDefaults
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -343,7 +344,7 @@ private fun ModelloSelector(
     modello: String?,
     onModelloCambiato: (String?) -> Unit
 ) {
-    var espanso by remember { mutableStateOf(false) }
+    var espanso by rememberSaveable { mutableStateOf(false) }
     val modelli = listOf(
         null to t("Automatico (sceglie il più veloce)"),
         "nvidia/nemotron-3.5-lightning:free" to "Nemotron 3.5 Lightning (free)",

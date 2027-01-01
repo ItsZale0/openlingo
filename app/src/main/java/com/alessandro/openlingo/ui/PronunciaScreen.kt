@@ -45,6 +45,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -146,7 +147,7 @@ fun PronunciaScreen(
     val context = LocalContext.current
     val tts = rememberTtsHelper(context, LingueTarget.PREDEFINITA.locale)
     val registratore = remember { RegistratoreAudio(context) }
-    var sezione by remember { mutableStateOf(SezionePronuncia.COPPIE) }
+    var sezione by rememberSaveable { mutableStateOf(SezionePronuncia.COPPIE) }
     var idAttivo by remember { mutableStateOf<String?>(null) }
     var registrando by remember { mutableStateOf(false) }
     var permessoNegato by remember { mutableStateOf(false) }

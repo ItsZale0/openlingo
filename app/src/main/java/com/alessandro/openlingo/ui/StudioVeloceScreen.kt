@@ -150,8 +150,8 @@ fun StudioVeloceScreen(
             ?.takeIf { it.isNotBlank() }
     }
 
-    var mostraSelettore by remember { mutableStateOf(false) }
-    var mostraMenu by remember { mutableStateOf(false) }
+    var mostraSelettore by rememberSaveable { mutableStateOf(false) }
+    var mostraMenu by rememberSaveable { mutableStateOf(false) }
     var mostraPiano by rememberSaveable { mutableStateOf(false) }
     // La lezione non occupa più la home: si apre solo quando l'utente sceglie
     // di continuare il percorso. Così la schermata iniziale resta pulita.

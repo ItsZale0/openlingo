@@ -2,6 +2,12 @@
 
 All notable changes to OpenLingo are documented here. Release tags: https://github.com/ItsZale0/openlingo/tags
 
+## v1.51.49 — 2027-01-01
+
+### Sopravvivenza dello stato UI
+- Convertiti da `remember` a `rememberSaveable` i soli stati UI trivialmente salvabili (String, Int, Boolean, enum): ricerche e filtri in Lessico, Wortliste e NuoveParole; sezioni/tab in Pronuncia, Sudtirol e Produzione Attiva; menu espandibili in GlassUi, Impostazioni, Studio Veloce, Roleplay e TutorChat; visibilità della traduzione per battuta in Dialoghi.
+- Aggiunto test Compose con `StateRestorationTester` che verifica il ripristino di `GlassDropdown` dopo il salvataggio dello stato; logica di apprendimento, chiamate al ViewModel e testi esistenti invariati; 753 test verdi, 0 warning.
+
 ## v1.51.48 — 2027-01-01
 
 ### Test UI Compose su JVM

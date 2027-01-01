@@ -193,7 +193,7 @@ private fun <T : Any> DropdownSelector(
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var expanded by remember { mutableStateOf(false) }
+    var expanded by rememberSaveable { mutableStateOf(false) }
     val currentLabel = options.find { it.first == selected }?.second ?: "-"
     ExposedDropdownMenuBox(
         expanded = expanded,

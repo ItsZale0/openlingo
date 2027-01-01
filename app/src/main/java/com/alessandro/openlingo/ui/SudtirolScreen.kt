@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,7 +54,7 @@ fun SudtirolScreen(
     onIndietro: () -> Unit = {}
 ) {
     val tts = rememberTtsHelper(LocalContext.current, LingueTarget.PREDEFINITA.locale)
-    var sezione by remember { mutableStateOf(SezioneSudtirol.VARIANTI) }
+    var sezione by rememberSaveable { mutableStateOf(SezioneSudtirol.VARIANTI) }
 
     ScreenScaffold(t("Alto Adige / Austria"), onBack = onIndietro) {
         Column(

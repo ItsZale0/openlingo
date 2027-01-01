@@ -45,6 +45,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -109,8 +110,8 @@ fun LessicoScreen(
     val paroleProfilo by vm.parole.collectAsStateWithLifecycle(emptyList())
     val caricamento by vm.caricamento.collectAsStateWithLifecycle(false)
 
-    var livelloScelto by remember { mutableStateOf("A1") }
-    var query by remember { mutableStateOf("") }
+    var livelloScelto by rememberSaveable { mutableStateOf("A1") }
+    var query by rememberSaveable { mutableStateOf("") }
 
     val chiaviProfilo = remember(paroleProfilo) {
         paroleProfilo.mapTo(HashSet()) { LessicoLivelli.chiaveParola(it.german, it.article) }

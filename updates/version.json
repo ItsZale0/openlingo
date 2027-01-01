@@ -1,8 +1,8 @@
 {
-    "changelog": "Infrastruttura per test UI Compose su JVM con Robolectric e copertura dei componenti condivisi degli esercizi (OpzioneRisposta, IntestazioneEsercizio, CardDomandaEsercizio, PannelloEsito): click, disabilitazione, ascolto, altezza minima 48dp, lettere, stati di esito e riduzione del movimento.",
+    "changelog": "Sopravvivenza dello stato UI alla rotazione e alla ricreazione del processo: ricerche, filtri, selezioni di livello/tipo, menu a tendina e toggle convertiti da remember a rememberSaveable solo per tipi trivialmente salvabili (String, Int, Boolean ed enum), senza cambiare logica di apprendimento, chiamate al ViewModel né testi; aggiunto test Compose di ripristino dello stato.",
     "minVersionCode": 0,
-    "versionName": "1.51.48",
-    "versionCode": 371,
-    "apkSha256": "7b00bf7b9fba71af577e8fbaf16f43b19c37fd1370cf38475f66887011d70188",
-    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.48/OpenLingo-v1.51.48.apk"
+    "versionName": "1.51.49",
+    "versionCode": 372,
+    "apkSha256": "2f38473dc7d41260cd34500798b0b8d7c7f7e56624ed161196e8c360095c488f",
+    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.49/OpenLingo-v1.51.49.apk"
 }

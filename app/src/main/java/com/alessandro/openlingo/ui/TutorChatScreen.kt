@@ -21,6 +21,7 @@ import androidx.compose.material3.*
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.buildAnnotatedString
@@ -306,7 +307,7 @@ private fun ModelloSelector(
     modelli: List<Pair<String?, String>>,
     onModelloCambiato: (String?) -> Unit
 ) {
-    var espanso by remember { mutableStateOf(false) }
+    var espanso by rememberSaveable { mutableStateOf(false) }
     val etichetta = modelli.firstOrNull { it.first == modello }?.second
         ?: modello?.substringAfterLast('/')?.replaceFirstChar { it.uppercase() }
         ?: t("Automatico")
@@ -346,7 +347,7 @@ private fun RagionamentoSelector(ragionamento: String?, onCambia: (String?) -> U
         "medium" to t("Ragionamento: Medio"),
         "high" to t("Ragionamento: Alto")
     )
-    var espanso by remember { mutableStateOf(false) }
+    var espanso by rememberSaveable { mutableStateOf(false) }
     val etichetta = opzioni.firstOrNull { it.first == ragionamento }?.second ?: t("Ragionamento: Auto")
     Box(
         modifier = Modifier

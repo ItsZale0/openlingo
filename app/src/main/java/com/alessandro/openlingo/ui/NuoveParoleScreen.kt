@@ -47,6 +47,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -71,9 +72,9 @@ fun NuoveParoleScreen(vm: OpenLingoViewModel, onIndietro: () -> Unit = {}) {
     val lezioni: List<Int> by vm.numeriLezioni.collectAsStateWithLifecycle(emptyList())
     val caricamento: Boolean by vm.caricamento.collectAsStateWithLifecycle(false)
 
-    var ricerca by remember { mutableStateOf("") }
-    var lezioneFiltrata by remember { mutableStateOf<Int?>(null) }
-    var mostraAggiungiParola by remember { mutableStateOf(false) }
+    var ricerca by rememberSaveable { mutableStateOf("") }
+    var lezioneFiltrata by rememberSaveable { mutableStateOf<Int?>(null) }
+    var mostraAggiungiParola by rememberSaveable { mutableStateOf(false) }
     val customWordsAbilitate by vm.enableCustomWords.collectAsStateWithLifecycle(false)
 
     // un solo motore TTS per tutta la schermata, non uno per riga
