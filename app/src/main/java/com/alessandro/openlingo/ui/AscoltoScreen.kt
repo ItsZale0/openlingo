@@ -43,6 +43,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.AscoltoData
 import com.alessandro.openlingo.data.DeduplicaEsercizi
 import com.alessandro.openlingo.data.EsercizioAscolto
+import com.alessandro.openlingo.data.OpzioniQuiz
 import com.alessandro.openlingo.data.local.ProfiloUtente
 
 import com.alessandro.openlingo.data.remote.EsercizioGenerato
@@ -222,6 +223,13 @@ fun AscoltoScreen(vm: OpenLingoViewModel, profilo: ProfiloUtente? = null, onFatt
 
             if (!completato && esercizi.isNotEmpty() && indice in esercizi.indices) {
                 val esercizio = esercizi[indice]
+                val mescolate = remember(esercizio) {
+                    OpzioniQuiz.mescola(
+                        esercizio.opzioni,
+                        esercizio.rispostaCorretta,
+                        esercizio.id.ifBlank { esercizio.domanda }
+                    )
+                }
 
                 IntestazioneEsercizio(
                     indice,
@@ -282,12 +290,12 @@ fun AscoltoScreen(vm: OpenLingoViewModel, profilo: ProfiloUtente? = null, onFatt
                     Text(t(esercizio.domanda), style = MaterialTheme.typography.bodyLarge)
                 }
 
-                esercizio.opzioni.forEachIndexed { index, opzione ->
+                mescolate.opzioni.forEachIndexed { index, opzione ->
                     val selezionato = rispostaSelezionata == index
                     OpzioneRisposta(
                         testo = t(opzione),
                         stato = when {
-                            risultato != null && index == esercizio.rispostaCorretta -> StatoOpzione.Corretta
+                            risultato != null && index == mescolate.corretta -> StatoOpzione.Corretta
                             risultato != null && selezionato -> StatoOpzione.Errata
                             else -> StatoOpzione.Normale
                         },
@@ -295,7 +303,7 @@ fun AscoltoScreen(vm: OpenLingoViewModel, profilo: ProfiloUtente? = null, onFatt
                         onClick = {
                             if (risultato == null) {
                                 rispostaSelezionata = index
-                                val giusto = index == esercizio.rispostaCorretta
+                                val giusto = index == mescolate.corretta
                                 risultato = giusto
                                 if (giusto) punteggio++
                                 // Solo gli esercizi AI hanno un id da segnare come

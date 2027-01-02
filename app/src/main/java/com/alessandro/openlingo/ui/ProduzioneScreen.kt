@@ -36,6 +36,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import com.alessandro.openlingo.data.DeduplicaEsercizi
+import com.alessandro.openlingo.data.OpzioniQuiz
 import com.alessandro.openlingo.data.local.DomandaTest
 import com.alessandro.openlingo.data.local.LivelloCEFR
 import com.alessandro.openlingo.data.local.TipoDomanda
@@ -152,6 +153,13 @@ fun ProduzioneScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
 
             FaseProduzione.DOMANDA -> {
                 val domanda = elenco[indice]
+                val mescolate = remember(domanda) {
+                    OpzioniQuiz.mescola(
+                        domanda.opzioni,
+                        domanda.rispostaCorretta,
+                        domanda.id.ifBlank { domanda.domanda }
+                    )
+                }
 
                 // Spiegazione + pulsanti (solo quando la risposta e' fatta)
                 val mostraSpiegazione = risultato != null
@@ -185,19 +193,19 @@ fun ProduzioneScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
                 Spacer(Modifier.height(8.dp))
 
                 // Opzioni
-                domanda.opzioni.forEachIndexed { index, opzione ->
+                mescolate.opzioni.forEachIndexed { index, opzione ->
                     val selezionato = rispostaSelezionata == index
                     OpzioneRisposta(
                         testo = opzione,
                         stato = when {
-                            risultato != null && index == domanda.rispostaCorretta -> StatoOpzione.Corretta
+                            risultato != null && index == mescolate.corretta -> StatoOpzione.Corretta
                             risultato != null && selezionato -> StatoOpzione.Errata
                             else -> StatoOpzione.Normale
                         },
                         onClick = {
                             if (risultato == null) {
                                 rispostaSelezionata = index
-                                risultato = index == domanda.rispostaCorretta
+                                risultato = index == mescolate.corretta
                                 if (risultato == true) punteggio++
                                 vm.segnaEsercizioCompletato(TipoEsercizio.PRODUZIONE, domanda.id)
                             }

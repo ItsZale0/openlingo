@@ -42,6 +42,7 @@ import androidx.compose.material3.TextButton
 import com.alessandro.openlingo.data.QuizData
 import com.alessandro.openlingo.data.remote.TipoEsercizio
 import com.alessandro.openlingo.data.DeduplicaEsercizi
+import com.alessandro.openlingo.data.OpzioniQuiz
 import com.alessandro.openlingo.data.local.DomandaTest
 import com.alessandro.openlingo.data.local.LivelloCEFR
 import com.alessandro.openlingo.data.local.TipoDomanda
@@ -185,6 +186,13 @@ fun ComprensioneScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
                     }
                 } else if (!completato && indice in elenco.indices) {
                     val domanda = elenco[indice]
+                    val mescolate = remember(domanda) {
+                        OpzioniQuiz.mescola(
+                            domanda.opzioni,
+                            domanda.rispostaCorretta,
+                            domanda.id.ifBlank { domanda.domanda }
+                        )
+                    }
 
                     // Progress
                     IntestazioneEsercizio(
@@ -302,12 +310,12 @@ fun ComprensioneScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
                     }
 
                     // Opzioni
-                    domanda.opzioni.forEachIndexed { index, opzione ->
+                    mescolate.opzioni.forEachIndexed { index, opzione ->
                         val selezionato = rispostaSelezionata == index
                         OpzioneRisposta(
                             testo = t(opzione),
                             stato = when {
-                                risultato != null && index == domanda.rispostaCorretta -> StatoOpzione.Corretta
+                                risultato != null && index == mescolate.corretta -> StatoOpzione.Corretta
                                 risultato != null && selezionato -> StatoOpzione.Errata
                                 else -> StatoOpzione.Normale
                             },
@@ -317,7 +325,7 @@ fun ComprensioneScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
                             onClick = {
                                 if (risultato == null) {
                                     rispostaSelezionata = index
-                                    risultato = index == domanda.rispostaCorretta
+                                    risultato = index == mescolate.corretta
                                     if (risultato == true) {
                                         punteggio++
                                     }

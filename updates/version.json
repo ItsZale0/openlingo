@@ -1,8 +1,8 @@
 {
-    "changelog": "Rifiniture minori dalle schermate di esercizio: rimossi import duplicati in DialoghiScreen e GrammaticaScreen, ripristinati risposta, risultato, punteggio, completamento ed errori al nuovo tentativo in GrammaticaScreen e ComprensioneScreen, disabilitate le opzioni già risposte in GenderTrainerScreen mantenendo i colori di esito, e mostrato il punteggio di DialoghiScreen solo dopo aver risposto a tutte le domande.",
+    "changelog": "Opzioni delle domande a scelta multipla mescolate in modo deterministico per domanda: la risposta corretta non è più quasi sempre la prima, senza modificare i dati salvati né i testi mostrati.",
     "minVersionCode": 0,
-    "versionName": "1.51.51",
-    "versionCode": 374,
-    "apkSha256": "33670f36dfd44996081b5fc17e5913960c4706d7fad609a6f06d6bedc6751d19",
-    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.51/OpenLingo-v1.51.51.apk"
+    "versionName": "1.51.52",
+    "versionCode": 375,
+    "apkSha256": "5d2e03c1f3b49e7f9826d2f723b4343405e10a06f905b6c72ed2591349f1f2e6",
+    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.52/OpenLingo-v1.51.52.apk"
 }

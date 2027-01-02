@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.EserciziLessico
 import com.alessandro.openlingo.data.LessicoLivelli
+import com.alessandro.openlingo.data.OpzioniQuiz
 import com.alessandro.openlingo.data.TipoEsercizioLessico
 import com.alessandro.openlingo.ui.theme.AltezzaBottonePrincipale
 import com.alessandro.openlingo.ui.theme.dimensioneContenuto
@@ -194,6 +195,9 @@ private fun EsercizioCorrente(
     onAscolta: () -> Unit
 ) {
     var testo by remember(stato.indice) { mutableStateOf("") }
+    val opzioniMescolate = remember(esercizio) {
+        OpzioniQuiz.mescola(esercizio.opzioni, 0, esercizio.domanda).opzioni
+    }
 
     // Il contenuto può superare l'altezza su schermi piccoli: scroll interno.
     Column(
@@ -234,7 +238,7 @@ private fun EsercizioCorrente(
         Spacer(Modifier.height(16.dp))
 
         if (esercizio.aScelta) {
-            esercizio.opzioni.forEach { opzione ->
+            opzioniMescolate.forEach { opzione ->
                 val scelta = stato.mostrata && stato.rispostaData.trim() == opzione.trim()
                 val giusta = stato.mostrata && opzione.trim() == esercizio.corretta.trim()
                 OpzioneRisposta(

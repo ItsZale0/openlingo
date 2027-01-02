@@ -107,6 +107,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.Composto
 import com.alessandro.openlingo.data.CoperturaLessicale
 import com.alessandro.openlingo.data.DidatticaImmersione
+import com.alessandro.openlingo.data.OpzioniQuiz
 import com.alessandro.openlingo.data.DomandaComprensione
 import com.alessandro.openlingo.data.FraseImmersione
 import com.alessandro.openlingo.data.FraseShadowing
@@ -1151,7 +1152,10 @@ private fun SchedaDomanda(
     scelta: Int?,
     onScegli: (Int) -> Unit
 ) {
-    val rispostaGiusta = domanda.corretta(scelta)
+    val mescolate = remember(domanda) {
+        OpzioniQuiz.mescola(domanda.opzioni, domanda.rispostaCorretta, domanda.domanda)
+    }
+    val rispostaGiusta = scelta == mescolate.corretta
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
@@ -1166,9 +1170,9 @@ private fun SchedaDomanda(
                 fontWeight = FontWeight.SemiBold
             )
             Spacer(Modifier.height(8.dp))
-            domanda.opzioni.forEachIndexed { i, opzione ->
+            mescolate.opzioni.forEachIndexed { i, opzione ->
                 val selezionata = scelta == i
-                val corretta = scelta != null && i == domanda.rispostaCorretta
+                val corretta = scelta != null && i == mescolate.corretta
                 OpzioneRisposta(
                     testo = t(opzione),
                     stato = when {

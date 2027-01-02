@@ -2,6 +2,13 @@
 
 All notable changes to OpenLingo are documented here. Release tags: https://github.com/ItsZale0/openlingo/tags
 
+## v1.51.52 — 2027-01-02
+
+### Opzioni mescolate nelle domande a scelta multipla
+- Nuovo helper `OpzioniQuiz.mescola`: permutazione deterministica delle opzioni in base all'identità della domanda, con ricalcolo dell'indice della risposta corretta; applicato solo in fase di presentazione, senza alterare i dati salvati.
+- Mescolatura e punteggio coerenti in AscoltoScreen, ComprensioneScreen, GrammaticaScreen, ProduzioneScreen, StudioVeloceScreen, UnitaGrammaticaScreen, DidatticaScreen, PlacementTestCard, DialoghiScreen, EserciziLessicoScreen e VerificaScreen; registrazione errori in GrammaticaScreen sempre per testo originale.
+- Aggiunti test unitari su permutazione, remap della risposta corretta, determinismo, casi limite e distribuzione della posizione corretta.
+
 ## v1.51.51 — 2027-01-01
 
 ### Rifiniture schermate di esercizio

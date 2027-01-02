@@ -42,6 +42,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.Dialoghi
 import com.alessandro.openlingo.data.Dialoghi.DialogoAscolto
 import com.alessandro.openlingo.data.LingueTarget
+import com.alessandro.openlingo.data.OpzioniQuiz
 import com.alessandro.openlingo.data.RotoreEsercizi
 import com.alessandro.openlingo.ui.theme.Spaziature
 
@@ -214,6 +215,9 @@ fun DialoghiScreen(
             )
             var risposte by remember(dialogo.id) { mutableStateOf<Map<Int, Int>>(emptyMap()) }
             dialogo.domande.forEachIndexed { qi, domanda ->
+                val mescolate = remember(dialogo.id, domanda.domanda) {
+                    OpzioniQuiz.mescola(domanda.opzioni, domanda.corretta, "${dialogo.id}-${domanda.domanda}")
+                }
                 val scelta = risposte[qi]
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -222,9 +226,9 @@ fun DialoghiScreen(
                     Column(Modifier.fillMaxWidth().padding(Spaziature.md)) {
                         Text(t(domanda.domanda), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
                         Spacer(Modifier.height(Spaziature.xs))
-                        domanda.opzioni.forEachIndexed { oi, opzione ->
+                        mescolate.opzioni.forEachIndexed { oi, opzione ->
                             val verificato = scelta != null
-                            val giusta = oi == domanda.corretta
+                            val giusta = oi == mescolate.corretta
                             OpzioneRisposta(
                                 testo = t(opzione),
                                 stato = when {
@@ -242,7 +246,15 @@ fun DialoghiScreen(
             }
             if (dialogo.domande.isNotEmpty() && dialogo.domande.indices.all { it in risposte }) {
                 Spacer(Modifier.height(Spaziature.sm))
-                val punteggio = dialogo.domande.indices.count { risposte[it] == dialogo.domande[it].corretta }
+                val punteggio = dialogo.domande.indices.count { qi ->
+                    val d = dialogo.domande[qi]
+                    val corretta = OpzioniQuiz.mescola(
+                        d.opzioni,
+                        d.corretta,
+                        "${dialogo.id}-${d.domanda}"
+                    ).corretta
+                    risposte[qi] == corretta
+                }
                 Text(
                     t("Punteggio") + ": $punteggio / ${dialogo.domande.size}",
                     style = MaterialTheme.typography.titleSmall,

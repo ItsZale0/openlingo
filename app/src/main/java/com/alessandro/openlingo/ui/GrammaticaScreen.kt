@@ -30,6 +30,7 @@ import java.net.URLEncoder
 import com.alessandro.openlingo.data.GrammaticaB1
 import com.alessandro.openlingo.data.DeduplicaEsercizi
 import com.alessandro.openlingo.data.EsercizioGrammatica
+import com.alessandro.openlingo.data.OpzioniQuiz
 import com.alessandro.openlingo.data.toEsercizioGrammatica
 import com.alessandro.openlingo.data.remote.TipoEsercizio
 import androidx.compose.material3.CircularProgressIndicator
@@ -163,6 +164,13 @@ fun GrammaticaScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
                     }
                 } else if (!completato && indice in esercizi.indices) {
                     val esercizio = esercizi[indice]
+                    val mescolate = remember(esercizio) {
+                        OpzioniQuiz.mescola(
+                            esercizio.opzioni,
+                            esercizio.rispostaCorretta,
+                            esercizio.id.ifBlank { esercizio.domanda }
+                        )
+                    }
 
                     // Categoria
                     AssistChip(
@@ -229,12 +237,12 @@ fun GrammaticaScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
                     }
 
                     // Opzioni con traduttore e TTS
-                    esercizio.opzioni.forEachIndexed { index, opzione ->
+                    mescolate.opzioni.forEachIndexed { index, opzione ->
                         val selezionato = rispostaSelezionata == index
                         OpzioneRisposta(
                             testo = opzione,
                             stato = when {
-                                risultato != null && index == esercizio.rispostaCorretta -> StatoOpzione.Corretta
+                                risultato != null && index == mescolate.corretta -> StatoOpzione.Corretta
                                 risultato != null && selezionato -> StatoOpzione.Errata
                                 else -> StatoOpzione.Normale
                             },
@@ -269,16 +277,18 @@ fun GrammaticaScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
                             onClick = {
                                 if (risultato == null) {
                                     rispostaSelezionata = index
-                                    risultato = index == esercizio.rispostaCorretta
+                                    risultato = index == mescolate.corretta
                                     if (risultato == true) {
                                         punteggio++
                                     } else {
                                         erroriRef.add(esercizio.domanda)
+                                        // Loggati per testo (non per indice): la permutazione
+                                        // conserva gli stessi valori dell'esercizio originale.
                                         vm.registraErrore(
                                             tipo = "grammatica",
                                             domanda = esercizio.domanda,
-                                            rispostaCorretta = esercizio.opzioni.getOrElse(esercizio.rispostaCorretta) { "" },
-                                            rispostaData = esercizio.opzioni.getOrElse(index) { "" },
+                                            rispostaCorretta = mescolate.opzioni.getOrElse(mescolate.corretta) { "" },
+                                            rispostaData = mescolate.opzioni.getOrElse(index) { "" },
                                             spiegazione = esercizio.spiegazione,
                                             livello = livello.substringBefore(" ").trim()
                                         )

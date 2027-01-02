@@ -88,6 +88,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.CalibrazioneEsercizi
 import com.alessandro.openlingo.data.CalcoloPercorsoGiornaliero
 import com.alessandro.openlingo.data.EsercizioUnita
+import com.alessandro.openlingo.data.OpzioniQuiz
 import com.alessandro.openlingo.data.GrammaticaSyllabus
 import com.alessandro.openlingo.data.LezioneAperta
 import com.alessandro.openlingo.data.LezionePercorso
@@ -1225,16 +1226,20 @@ private fun SezioneLezionePercorso(
 
     val finita = indice >= totale
     val esercizio = eserciziSessione.getOrNull(indice)
+    val mescolate = remember(esercizio) {
+        esercizio?.let {
+            OpzioniQuiz.mescola(it.opzioni, it.rispostaCorretta, it.id.ifBlank { it.domanda })
+        }
+    }
     val ultimaDomanda = indice == totale - 1
     val rispostaGiusta = verificato && esercizio != null && when (esercizio.tipo) {
-        TipoEsercizioGrammatica.SCELTA_MULTIPLA ->
-            GrammaticaSyllabus.rispostaSceltaCorretta(esercizio, scelta.takeIf { it >= 0 })
+        TipoEsercizioGrammatica.SCELTA_MULTIPLA -> mescolate?.corretta == scelta
         else -> GrammaticaSyllabus.rispostaTestoCorretta(esercizio, testo)
     }
 
     fun rispostaData(e: EsercizioUnita): String =
         if (e.tipo == TipoEsercizioGrammatica.SCELTA_MULTIPLA) {
-            e.opzioni.getOrNull(scelta).orEmpty()
+            (mescolate?.opzioni?.getOrNull(scelta) ?: e.opzioni.getOrNull(scelta)).orEmpty()
         } else {
             testo.trim()
         }
@@ -1242,8 +1247,7 @@ private fun SezioneLezionePercorso(
     fun verifica() {
         val e = esercizio ?: return
         val giusto = when (e.tipo) {
-            TipoEsercizioGrammatica.SCELTA_MULTIPLA ->
-                GrammaticaSyllabus.rispostaSceltaCorretta(e, scelta.takeIf { it >= 0 })
+            TipoEsercizioGrammatica.SCELTA_MULTIPLA -> mescolate?.corretta == scelta
             else -> GrammaticaSyllabus.rispostaTestoCorretta(e, testo)
         }
         verificato = true
@@ -1407,14 +1411,14 @@ private fun SezioneLezionePercorso(
             )
             Spacer(Modifier.height(Spaziature.sm))
 
-            if (esercizio.tipo == TipoEsercizioGrammatica.SCELTA_MULTIPLA) {
+            if (esercizio.tipo == TipoEsercizioGrammatica.SCELTA_MULTIPLA && mescolate != null) {
                 val lettere = "ABCD"
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    esercizio.opzioni.forEachIndexed { i, opzione ->
+                    mescolate.opzioni.forEachIndexed { i, opzione ->
                         OpzioneRisposta(
                             testo = opzione,
                             stato = when {
-                                verificato && esercizio.rispostaCorretta == i -> StatoOpzione.Corretta
+                                verificato && mescolate.corretta == i -> StatoOpzione.Corretta
                                 verificato && scelta == i -> StatoOpzione.Errata
                                 scelta == i -> StatoOpzione.Selezionata
                                 else -> StatoOpzione.Normale

@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.CalcoloPercorsoGiornaliero
 import com.alessandro.openlingo.data.CertificazioniUfficiali
+import com.alessandro.openlingo.data.OpzioniQuiz
 import com.alessandro.openlingo.data.ParolaTedesca
 import com.alessandro.openlingo.data.VerificaLessico
 import com.alessandro.openlingo.ui.theme.AltezzaBottonePrincipale
@@ -197,6 +198,9 @@ fun VerificaScreen(vm: OpenLingoViewModel, onIndietro: () -> Unit) {
                         Text(t("Caricamento…"))
                     }
                 } else {
+                    val opzioniMescolate = remember(d) {
+                        OpzioniQuiz.mescola(d.opzioni, 0, d.parola.german).opzioni
+                    }
                     Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState())) {
                         IntestazioneEsercizio(indice, totale)
                         Spacer(Modifier.height(10.dp))
@@ -232,7 +236,7 @@ fun VerificaScreen(vm: OpenLingoViewModel, onIndietro: () -> Unit) {
                         Spacer(Modifier.height(18.dp))
 
                         // Opzioni
-                        d.opzioni.forEach { opzione ->
+                        opzioniMescolate.forEach { opzione ->
                             val rivelato = scelta != null
                             val eCorretta = opzione == d.corretta
                             val eScelta = opzione == scelta

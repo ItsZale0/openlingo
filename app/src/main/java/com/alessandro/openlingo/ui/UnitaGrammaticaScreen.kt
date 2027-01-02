@@ -61,6 +61,7 @@ import androidx.compose.ui.unit.dp
 import com.alessandro.openlingo.data.CalibrazioneEsercizi
 import com.alessandro.openlingo.data.EsempioGrammatica
 import com.alessandro.openlingo.data.EsercizioUnita
+import com.alessandro.openlingo.data.OpzioniQuiz
 import com.alessandro.openlingo.data.GrammaticaSyllabus
 import com.alessandro.openlingo.data.PercorsoLezioni
 import com.alessandro.openlingo.data.RecuperoInSessione
@@ -159,6 +160,11 @@ fun UnitaGrammaticaScreen(
 
     val indiceDomanda: Int? = sequenza.getOrNull(posizione)
     val esercizio = indiceDomanda?.let { eserciziSessione.getOrNull(it) }
+    val mescolate = remember(esercizio) {
+        esercizio?.let {
+            OpzioniQuiz.mescola(it.opzioni, it.rispostaCorretta, it.id.ifBlank { it.domanda })
+        }
+    }
     val inRipasso = indiceDomanda != null && !RecuperoInSessione.primo(sequenza, posizione)
     val percentuale = if (eserciziSessione.isEmpty()) 0
     else corrette * 100 / eserciziSessione.size
@@ -183,7 +189,7 @@ fun UnitaGrammaticaScreen(
 
     fun rispostaData(e: EsercizioUnita): String =
         if (e.tipo == TipoEsercizioGrammatica.SCELTA_MULTIPLA) {
-            e.opzioni.getOrNull(scelta).orEmpty()
+            (mescolate?.opzioni?.getOrNull(scelta) ?: e.opzioni.getOrNull(scelta)).orEmpty()
         } else {
             testo.trim()
         }
@@ -192,10 +198,7 @@ fun UnitaGrammaticaScreen(
         val e = esercizio ?: return
         val posizioneItem = indiceDomanda ?: return
         val corretto = if (e.tipo == TipoEsercizioGrammatica.SCELTA_MULTIPLA) {
-            GrammaticaSyllabus.rispostaSceltaCorretta(
-                e,
-                scelta.takeIf { it >= 0 }
-            )
+            mescolate?.corretta == scelta
         } else {
             GrammaticaSyllabus.rispostaTestoCorretta(e, testo)
         }
@@ -319,6 +322,7 @@ fun UnitaGrammaticaScreen(
                 vm = vm,
                 unita = unita,
                 esercizio = esercizio,
+                mescolate = mescolate,
                 indice = posizione,
                 totale = sequenza.size.coerceAtLeast(1),
                 scelta = scelta,
@@ -817,6 +821,7 @@ internal fun EsercizioUnitaCard(
     vm: OpenLingoViewModel,
     unita: UnitaGrammatica,
     esercizio: EsercizioUnita,
+    mescolate: OpzioniQuiz.Mescolate?,
     indice: Int,
     totale: Int,
     scelta: Int,
@@ -836,15 +841,12 @@ internal fun EsercizioUnitaCard(
     val riduciMovimento = ricordaMovimentoRidotto(contestoCard)
     val rispostaCorretta = when (esercizio.tipo) {
         TipoEsercizioGrammatica.SCELTA_MULTIPLA ->
-            esercizio.opzioni.getOrNull(esercizio.rispostaCorretta).orEmpty()
+            mescolate?.opzioni?.getOrNull(mescolate.corretta).orEmpty()
 
         else -> esercizio.rispostaTesto
     }
     val corretto = if (esercizio.tipo == TipoEsercizioGrammatica.SCELTA_MULTIPLA) {
-        GrammaticaSyllabus.rispostaSceltaCorretta(
-            esercizio,
-            scelta.takeIf { it >= 0 }
-        )
+        mescolate?.corretta == scelta
     } else {
         GrammaticaSyllabus.rispostaTestoCorretta(esercizio, testo)
     }
@@ -888,10 +890,10 @@ internal fun EsercizioUnitaCard(
             }
             Spacer(Modifier.height(Spaziature.sm))
 
-            if (esercizio.tipo == TipoEsercizioGrammatica.SCELTA_MULTIPLA) {
-                esercizio.opzioni.forEachIndexed { i, opzione ->
+            if (esercizio.tipo == TipoEsercizioGrammatica.SCELTA_MULTIPLA && mescolate != null) {
+                mescolate.opzioni.forEachIndexed { i, opzione ->
                     val selezionato = scelta == i
-                    val corretta = i == esercizio.rispostaCorretta
+                    val corretta = i == mescolate.corretta
                     OpzioneRisposta(
                         testo = t(opzione),
                         stato = when {

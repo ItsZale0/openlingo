@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.alessandro.openlingo.data.OpzioniQuiz
 import com.alessandro.openlingo.data.PlacementTest
 import com.alessandro.openlingo.data.local.LivelloCEFR
 import com.alessandro.openlingo.ui.theme.AltezzaBottonePrincipale
@@ -105,6 +106,9 @@ fun PlacementTestCard(
 
             if (!finito) {
                 val domanda = domande[indice]
+                val mescolate = remember(domanda) {
+                    OpzioniQuiz.mescola(domanda.opzioni, domanda.corretta, domanda.domanda)
+                }
                 IntestazioneEsercizio(
                     indice,
                     domande.size,
@@ -120,12 +124,12 @@ fun PlacementTestCard(
                     )
                 }
                 Spacer(Modifier.height(Spaziature.sm))
-                domanda.opzioni.forEachIndexed { i, opzione ->
+                mescolate.opzioni.forEachIndexed { i, opzione ->
                     OpzioneRisposta(
                         testo = t(opzione),
                         lettera = ('A' + i),
                         stato = when {
-                            verificato && i == domanda.corretta -> StatoOpzione.Corretta
+                            verificato && i == mescolate.corretta -> StatoOpzione.Corretta
                             verificato && scelta == i -> StatoOpzione.Errata
                             scelta == i -> StatoOpzione.Selezionata
                             else -> StatoOpzione.Normale
@@ -140,7 +144,7 @@ fun PlacementTestCard(
                     Button(
                         onClick = {
                             verificato = true
-                            if (scelta == domanda.corretta) corrette++
+                            if (scelta == mescolate.corretta) corrette++
                         },
                         enabled = scelta != null,
                         modifier = Modifier
