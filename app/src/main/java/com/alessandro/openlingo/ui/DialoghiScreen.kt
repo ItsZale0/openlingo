@@ -40,7 +40,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.Dialoghi
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.Dialoghi.DialogoAscolto
 import com.alessandro.openlingo.data.LingueTarget
 import com.alessandro.openlingo.data.RotoreEsercizi
@@ -241,15 +240,17 @@ fun DialoghiScreen(
                     }
                 }
             }
-            Spacer(Modifier.height(Spaziature.sm))
-            val punteggio = dialogo.domande.indices.count { risposte[it] == dialogo.domande[it].corretta }
-            Text(
-                t("Punteggio") + ": $punteggio / ${dialogo.domande.size}",
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
-            )
-            TextButton(onClick = { risposte = emptyMap() }) { Text(t("Riprova le domande")) }
+            if (dialogo.domande.isNotEmpty() && dialogo.domande.indices.all { it in risposte }) {
+                Spacer(Modifier.height(Spaziature.sm))
+                val punteggio = dialogo.domande.indices.count { risposte[it] == dialogo.domande[it].corretta }
+                Text(
+                    t("Punteggio") + ": $punteggio / ${dialogo.domande.size}",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                TextButton(onClick = { risposte = emptyMap() }) { Text(t("Riprova le domande")) }
+            }
         }
     }
 }

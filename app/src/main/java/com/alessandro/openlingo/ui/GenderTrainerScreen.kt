@@ -192,9 +192,11 @@ fun GenderTrainerScreen(
                         modifier = Modifier.weight(1f).height(56.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = colore,
-                            contentColor = MaterialTheme.colorScheme.onSurface
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                            disabledContainerColor = colore,
+                            disabledContentColor = MaterialTheme.colorScheme.onSurface
                         ),
-                        enabled = true
+                        enabled = scelta == null
                     ) {
                         Text(art, fontWeight = FontWeight.Bold)
                     }

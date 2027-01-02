@@ -1,8 +1,8 @@
 {
-    "changelog": "Corretto il riepilogo finale mostrato durante le domande in ProduzioneScreen: punteggio, percentuale, errori e pulsante Fatto compaiono solo al termine della sessione; audit delle schermate di esercizio su punteggio, stato della risposta e ripristino; aggiunto test di regressione sulle fasi della schermata.",
+    "changelog": "Rifiniture minori dalle schermate di esercizio: rimossi import duplicati in DialoghiScreen e GrammaticaScreen, ripristinati risposta, risultato, punteggio, completamento ed errori al nuovo tentativo in GrammaticaScreen e ComprensioneScreen, disabilitate le opzioni già risposte in GenderTrainerScreen mantenendo i colori di esito, e mostrato il punteggio di DialoghiScreen solo dopo aver risposto a tutte le domande.",
     "minVersionCode": 0,
-    "versionName": "1.51.50",
-    "versionCode": 373,
-    "apkSha256": "cd9184ca172479f5ebb3833a5e69423c9d88d7a51006ef75dcc2c04e30b7abd1",
-    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.50/OpenLingo-v1.51.50.apk"
+    "versionName": "1.51.51",
+    "versionCode": 374,
+    "apkSha256": "33670f36dfd44996081b5fc17e5913960c4706d7fad609a6f06d6bedc6751d19",
+    "apkUrl": "https://github.com/ItsZale0/openlingo/releases/download/v1.51.51/OpenLingo-v1.51.51.apk"
 }

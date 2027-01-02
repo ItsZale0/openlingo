@@ -31,7 +31,6 @@ import com.alessandro.openlingo.data.GrammaticaB1
 import com.alessandro.openlingo.data.DeduplicaEsercizi
 import com.alessandro.openlingo.data.EsercizioGrammatica
 import com.alessandro.openlingo.data.toEsercizioGrammatica
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alessandro.openlingo.data.remote.TipoEsercizio
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.AlertDialog
@@ -71,6 +70,15 @@ fun GrammaticaScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
     var caricato by remember { mutableStateOf(false) }
     var indice by remember { mutableStateOf(0) }
     var tentativo by remember { mutableIntStateOf(0) }
+    var rispostaSelezionata by remember { mutableStateOf<Int?>(null) }
+    var risultato by remember { mutableStateOf<Boolean?>(null) }
+    var punteggio by remember { mutableStateOf(0) }
+    var completato by remember { mutableStateOf(false) }
+    var testoTraduzione by remember { mutableStateOf<String?>(null) }
+    var traduzione by remember { mutableStateOf("") }
+    var caricamentoTraduzione by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val erroriRef = remember { mutableListOf<String>() }
 
     // Batch SEMPRE fresco: nessun set statico riciclato. Se la generazione fallisce
     // si riusa l'ultimo batch AI non ancora completato, altrimenti si mostra t("Riprova").
@@ -78,6 +86,11 @@ fun GrammaticaScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
         caricato = false
         erroreGen = null
         esercizi = emptyList()
+        rispostaSelezionata = null
+        risultato = null
+        punteggio = 0
+        completato = false
+        erroriRef.clear()
         vm.caricaEserciziGenerati()
         val freschi = try {
             vm.generaEsercizi(TipoEsercizio.GRAMMATICA, quanti = 10)
@@ -111,15 +124,6 @@ fun GrammaticaScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
         indice = 0
         caricato = true
     }
-    var rispostaSelezionata by remember { mutableStateOf<Int?>(null) }
-    var risultato by remember { mutableStateOf<Boolean?>(null) }
-    var punteggio by remember { mutableStateOf(0) }
-    var completato by remember { mutableStateOf(false) }
-    var testoTraduzione by remember { mutableStateOf<String?>(null) }
-    var traduzione by remember { mutableStateOf("") }
-    var caricamentoTraduzione by remember { mutableStateOf(false) }
-    val scope = rememberCoroutineScope()
-    val erroriRef = remember { mutableListOf<String>() }
 
     val context = LocalContext.current
     val ttsHelper = rememberTtsHelper(context)

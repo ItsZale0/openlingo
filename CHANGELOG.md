@@ -2,6 +2,14 @@
 
 All notable changes to OpenLingo are documented here. Release tags: https://github.com/ItsZale0/openlingo/tags
 
+## v1.51.51 — 2027-01-01
+
+### Rifiniture schermate di esercizio
+- Rimossi gli import duplicati di `collectAsStateWithLifecycle` in DialoghiScreen e GrammaticaScreen.
+- Completo il ripristino dello stato su "Riprova" (`LaunchedEffect(tentativo)`) in GrammaticaScreen (risposta selezionata, risultato, punteggio, completamento e lista errori) e ComprensioneScreen (risposta selezionata, risultato, punteggio e completamento).
+- Rese canonicamente disabilitate le opzioni dopo la risposta in GenderTrainerScreen (`enabled = scelta == null`), preservando i colori di esito tramite `disabledContainerColor`/`disabledContentColor`.
+- Mostrati punteggio e pulsante "Riprova le domande" in DialoghiScreen solo dopo che tutte le domande hanno ricevuto una risposta.
+
 ## v1.51.50 — 2027-01-01
 
 ### Correzione riepilogo in ProduzioneScreen

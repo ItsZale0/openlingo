@@ -90,6 +90,10 @@ fun ComprensioneScreen(vm: OpenLingoViewModel, onFatto: () -> Unit = {}) {
         caricato = false
         erroreGen = null
         elenco = emptyList()
+        rispostaSelezionata = null
+        risultato = null
+        punteggio = 0
+        completato = false
         vm.caricaEserciziGenerati()
         val freschi = try {
             vm.generaEsercizi(TipoEsercizio.COMPRENSIONE, quanti = 10)
